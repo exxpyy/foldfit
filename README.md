@@ -1,1 +1,4 @@
-# foldfit
+# FOLD-FIT
+FOLD-FIT asks how mutations break structured RNAs such as ribozymes, tRNAs and aptamers: by shifting the RNA's folding ensemble away from its functional fold, or by damaging nucleotides with direct catalytic, binding or tertiary roles. Using deep mutational scanning data from the RNAGym benchmark, we (1) score variants zero-shot with exact Boltzmann folding ensembles (McCaskill's algorithm in ViennaRNA), measuring agreement with each RNA's Rfam functional fold, and compare against Evo 2 and EVmutation; (2) fit MechMix, a latent-variable mixture model trained with expectation-maximization, to find nucleotides whose effects the folding ensemble cannot explain; and (3) test whether ensemble interactions predict compensatory rescue in double mutants. Methods are developed on one set of RNA families and evaluated once on held-out families.
+
+(Ege Topkoc and Arush Vyas).
