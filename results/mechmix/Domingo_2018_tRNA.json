@@ -1,0 +1,57 @@
+{
+ "assay": "Domingo_2018_tRNA",
+ "score": "soft_2.0",
+ "n": 101,
+ "n_single": 14,
+ "n_double": 87,
+ "full_fit": {
+  "b0": -0.32945328311203176,
+  "b1": 1.2144985595611995,
+  "k": 384.9411531165514,
+  "c": 555.2069116580892,
+  "delta": -0.7053403108479787,
+  "sigma": 0.8268384286762444,
+  "pi": 0.6845553754144352
+ },
+ "full_fit_elbo_monotone": true,
+ "identifiability": {
+  "pi_sim": 0.6845553754144352,
+  "delta_sim": -0.7053403108479787,
+  "pi_hat": 0.4943049011162531,
+  "auroc_z": 0.8571428571428571,
+  "n_pos": 10
+ },
+ "t1": {
+  "mixture": {
+   "mean_lpd": -1.3379532331217334,
+   "spearman": 0.37093237170419907
+  },
+  "ensemble_only": {
+   "mean_lpd": -1.37695047528691,
+   "spearman": 0.23035527082119975
+  },
+  "site_only": {
+   "mean_lpd": -1.2744392425019306,
+   "spearman": 0.41918640397291224
+  },
+  "additive_ge": {
+   "mean_lpd": -1.3744149151642788,
+   "spearman": 0.5210716365754222
+  }
+ },
+ "t3": {
+  "frac_site_positions": 0.7,
+  "n_positions": 10,
+  "frac_deleterious_singles_at_site": 0.5,
+  "spearman_q_vs_conservation": -0.39999999999999997,
+  "anticodon": "CCU",
+  "anticodon_q": [
+   null,
+   null,
+   null
+  ],
+  "anticodon_mwu_p": null,
+  "frac_site_paired": 0.75,
+  "frac_site_unpaired": 0.5
+ }
+}

@@ -1,0 +1,103 @@
+
+21 assays {'Ribozyme': 17, 'tRNA': 3, 'Aptamer': 1}, 10 family groups, 621,385 variants
+
+=== RNAGym metric: signed Spearman, mean within type, macro over type means ===
+      score  Ribozyme    tRNA  Aptamer   macro  macro_countctrl  n_assays
+         cm    0.2892  0.3744      NaN  0.3318           0.2059         9
+      bhatt    0.1468  0.2815   0.2745  0.2342           0.1466        21
+   soft_0.5    0.1492  0.2981   0.2007  0.2160           0.1486        21
+   soft_1.0    0.1473  0.3085   0.1680  0.2080           0.1339        21
+lm_RNAErnie    0.1295  0.4161   0.0681  0.2046           0.0958        21
+   soft_2.0    0.1371  0.3034   0.1230  0.1878           0.1114        21
+    overlap    0.1075  0.2494   0.1802  0.1790           0.1001        21
+      lm_NT    0.1605  0.3166   0.0579  0.1783           0.0266        21
+    lm_evo2    0.0921  0.3867   0.0189  0.1659           0.0777        21
+         S3    0.0749  0.1627   0.1990  0.1455           0.1021        21
+  lm_evo1.5    0.0349  0.3850  -0.0432  0.1255           0.0483        21
+    lm_evo1    0.0248  0.0948  -0.0288  0.0303          -0.0179        21
+         S1   -0.0471  0.1495  -0.1166 -0.0048          -0.0416        21
+         S4   -0.0536  0.1502  -0.1602 -0.0212          -0.0593        21
+  lm_GenSLM    0.0414 -0.0934  -0.1293 -0.0604           0.0153        21
+
+=== PRIMARY TEST: bhatt vs stability-only baselines ===
+  (two intervals per row: the pre-registered within-type bootstrap, then the family-group
+   cluster bootstrap of Amendment 2 H-bis, which is the one we interpret)
+  bhatt - S1: +0.2390  within-type [+0.1976,+0.2785] P=1.000 | cluster [+0.1373,+0.3105] P=1.000 | wilcoxon p=0.0000   [PASS]
+  bhatt - S4: +0.2554  within-type [+0.2173,+0.2923] P=1.000 | cluster [+0.1393,+0.3365] P=1.000 | wilcoxon p=0.0000   [PASS]
+
+  partial Spearman of bhatt given Evo 2: +0.1826  within-type [+0.1471,+0.2144] | cluster [+0.0781,+0.2297]  positive in 19/21 assays   [PASS]
+
+=== bhatt vs each comparator (raw, then count-controlled) ===
+  vs cm           raw -0.0976 wi[-0.1818,+0.0008] cl[-0.2425,+0.0187] w=0.098 | ctrl -0.0593 wi[-0.1431,+0.0309] cl[-0.2563,+0.0395] w=0.074
+  vs lm_evo2      raw +0.0683 wi[+0.0175,+0.1266] cl[-0.0639,+0.1916] w=0.609 | ctrl +0.0689 wi[+0.0265,+0.1113] cl[-0.0603,+0.1793] w=0.759
+  vs lm_RNAErnie  raw +0.0296 wi[-0.0183,+0.0710] cl[-0.1014,+0.1360] w=0.432 | ctrl +0.0508 wi[-0.0011,+0.0949] cl[-0.0708,+0.1439] w=0.216
+  vs lm_NT        raw +0.0559 wi[+0.0219,+0.0855] cl[-0.0724,+0.1243] w=0.517 | ctrl +0.1200 wi[+0.0852,+0.1502] cl[-0.0203,+0.1559] w=0.038
+  vs lm_evo1.5    raw +0.1087 wi[+0.0661,+0.1471] cl[-0.0615,+0.2542] w=0.096 | ctrl +0.0983 wi[+0.0558,+0.1370] cl[-0.0704,+0.2307] w=0.203
+  vs lm_evo1      raw +0.2039 wi[+0.1346,+0.2797] cl[+0.0581,+0.2483] w=0.016 | ctrl +0.1645 wi[+0.1026,+0.2356] cl[+0.0212,+0.2237] w=0.055
+  vs lm_GenSLM    raw +0.2947 wi[+0.2433,+0.3482] cl[+0.0496,+0.3335] w=0.013 | ctrl +0.1313 wi[+0.1007,+0.1613] cl[-0.0596,+0.2182] w=0.495
+
+=== Ribozymes only (17 assays, 8 family groups): no type weighting, the largest and hardest category ===
+      score  mean_rho  mean_rho_countctrl  n
+         cm    0.2892              0.2428  6
+      lm_NT    0.1605              0.0670 17
+   soft_0.5    0.1492              0.0878 17
+   soft_1.0    0.1473              0.0842 17
+      bhatt    0.1468              0.0877 17
+   soft_2.0    0.1371              0.0753 17
+lm_RNAErnie    0.1295              0.0542 17
+    overlap    0.1075              0.0548 17
+    lm_evo2    0.0921              0.0532 17
+         S3    0.0749              0.0230 17
+  lm_GenSLM    0.0414              0.0889 17
+  lm_evo1.5    0.0349              0.0080 17
+    lm_evo1    0.0248              0.0042 17
+         S1   -0.0471             -0.0687 17
+         S4   -0.0536             -0.0754 17
+  bhatt - S1          : mean +0.1939  cluster CI [+0.1063,+0.2455] P(>0)=1.000  wins 15/17  wilcoxon p=0.0002
+  bhatt - S4          : mean +0.2004  cluster CI [+0.1111,+0.2565] P(>0)=1.000  wins 16/17  wilcoxon p=0.0001
+  bhatt - cm          : mean -0.1192  cluster CI [-0.3695,+0.0258] P(>0)=0.047  wins 1/6  wilcoxon p=0.3125
+  bhatt - lm_evo2     : mean +0.0547  cluster CI [-0.0718,+0.1707] P(>0)=0.820  wins 11/17  wilcoxon p=0.5791
+  bhatt - lm_RNAErnie : mean +0.0173  cluster CI [-0.1220,+0.0852] P(>0)=0.604  wins 13/17  wilcoxon p=0.2069
+  bhatt - lm_NT       : mean -0.0137  cluster CI [-0.1433,+0.0502] P(>0)=0.385  wins 10/17  wilcoxon p=0.5791
+  bhatt - lm_evo1.5   : mean +0.1119  cluster CI [-0.0957,+0.2199] P(>0)=0.858  wins 12/17  wilcoxon p=0.0797
+  bhatt - lm_evo1     : mean +0.1220  cluster CI [-0.0668,+0.2171] P(>0)=0.912  wins 12/17  wilcoxon p=0.0714
+  bhatt - lm_GenSLM   : mean +0.1054  cluster CI [-0.1024,+0.2428] P(>0)=0.862  wins 12/17  wilcoxon p=0.1089
+
+=== per family group (secondary, PREREG F2) ===
+                  family_group  n_assays rna_type   bhatt  bhatt_ctrl    evo2      cm
+                NELF-E aptamer         1  Aptamer  0.2745      0.2637  0.0189     NaN
+     TPR polymerase (in vitro)         2 Ribozyme  0.3711      0.1653  0.1764     NaN
+aminoacylation Fam1 (in vitro)         2 Ribozyme -0.0060     -0.0184  0.1331     NaN
+aminoacylation Fam2 (in vitro)         2 Ribozyme  0.1951      0.1832 -0.1867     NaN
+aminoacylation Fam3 (in vitro)         1 Ribozyme -0.4105     -0.4154 -0.2255     NaN
+    class II ligase (in vitro)         1 Ribozyme  0.0688      0.0688  0.0022     NaN
+                group I intron         2 Ribozyme  0.2295      0.1413  0.2151  0.1534
+                    hammerhead         1 Ribozyme  0.1877      0.1788  0.4026  0.4371
+                          tRNA         3     tRNA  0.2815      0.0884  0.3867  0.3744
+      twister / twister-sister         6 Ribozyme  0.1783      0.1192  0.1184  0.3304
+
+=== per assay ===
+                      assay_id rna_type      n   bhatt  bhatt__p      cm  lm_evo2      S1      S4
+             Domingo_2018_tRNA     tRNA   4175  0.3058    0.1546  0.3729   0.2638  0.2947  0.2804
+                 Guy_2014_tRNA     tRNA  25491  0.2024    0.0553  0.2422   0.3560  0.0507  0.0585
+   Janzen_2022_fam1a1_ribozyme Ribozyme   1953 -0.0972   -0.1144     NaN   0.1813 -0.0744 -0.0999
+   Janzen_2022_fam1b1_ribozyme Ribozyme   1953  0.0853    0.0775     NaN   0.0848 -0.0717 -0.0700
+    Janzen_2022_fam21_ribozyme Ribozyme   1953  0.2763    0.2653     NaN  -0.3819 -0.0815 -0.1101
+    Janzen_2022_fam22_ribozyme Ribozyme   1953  0.1139    0.1012     NaN   0.0084 -0.1459 -0.1544
+    Janzen_2022_fam31_ribozyme Ribozyme   1953 -0.4105   -0.4154     NaN  -0.2255 -0.4127 -0.4496
+       Kobori_2015_ribozyme_tw Ribozyme   1023  0.0773   -0.0187  0.1432  -0.0720 -0.0898 -0.0912
+                  Li_2016_tRNA     tRNA  65536  0.3362    0.0554  0.5080   0.5404  0.1032  0.1117
+            Peri_2022_ribozyme Ribozyme  16383  0.2467    0.0754  0.3458   0.4302  0.0493  0.0321
+            Pitt_2010_ribozyme Ribozyme    162  0.0688    0.0688     NaN   0.0022  0.0737  0.1198
+      Roberts_2023_hh_ribozyme Ribozyme   9045  0.1877    0.1788  0.4371   0.4026 -0.0295 -0.0392
+      Roberts_2023_tw_ribozyme Ribozyme  10296  0.2010    0.1945  0.4243   0.3419 -0.2060 -0.1993
+             Soo_2021_ribozyme Ribozyme  63430  0.2123    0.2071 -0.0390  -0.0001 -0.1989 -0.2111
+       Tome_2014_NELFE_aptamer  Aptamer   2652  0.2745    0.2637     NaN   0.0189 -0.1166 -0.1602
+Zhang_2024_line1_mini_ribozyme Ribozyme 149710  0.2168    0.1385     NaN  -0.0107 -0.0981 -0.1005
+Zhang_2024_line1_full_ribozyme Ribozyme  69583  0.2260    0.1563     NaN   0.0449  0.1499  0.1302
+    Zhang_2024_OR4K15_ribozyme Ribozyme  61393  0.2537    0.1582     NaN   0.0227  0.2407  0.2341
+       McRae_2024_5tu_ribozyme Ribozyme  74942  0.3602    0.0820     NaN   0.2435  0.2133  0.2248
+        McRae_2024_t1_ribozyme Ribozyme  47503  0.3820    0.2485     NaN   0.1093  0.1501  0.1396
+      Kobori_2016_osa_ribozyme Ribozyme  10296  0.0948    0.0864  0.4237   0.3836 -0.2698 -0.2672
+
+-> results/final_eval_dev_fullsoo.csv

@@ -1,0 +1,22 @@
+assay,rna_type,fam,split,rho,rho_p
+Tome_2014_NELFE_aptamer,Aptamer,NELF-E aptamer,dev,0.18737281956008833,0.16469296013952864
+McRae_2024_5tu_ribozyme,Ribozyme,TPR polymerase (in vitro),dev,0.4604302325345156,0.052411146162228965
+McRae_2024_t1_ribozyme,Ribozyme,TPR polymerase (in vitro),dev,0.4011599536784033,0.192601001218211
+Janzen_2022_fam1a1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),dev,-0.005327990638195147,-0.03108395014264654
+Janzen_2022_fam1b1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),dev,0.02486648707072365,0.012185458695471921
+Janzen_2022_fam21_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),dev,0.21821103287526694,0.20244242679201654
+Janzen_2022_fam22_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),dev,0.14975619687709413,0.1298615271049814
+Janzen_2022_fam31_ribozyme,Ribozyme,aminoacylation Fam3 (in vitro),dev,-0.18346597958633937,-0.19708467919459138
+Pitt_2010_ribozyme,Ribozyme,class II ligase (in vitro),dev,-0.03299291789839824,-0.03299291789839824
+Peri_2022_ribozyme,Ribozyme,group I intron,dev,0.4591663047931467,0.24871506373608443
+Soo_2021_ribozyme,Ribozyme,group I intron,dev,0.08118430417554748,0.07171688150921023
+Roberts_2023_hh_ribozyme,Ribozyme,hammerhead,dev,0.4419032034042705,0.43248639975080233
+Domingo_2018_tRNA,tRNA,tRNA,dev,0.48196159784589576,0.29718835349475203
+Guy_2014_tRNA,tRNA,tRNA,dev,0.36193414639660426,0.14022422144686159
+Li_2016_tRNA,tRNA,tRNA,dev,0.549206814399359,0.1494044755925195
+Kobori_2015_ribozyme_tw,Ribozyme,twister / twister-sister,dev,0.059623082340856184,-0.012703000234387063
+Kobori_2016_osa_ribozyme,Ribozyme,twister / twister-sister,dev,0.2342537411956028,0.21822257151915356
+Roberts_2023_tw_ribozyme,Ribozyme,twister / twister-sister,dev,0.30889116468356936,0.294923631892815
+Zhang_2024_OR4K15_ribozyme,Ribozyme,twister / twister-sister,dev,0.30776365463217603,0.17463925038847353
+Zhang_2024_line1_full_ribozyme,Ribozyme,twister / twister-sister,dev,0.22097854911277837,0.1064609851104471
+Zhang_2024_line1_mini_ribozyme,Ribozyme,twister / twister-sister,dev,0.15662812831134953,0.0027435142679446234

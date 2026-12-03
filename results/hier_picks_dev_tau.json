@@ -1,0 +1,413 @@
+{
+ "pool": [
+  "bhatt",
+  "cm",
+  "lm_evo2",
+  "lm_RNAErnie",
+  "lm_NT",
+  "lm_evo1.5",
+  "lm_evo1",
+  "lm_GenSLM"
+ ],
+ "lams": [
+  0.01,
+  0.03,
+  0.1,
+  0.3,
+  1.0
+ ],
+ "tau": 1.0,
+ "pattern_blocks": false,
+ "picks": [
+  {
+   "fam": "NELF-E aptamer",
+   "lam": 0.01,
+   "lam_pat": null,
+   "tau": 0.3,
+   "inner_macro": 0.3391107530110693,
+   "weights": {
+    "Ribozyme|cm": {
+     "bhatt": 0.087,
+     "cm": 0.107,
+     "lm_evo2": 0.045,
+     "lm_RNAErnie": 0.068,
+     "lm_NT": 0.084,
+     "lm_evo1.5": 0.012,
+     "lm_evo1": -0.007,
+     "lm_GenSLM": 0.015
+    },
+    "tRNA|cm": {
+     "bhatt": 0.087,
+     "cm": 0.107,
+     "lm_evo2": 0.045,
+     "lm_RNAErnie": 0.068,
+     "lm_NT": 0.084,
+     "lm_evo1.5": 0.012,
+     "lm_evo1": -0.007,
+     "lm_GenSLM": 0.014
+    },
+    "Aptamer|cm": {
+     "bhatt": 0.087,
+     "cm": 0.107,
+     "lm_evo2": 0.045,
+     "lm_RNAErnie": 0.068,
+     "lm_NT": 0.084,
+     "lm_evo1.5": 0.012,
+     "lm_evo1": -0.007,
+     "lm_GenSLM": 0.014
+    }
+   }
+  },
+  {
+   "fam": "TPR polymerase (in vitro)",
+   "lam": 0.01,
+   "lam_pat": null,
+   "tau": 0.3,
+   "inner_macro": 0.2675219991463977,
+   "weights": {
+    "Ribozyme|cm": {
+     "bhatt": 0.08,
+     "cm": 0.111,
+     "lm_evo2": 0.042,
+     "lm_RNAErnie": 0.058,
+     "lm_NT": 0.072,
+     "lm_evo1.5": 0.01,
+     "lm_evo1": -0.008,
+     "lm_GenSLM": 0.017
+    },
+    "tRNA|cm": {
+     "bhatt": 0.08,
+     "cm": 0.111,
+     "lm_evo2": 0.042,
+     "lm_RNAErnie": 0.058,
+     "lm_NT": 0.072,
+     "lm_evo1.5": 0.01,
+     "lm_evo1": -0.008,
+     "lm_GenSLM": 0.017
+    },
+    "Aptamer|cm": {
+     "bhatt": 0.08,
+     "cm": 0.111,
+     "lm_evo2": 0.042,
+     "lm_RNAErnie": 0.058,
+     "lm_NT": 0.072,
+     "lm_evo1.5": 0.01,
+     "lm_evo1": -0.008,
+     "lm_GenSLM": 0.017
+    }
+   }
+  },
+  {
+   "fam": "aminoacylation Fam1 (in vitro)",
+   "lam": 0.01,
+   "lam_pat": null,
+   "tau": 1.0,
+   "inner_macro": 0.3022898222894916,
+   "weights": {
+    "Ribozyme|cm": {
+     "bhatt": 0.123,
+     "cm": 0.199,
+     "lm_evo2": 0.056,
+     "lm_RNAErnie": 0.091,
+     "lm_NT": 0.107,
+     "lm_evo1.5": -0.028,
+     "lm_evo1": -0.033,
+     "lm_GenSLM": 0.01
+    },
+    "tRNA|cm": {
+     "bhatt": 0.123,
+     "cm": 0.199,
+     "lm_evo2": 0.056,
+     "lm_RNAErnie": 0.091,
+     "lm_NT": 0.107,
+     "lm_evo1.5": -0.028,
+     "lm_evo1": -0.033,
+     "lm_GenSLM": 0.01
+    },
+    "Aptamer|cm": {
+     "bhatt": 0.123,
+     "cm": 0.199,
+     "lm_evo2": 0.056,
+     "lm_RNAErnie": 0.091,
+     "lm_NT": 0.107,
+     "lm_evo1.5": -0.028,
+     "lm_evo1": -0.033,
+     "lm_GenSLM": 0.01
+    }
+   }
+  },
+  {
+   "fam": "aminoacylation Fam2 (in vitro)",
+   "lam": 0.01,
+   "lam_pat": null,
+   "tau": 0.3,
+   "inner_macro": 0.2849725412247633,
+   "weights": {
+    "Ribozyme|cm": {
+     "bhatt": 0.086,
+     "cm": 0.106,
+     "lm_evo2": 0.06,
+     "lm_RNAErnie": 0.065,
+     "lm_NT": 0.075,
+     "lm_evo1.5": 0.007,
+     "lm_evo1": -0.005,
+     "lm_GenSLM": 0.008
+    },
+    "tRNA|cm": {
+     "bhatt": 0.086,
+     "cm": 0.106,
+     "lm_evo2": 0.06,
+     "lm_RNAErnie": 0.065,
+     "lm_NT": 0.075,
+     "lm_evo1.5": 0.007,
+     "lm_evo1": -0.005,
+     "lm_GenSLM": 0.008
+    },
+    "Aptamer|cm": {
+     "bhatt": 0.086,
+     "cm": 0.105,
+     "lm_evo2": 0.06,
+     "lm_RNAErnie": 0.065,
+     "lm_NT": 0.075,
+     "lm_evo1.5": 0.007,
+     "lm_evo1": -0.005,
+     "lm_GenSLM": 0.008
+    }
+   }
+  },
+  {
+   "fam": "aminoacylation Fam3 (in vitro)",
+   "lam": 0.01,
+   "lam_pat": null,
+   "tau": 0.3,
+   "inner_macro": 0.29426911391919613,
+   "weights": {
+    "Ribozyme|cm": {
+     "bhatt": 0.104,
+     "cm": 0.104,
+     "lm_evo2": 0.051,
+     "lm_RNAErnie": 0.063,
+     "lm_NT": 0.076,
+     "lm_evo1.5": 0.014,
+     "lm_evo1": -0.003,
+     "lm_GenSLM": 0.009
+    },
+    "tRNA|cm": {
+     "bhatt": 0.104,
+     "cm": 0.104,
+     "lm_evo2": 0.051,
+     "lm_RNAErnie": 0.063,
+     "lm_NT": 0.076,
+     "lm_evo1.5": 0.015,
+     "lm_evo1": -0.003,
+     "lm_GenSLM": 0.009
+    },
+    "Aptamer|cm": {
+     "bhatt": 0.104,
+     "cm": 0.104,
+     "lm_evo2": 0.051,
+     "lm_RNAErnie": 0.063,
+     "lm_NT": 0.076,
+     "lm_evo1.5": 0.014,
+     "lm_evo1": -0.003,
+     "lm_GenSLM": 0.009
+    }
+   }
+  },
+  {
+   "fam": "class II ligase (in vitro)",
+   "lam": 0.01,
+   "lam_pat": null,
+   "tau": 0.3,
+   "inner_macro": 0.29211130685891534,
+   "weights": {
+    "Ribozyme|cm": {
+     "bhatt": 0.089,
+     "cm": 0.105,
+     "lm_evo2": 0.048,
+     "lm_RNAErnie": 0.071,
+     "lm_NT": 0.089,
+     "lm_evo1.5": 0.007,
+     "lm_evo1": -0.007,
+     "lm_GenSLM": 0.004
+    },
+    "tRNA|cm": {
+     "bhatt": 0.088,
+     "cm": 0.105,
+     "lm_evo2": 0.048,
+     "lm_RNAErnie": 0.071,
+     "lm_NT": 0.089,
+     "lm_evo1.5": 0.007,
+     "lm_evo1": -0.007,
+     "lm_GenSLM": 0.004
+    },
+    "Aptamer|cm": {
+     "bhatt": 0.088,
+     "cm": 0.105,
+     "lm_evo2": 0.048,
+     "lm_RNAErnie": 0.071,
+     "lm_NT": 0.089,
+     "lm_evo1.5": 0.007,
+     "lm_evo1": -0.007,
+     "lm_GenSLM": 0.004
+    }
+   }
+  },
+  {
+   "fam": "group I intron",
+   "lam": 0.01,
+   "lam_pat": null,
+   "tau": 0.3,
+   "inner_macro": 0.2818265221442116,
+   "weights": {
+    "Ribozyme|cm": {
+     "bhatt": 0.088,
+     "cm": 0.111,
+     "lm_evo2": 0.039,
+     "lm_RNAErnie": 0.059,
+     "lm_NT": 0.079,
+     "lm_evo1.5": 0.009,
+     "lm_evo1": -0.009,
+     "lm_GenSLM": 0.005
+    },
+    "tRNA|cm": {
+     "bhatt": 0.088,
+     "cm": 0.111,
+     "lm_evo2": 0.039,
+     "lm_RNAErnie": 0.059,
+     "lm_NT": 0.079,
+     "lm_evo1.5": 0.009,
+     "lm_evo1": -0.009,
+     "lm_GenSLM": 0.005
+    },
+    "Aptamer|cm": {
+     "bhatt": 0.088,
+     "cm": 0.111,
+     "lm_evo2": 0.039,
+     "lm_RNAErnie": 0.059,
+     "lm_NT": 0.079,
+     "lm_evo1.5": 0.009,
+     "lm_evo1": -0.009,
+     "lm_GenSLM": 0.005
+    }
+   }
+  },
+  {
+   "fam": "hammerhead",
+   "lam": 0.01,
+   "lam_pat": null,
+   "tau": 0.3,
+   "inner_macro": 0.2826418029922066,
+   "weights": {
+    "Ribozyme|cm": {
+     "bhatt": 0.091,
+     "cm": 0.093,
+     "lm_evo2": 0.035,
+     "lm_RNAErnie": 0.067,
+     "lm_NT": 0.083,
+     "lm_evo1.5": 0.014,
+     "lm_evo1": -0.007,
+     "lm_GenSLM": 0.0
+    },
+    "tRNA|cm": {
+     "bhatt": 0.091,
+     "cm": 0.093,
+     "lm_evo2": 0.035,
+     "lm_RNAErnie": 0.067,
+     "lm_NT": 0.083,
+     "lm_evo1.5": 0.014,
+     "lm_evo1": -0.007,
+     "lm_GenSLM": 0.0
+    },
+    "Aptamer|cm": {
+     "bhatt": 0.091,
+     "cm": 0.093,
+     "lm_evo2": 0.035,
+     "lm_RNAErnie": 0.067,
+     "lm_NT": 0.083,
+     "lm_evo1.5": 0.014,
+     "lm_evo1": -0.007,
+     "lm_GenSLM": 0.0
+    }
+   }
+  },
+  {
+   "fam": "tRNA",
+   "lam": 0.3,
+   "lam_pat": null,
+   "tau": 0.3,
+   "inner_macro": 0.19127503987893196,
+   "weights": {
+    "Ribozyme|cm": {
+     "bhatt": 0.104,
+     "cm": 0.122,
+     "lm_evo2": 0.041,
+     "lm_RNAErnie": 0.059,
+     "lm_NT": 0.091,
+     "lm_evo1.5": -0.012,
+     "lm_evo1": -0.004,
+     "lm_GenSLM": 0.026
+    },
+    "tRNA|cm": {
+     "bhatt": 0.059,
+     "cm": 0.061,
+     "lm_evo2": 0.02,
+     "lm_RNAErnie": 0.029,
+     "lm_NT": 0.046,
+     "lm_evo1.5": -0.008,
+     "lm_evo1": -0.004,
+     "lm_GenSLM": 0.006
+    },
+    "Aptamer|cm": {
+     "bhatt": 0.074,
+     "cm": 0.061,
+     "lm_evo2": 0.02,
+     "lm_RNAErnie": 0.029,
+     "lm_NT": 0.048,
+     "lm_evo1.5": -0.013,
+     "lm_evo1": -0.007,
+     "lm_GenSLM": -0.009
+    }
+   }
+  },
+  {
+   "fam": "twister / twister-sister",
+   "lam": 0.01,
+   "lam_pat": null,
+   "tau": 0.3,
+   "inner_macro": 0.27509388693124043,
+   "weights": {
+    "Ribozyme|cm": {
+     "bhatt": 0.08,
+     "cm": 0.072,
+     "lm_evo2": 0.024,
+     "lm_RNAErnie": 0.081,
+     "lm_NT": 0.085,
+     "lm_evo1.5": 0.044,
+     "lm_evo1": 0.005,
+     "lm_GenSLM": 0.009
+    },
+    "tRNA|cm": {
+     "bhatt": 0.08,
+     "cm": 0.072,
+     "lm_evo2": 0.024,
+     "lm_RNAErnie": 0.081,
+     "lm_NT": 0.085,
+     "lm_evo1.5": 0.044,
+     "lm_evo1": 0.005,
+     "lm_GenSLM": 0.009
+    },
+    "Aptamer|cm": {
+     "bhatt": 0.08,
+     "cm": 0.072,
+     "lm_evo2": 0.024,
+     "lm_RNAErnie": 0.081,
+     "lm_NT": 0.085,
+     "lm_evo1.5": 0.044,
+     "lm_evo1": 0.005,
+     "lm_GenSLM": 0.009
+    }
+   }
+  }
+ ]
+}

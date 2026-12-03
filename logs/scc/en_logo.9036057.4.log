@@ -1,0 +1,57 @@
+Mon Nov 30 16:46:33 EST 2026 group: aminoacylation Fam2 (in vitro) -> configs/energetics_logo/aminoacylation_Fam2__in_vitro_.json on 16 cores
+19 dev assays, 5581 sequences (m = 300 per assay + WT); leave out: aminoacylation Fam2 (in vitro)
+  [  1] -logpost     -311.277  median rho 0.2243  theta [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] gamma 1.00  (63s)
+  [  2] -logpost     -311.308  median rho 0.2243  theta [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] gamma 1.00  (63s)
+  [  3] -logpost     -173.546  median rho 0.1446  theta [-1.0, 1.0, 0.8, -1.0, 1.0, -1.0, 1.0] gamma 0.10  (63s)
+  [  4] -logpost     -319.695  median rho 0.2253  theta [-0.09, 0.09, 0.07, -0.09, 0.09, -0.09, 0.09] gamma 0.92  (64s)
+  [  5] -logpost     -293.734  median rho 0.1879  theta [-0.55, 0.55, 0.44, -0.55, 0.55, -0.55, 0.55] gamma 0.51  (63s)
+  [  6] -logpost     -318.932  median rho 0.2308  theta [-0.15, 0.15, 0.12, -0.15, 0.15, -0.15, 0.15] gamma 0.86  (63s)
+  [  7] -logpost     -320.748  median rho 0.2258  theta [-0.1, 0.1, 0.08, -0.1, 0.1, -0.1, 0.1] gamma 0.91  (63s)
+  [  8] -logpost     -274.333  median rho 0.1434  theta [-0.57, 0.8, 0.48, -0.74, 0.57, -0.8, 0.88] gamma 0.36  (68s)
+  [  9] -logpost     -316.307  median rho 0.2469  theta [-0.21, 0.26, 0.17, -0.25, 0.21, -0.26, 0.28] gamma 0.78  (72s)
+  [ 10] -logpost     -318.489  median rho 0.2274  theta [-0.11, 0.12, 0.09, -0.12, 0.11, -0.12, 0.12] gamma 0.89  (72s)
+  [ 11] -logpost     -320.931  median rho 0.2258  theta [-0.1, 0.1, 0.08, -0.1, 0.1, -0.1, 0.1] gamma 0.91  (72s)
+  [ 12] -logpost     -322.574  median rho 0.2276  theta [-0.09, 0.12, 0.07, -0.12, 0.09, -0.12, 0.14] gamma 0.91  (73s)
+  [ 13] -logpost     -325.907  median rho 0.2349  theta [-0.03, 0.21, 0.04, -0.17, 0.03, -0.21, 0.28] gamma 0.90  (72s)
+  [ 14] -logpost     -323.232  median rho 0.2443  theta [0.03, 0.35, 0.06, -0.22, -0.03, -0.35, 0.43] gamma 0.94  (72s)
+  [ 15] -logpost     -324.985  median rho 0.2376  theta [-0.02, 0.24, 0.05, -0.18, 0.02, -0.24, 0.31] gamma 0.90  (72s)
+  [ 16] -logpost     -324.983  median rho 0.2358  theta [-0.03, 0.22, 0.04, -0.17, 0.03, -0.22, 0.29] gamma 0.90  (73s)
+  [ 17] -logpost     -325.042  median rho 0.2349  theta [-0.03, 0.21, 0.04, -0.17, 0.03, -0.21, 0.28] gamma 0.90  (72s)
+  [ 18] -logpost     -325.159  median rho 0.2349  theta [-0.03, 0.21, 0.04, -0.17, 0.03, -0.21, 0.28] gamma 0.90  (71s)
+  [ 19] -logpost     -326.381  median rho 0.2349  theta [-0.03, 0.21, 0.04, -0.17, 0.03, -0.21, 0.28] gamma 0.90  (72s)
+  [ 20] -logpost     -326.381  median rho 0.2349  theta [-0.03, 0.21, 0.04, -0.17, 0.03, -0.21, 0.28] gamma 0.90  (72s)
+  [ 21] -logpost     -326.381  median rho 0.2349  theta [-0.03, 0.21, 0.04, -0.17, 0.03, -0.21, 0.28] gamma 0.90  (71s)
+  [ 22] -logpost     -326.381  median rho 0.2349  theta [-0.03, 0.21, 0.04, -0.17, 0.03, -0.21, 0.28] gamma 0.90  (72s)
+  [ 23] -logpost     -326.381  median rho 0.2349  theta [-0.03, 0.21, 0.04, -0.17, 0.03, -0.21, 0.28] gamma 0.90  (71s)
+  [ 24] -logpost     -326.381  median rho 0.2349  theta [-0.03, 0.21, 0.04, -0.17, 0.03, -0.21, 0.28] gamma 0.90  (72s)
+  [ 25] -logpost     -326.381  median rho 0.2349  theta [-0.03, 0.21, 0.04, -0.17, 0.03, -0.21, 0.28] gamma 0.90  (71s)
+  [ 26] -logpost     -326.381  median rho 0.2349  theta [-0.03, 0.21, 0.04, -0.17, 0.03, -0.21, 0.28] gamma 0.90  (71s)
+  [ 27] -logpost     -326.381  median rho 0.2349  theta [-0.03, 0.21, 0.04, -0.17, 0.03, -0.21, 0.28] gamma 0.90  (71s)
+  [ 28] -logpost     -326.381  median rho 0.2349  theta [-0.03, 0.21, 0.04, -0.17, 0.03, -0.21, 0.28] gamma 0.90  (72s)
+  [ 29] -logpost     -324.173  median rho 0.2508  theta [0.11, 0.47, 0.04, -0.27, -0.11, -0.47, 0.6] gamma 0.90  (72s)
+  [ 30] -logpost     -326.446  median rho 0.2413  theta [0.01, 0.28, 0.04, -0.2, -0.01, -0.28, 0.36] gamma 0.90  (72s)
+  [ 31] -logpost     -326.934  median rho 0.2429  theta [0.03, 0.3, -0.01, -0.24, -0.03, -0.3, 0.44] gamma 0.89  (72s)
+  [ 32] -logpost     -327.669  median rho 0.2414  theta [0.01, 0.29, -0.01, -0.25, -0.01, -0.29, 0.43] gamma 0.91  (72s)
+  [ 33] -logpost     -325.907  median rho 0.2383  theta [-0.03, 0.25, 0.03, -0.22, 0.03, -0.25, 0.34] gamma 0.93  (73s)
+  [ 34] -logpost     -327.390  median rho 0.2412  theta [0.01, 0.29, -0.0, -0.25, -0.01, -0.29, 0.42] gamma 0.91  (71s)
+  [ 35] -logpost     -327.738  median rho 0.2419  theta [0.01, 0.29, -0.0, -0.25, -0.01, -0.29, 0.43] gamma 0.91  (71s)
+  [ 36] -logpost     -328.052  median rho 0.2413  theta [0.0, 0.29, -0.0, -0.25, -0.0, -0.29, 0.42] gamma 0.91  (72s)
+  [ 37] -logpost     -327.359  median rho 0.2436  theta [-0.0, 0.29, 0.02, -0.23, 0.0, -0.29, 0.4] gamma 0.87  (72s)
+  [ 38] -logpost     -328.250  median rho 0.2419  theta [0.0, 0.29, 0.0, -0.25, -0.0, -0.29, 0.42] gamma 0.90  (72s)
+  [ 39] -logpost     -327.933  median rho 0.2425  theta [-0.01, 0.28, 0.02, -0.24, 0.01, -0.28, 0.4] gamma 0.89  (72s)
+  [ 40] -logpost     -328.451  median rho 0.2419  theta [0.0, 0.29, 0.0, -0.25, -0.0, -0.29, 0.42] gamma 0.90  (72s)
+  [ 41] -logpost     -328.508  median rho 0.2419  theta [0.0, 0.29, 0.0, -0.25, -0.0, -0.29, 0.42] gamma 0.90  (71s)
+  [ 42] -logpost     -327.401  median rho 0.2377  theta [-0.05, 0.27, -0.02, -0.3, 0.05, -0.27, 0.42] gamma 0.94  (72s)
+  [ 43] -logpost     -327.262  median rho 0.2406  theta [-0.01, 0.28, 0.0, -0.26, 0.01, -0.28, 0.42] gamma 0.91  (65s)
+  [ 44] -logpost     -327.210  median rho 0.2419  theta [0.0, 0.29, 0.0, -0.25, -0.0, -0.29, 0.42] gamma 0.90  (63s)
+  [ 45] -logpost     -327.251  median rho 0.2419  theta [0.0, 0.29, 0.0, -0.25, -0.0, -0.29, 0.42] gamma 0.90  (62s)
+  [ 46] -logpost     -327.256  median rho 0.2419  theta [0.0, 0.29, 0.0, -0.25, -0.0, -0.29, 0.42] gamma 0.90  (66s)
+  [ 47] -logpost     -327.256  median rho 0.2419  theta [0.0, 0.29, 0.0, -0.25, -0.0, -0.29, 0.42] gamma 0.90  (66s)
+
+MAP: theta {'unp_A': 0.0, 'unp_C': 0.29, 'unp_G': 0.0, 'unp_U': -0.25, 'pair_AU': -0.0, 'pair_CG': -0.29, 'pair_GU': 0.42}  gamma 0.90  converged True
+-log posterior: Turner(gamma0) -311.28 -> MAP -327.26
+-> configs/energetics_logo/aminoacylation_Fam2__in_vitro_.json
+theta {'unp_A': np.float64(0.0), 'unp_C': np.float64(0.29), 'unp_G': np.float64(0.0), 'unp_U': np.float64(-0.25), 'pair_AU': np.float64(-0.0), 'pair_CG': np.float64(-0.29), 'pair_GU': np.float64(0.42)}  gamma 0.90  -> /usr4/ugrad/etopkoc/final_project/data/processed/scores_energetics/logo_aminoacylation_Fam2__in_vitro_
+Janzen_2022_fam21_ribozyme:   0%|          | 0/1953 [00:00<?, ?it/s]                                                                    Janzen_2022_fam21_ribozyme: 1953 variants
+Janzen_2022_fam22_ribozyme:   0%|          | 0/1953 [00:00<?, ?it/s]                                                                    Janzen_2022_fam22_ribozyme: 1953 variants
+Mon Nov 30 17:41:45 EST 2026 done

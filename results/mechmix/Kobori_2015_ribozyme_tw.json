@@ -1,0 +1,49 @@
+{
+ "assay": "Kobori_2015_ribozyme_tw",
+ "score": "soft_2.0",
+ "n": 105,
+ "n_single": 15,
+ "n_double": 90,
+ "full_fit": {
+  "b0": -1.466476012713059,
+  "b1": 781409.1441129394,
+  "k": 0.06940733635746632,
+  "c": -12.274225671746382,
+  "delta": -9.421125914696418,
+  "sigma": 0.7849492747294383,
+  "pi": 0.8000000991210097
+ },
+ "full_fit_elbo_monotone": true,
+ "identifiability": {
+  "pi_sim": 0.8000000991210097,
+  "delta_sim": -9.421125914696418,
+  "pi_hat": 0.999999,
+  "auroc_z": NaN,
+  "n_pos": 5
+ },
+ "t1": {
+  "mixture": {
+   "mean_lpd": -1.3167799699867675,
+   "spearman": 0.4322050392734828
+  },
+  "ensemble_only": {
+   "mean_lpd": -1.4311995853780182,
+   "spearman": -0.08138842324836475
+  },
+  "site_only": {
+   "mean_lpd": -1.2191896499690749,
+   "spearman": 0.3885125833878896
+  },
+  "additive_ge": {
+   "mean_lpd": -1.1010241526802338,
+   "spearman": 0.6595283115220704
+  }
+ },
+ "t3": {
+  "frac_site_positions": 0.8,
+  "n_positions": 5,
+  "frac_deleterious_singles_at_site": 1.0,
+  "frac_site_paired": NaN,
+  "frac_site_unpaired": 0.8
+ }
+}

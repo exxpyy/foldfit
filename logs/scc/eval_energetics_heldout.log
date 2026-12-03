@@ -1,0 +1,58 @@
+=== held-out (10 assays; Approach 3 scores from frozen all-dev fit) ===
+              Ribozyme  tRNA  Aptamer   macro  macro_count_controlled  ribozyme_count_controlled
+soft_learned    0.2722   NaN  -0.0105  0.1308                  0.1294                     0.2083
+soft_turner     0.3185   NaN   0.0116  0.1651                  0.1575                     0.2626
+soft_1.0        0.3535   NaN   0.0359  0.1947                  0.1812                     0.2997
+bhatt           0.2208   NaN  -0.0574  0.0817                  0.1029                     0.1693
+poe_learned     0.3314   NaN  -0.0115  0.1599                  0.1942                     0.2324
+poe_equal       0.3224   NaN  -0.0529  0.1348                  0.1738                     0.2391
+lm_evo2         0.0164   NaN   0.2195  0.1179                  0.0594                    -0.0012
+lm_RNAErnie     0.1414   NaN  -0.0068  0.0673                  0.0870                     0.0398
+
+=== per assay (signed Spearman) ===
+model                         soft_learned  soft_turner  soft_1.0  bhatt  poe_learned  poe_equal  lm_evo2  lm_RNAErnie
+assay                                                                                                                 
+Andreasson_2020_ribozyme             0.177        0.216     0.227  0.252        0.367      0.414    0.395        0.226
+Beck_2022_ribozyme                   0.265        0.320     0.327  0.171        0.361      0.342   -0.170        0.198
+Kobori_2015_ribozyme_j12             0.260        0.374     0.558  0.451        0.236      0.376    0.341        0.024
+Kobori_2015_ribozyme_p4              0.561        0.698     0.769  0.476        0.481      0.424   -0.186        0.413
+Kobori_2018_ribozyme                 0.086        0.105     0.127 -0.111        0.117     -0.013    0.072        0.023
+Roberts_2023_HDV_ribozyme            0.271        0.271     0.281  0.081        0.266      0.195   -0.047        0.024
+Roberts_2023_cepeb3_ribozyme         0.266        0.320     0.327  0.177        0.368      0.352   -0.169        0.209
+Roberts_2023_hp_ribozyme             0.200        0.222     0.204  0.260        0.286      0.335   -0.112       -0.001
+Tome_2014_GFP_aptamer               -0.010        0.012     0.036 -0.057       -0.011     -0.053    0.219       -0.007
+Zhang_2020_cpeb3_ribozyme            0.363        0.341     0.361  0.230        0.500      0.477    0.023        0.156
+
+=== ribozymes (9 assays): mean difference, family-group cluster bootstrap 95% CI (B = 5000), wins, Wilcoxon ===
+  [raw]
+    soft_learned - soft_turner  -0.0464  [-0.0545, -0.0199]  wins 1/9  Wilcoxon p 0.0273  excludes 0
+    soft_learned - soft_1.0     -0.0814  [-0.1029, -0.0150]  wins 1/9  Wilcoxon p 0.0078  excludes 0
+    soft_learned - bhatt        +0.0513  [-0.0673, +0.1293]  wins 6/9  Wilcoxon p 0.2031  
+    soft_learned - lm_evo2      +0.2558  [-0.1021, +0.3580]  wins 7/9  Wilcoxon p 0.0391  
+    soft_learned - lm_RNAErnie  +0.1308  [+0.0070, +0.1671]  wins 8/9  Wilcoxon p 0.0078  excludes 0
+    poe_learned  - poe_equal    +0.0090  [-0.0479, +0.0851]  wins 6/9  Wilcoxon p 0.6523  
+  [count-controlled]
+    soft_learned - soft_turner  -0.0543  [-0.0672, -0.0165]  wins 0/9  Wilcoxon p 0.0039  excludes 0
+    soft_learned - soft_1.0     -0.0915  [-0.1192, -0.0135]  wins 0/9  Wilcoxon p 0.0039  excludes 0
+    soft_learned - bhatt        +0.0390  [-0.0603, +0.1201]  wins 6/9  Wilcoxon p 0.3594  
+    soft_learned - lm_evo2      +0.2094  [-0.1246, +0.3048]  wins 6/9  Wilcoxon p 0.0547  
+    soft_learned - lm_RNAErnie  +0.1684  [-0.0016, +0.2170]  wins 8/9  Wilcoxon p 0.0117  
+    poe_learned  - poe_equal    -0.0067  [-0.0509, +0.0731]  wins 5/9  Wilcoxon p 0.7344  
+
+=== all 10 assays: mean difference, family-group cluster bootstrap 95% CI (B = 5000), wins, Wilcoxon ===
+  [raw]
+    soft_learned - soft_turner  -0.0439  [-0.0536, -0.0204]  wins 1/10  Wilcoxon p 0.0195  excludes 0
+    soft_learned - soft_1.0     -0.0779  [-0.1001, -0.0212]  wins 1/10  Wilcoxon p 0.0039  excludes 0
+    soft_learned - bhatt        +0.0509  [-0.0444, +0.1071]  wins 7/10  Wilcoxon p 0.1934  
+    soft_learned - lm_evo2      +0.2072  [-0.1740, +0.3338]  wins 7/10  Wilcoxon p 0.0645  
+    soft_learned - lm_RNAErnie  +0.1173  [-0.0086, +0.1593]  wins 8/10  Wilcoxon p 0.0098  
+    poe_learned  - poe_equal    +0.0122  [-0.0301, +0.0595]  wins 7/10  Wilcoxon p 0.5566  
+  [count-controlled]
+    soft_learned - soft_turner  -0.0491  [-0.0649, -0.0097]  wins 0/10  Wilcoxon p 0.0020  excludes 0
+    soft_learned - soft_1.0     -0.0835  [-0.1147, -0.0114]  wins 0/10  Wilcoxon p 0.0020  excludes 0
+    soft_learned - bhatt        +0.0365  [-0.0454, +0.0866]  wins 7/10  Wilcoxon p 0.3223  
+    soft_learned - lm_evo2      +0.1815  [-0.1210, +0.2825]  wins 6/10  Wilcoxon p 0.0840  
+    soft_learned - lm_RNAErnie  +0.1432  [-0.0384, +0.2061]  wins 8/10  Wilcoxon p 0.0371  
+    poe_learned  - poe_equal    -0.0013  [-0.0313, +0.0555]  wins 6/10  Wilcoxon p 0.6250  
+
+-> /usr4/ugrad/etopkoc/final_project/results/energetics_held-out.csv

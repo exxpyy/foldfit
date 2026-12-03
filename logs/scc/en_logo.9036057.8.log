@@ -1,0 +1,54 @@
+Mon Nov 30 16:50:41 EST 2026 group: hammerhead -> configs/energetics_logo/hammerhead.json on 16 cores
+20 dev assays, 5882 sequences (m = 300 per assay + WT); leave out: hammerhead
+  [  1] -logpost     -288.598  median rho 0.2091  theta [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] gamma 1.00  (73s)
+  [  2] -logpost     -288.629  median rho 0.2091  theta [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] gamma 1.00  (72s)
+  [  3] -logpost     -143.375  median rho 0.1271  theta [-1.0, 1.0, 1.0, -1.0, 1.0, -1.0, 1.0] gamma 0.10  (71s)
+  [  4] -logpost     -298.229  median rho 0.2262  theta [-0.11, 0.11, 0.11, -0.11, 0.11, -0.11, 0.11] gamma 0.90  (71s)
+  [  5] -logpost     -161.095  median rho 0.1262  theta [-0.87, 0.84, 0.57, -1.0, 0.87, -0.84, 1.0] gamma 0.13  (70s)
+  [  6] -logpost     -300.740  median rho 0.2410  theta [-0.23, 0.22, 0.18, -0.25, 0.23, -0.22, 0.25] gamma 0.78  (71s)
+  [  7] -logpost     -138.987  median rho 0.1271  theta [-1.0, 1.0, 1.0, -1.0, 1.0, -1.0, 1.0] gamma 0.10  (70s)
+  [  8] -logpost     -296.736  median rho 0.2418  theta [-0.25, 0.24, 0.2, -0.26, 0.25, -0.24, 0.26] gamma 0.77  (71s)
+  [  9] -logpost     -300.818  median rho 0.2410  theta [-0.23, 0.22, 0.18, -0.25, 0.23, -0.22, 0.25] gamma 0.78  (74s)
+  [ 10] -logpost     -301.262  median rho 0.2410  theta [-0.23, 0.22, 0.18, -0.25, 0.23, -0.22, 0.25] gamma 0.78  (74s)
+  [ 11] -logpost     -299.841  median rho 0.2412  theta [-0.24, 0.23, 0.19, -0.26, 0.24, -0.23, 0.26] gamma 0.77  (73s)
+  [ 12] -logpost     -301.009  median rho 0.2410  theta [-0.23, 0.22, 0.18, -0.25, 0.23, -0.22, 0.25] gamma 0.78  (74s)
+  [ 13] -logpost     -301.262  median rho 0.2410  theta [-0.23, 0.22, 0.18, -0.25, 0.23, -0.22, 0.25] gamma 0.78  (73s)
+  [ 14] -logpost     -301.262  median rho 0.2410  theta [-0.23, 0.22, 0.18, -0.25, 0.23, -0.22, 0.25] gamma 0.78  (72s)
+  [ 15] -logpost     -139.444  median rho 0.1271  theta [-1.0, 1.0, 1.0, -1.0, 1.0, -1.0, 1.0] gamma 0.10  (71s)
+  [ 16] -logpost     -297.766  median rho 0.2415  theta [-0.25, 0.24, 0.2, -0.27, 0.25, -0.24, 0.27] gamma 0.76  (72s)
+  [ 17] -logpost     -300.875  median rho 0.2410  theta [-0.23, 0.22, 0.18, -0.25, 0.23, -0.22, 0.25] gamma 0.78  (75s)
+  [ 18] -logpost     -301.364  median rho 0.2410  theta [-0.23, 0.22, 0.18, -0.25, 0.23, -0.22, 0.25] gamma 0.78  (77s)
+  [ 19] -logpost     -300.016  median rho 0.2078  theta [-0.07, 0.02, -0.41, -0.26, 0.07, -0.02, 0.26] gamma 0.81  (75s)
+  [ 20] -logpost     -304.890  median rho 0.2387  theta [-0.21, 0.2, 0.12, -0.25, 0.21, -0.2, 0.25] gamma 0.78  (74s)
+  [ 21] -logpost     -306.562  median rho 0.2346  theta [-0.19, 0.18, 0.05, -0.25, 0.19, -0.18, 0.25] gamma 0.79  (75s)
+  [ 22] -logpost     -304.948  median rho 0.2236  theta [-0.13, 0.1, -0.18, -0.26, 0.13, -0.1, 0.26] gamma 0.80  (73s)
+  [ 23] -logpost     -305.009  median rho 0.2300  theta [-0.16, 0.14, -0.06, -0.25, 0.16, -0.14, 0.25] gamma 0.79  (70s)
+  [ 24] -logpost     -204.654  median rho 0.1328  theta [-0.36, 0.84, 0.0, -0.82, 0.36, -0.84, 1.0] gamma 0.10  (73s)
+  [ 25] -logpost     -307.483  median rho 0.2385  theta [-0.19, 0.25, -0.05, -0.34, 0.19, -0.25, 0.37] gamma 0.69  (74s)
+  [ 26] -logpost     -286.696  median rho 0.2036  theta [-0.3, 0.45, 0.24, -0.42, 0.3, -0.45, 0.48] gamma 0.55  (72s)
+  [ 27] -logpost     -304.147  median rho 0.2395  theta [-0.2, 0.26, -0.03, -0.34, 0.2, -0.26, 0.37] gamma 0.68  (72s)
+  [ 28] -logpost     -306.787  median rho 0.2385  theta [-0.19, 0.25, -0.05, -0.34, 0.19, -0.25, 0.37] gamma 0.69  (72s)
+  [ 29] -logpost     -307.893  median rho 0.2385  theta [-0.19, 0.25, -0.05, -0.34, 0.19, -0.25, 0.37] gamma 0.69  (71s)
+  [ 30] -logpost     -307.895  median rho 0.2385  theta [-0.19, 0.25, -0.05, -0.34, 0.19, -0.25, 0.37] gamma 0.69  (72s)
+  [ 31] -logpost     -307.895  median rho 0.2385  theta [-0.19, 0.25, -0.05, -0.34, 0.19, -0.25, 0.37] gamma 0.69  (73s)
+  [ 32] -logpost     -307.895  median rho 0.2385  theta [-0.19, 0.25, -0.05, -0.34, 0.19, -0.25, 0.37] gamma 0.69  (73s)
+  [ 33] -logpost     -307.895  median rho 0.2385  theta [-0.19, 0.25, -0.05, -0.34, 0.19, -0.25, 0.37] gamma 0.69  (73s)
+  [ 34] -logpost     -307.895  median rho 0.2385  theta [-0.19, 0.25, -0.05, -0.34, 0.19, -0.25, 0.37] gamma 0.69  (73s)
+  [ 35] -logpost     -307.895  median rho 0.2385  theta [-0.19, 0.25, -0.05, -0.34, 0.19, -0.25, 0.37] gamma 0.69  (73s)
+  [ 36] -logpost     -155.697  median rho 0.1189  theta [-0.63, 1.0, 1.0, -0.75, 0.63, -1.0, 0.92] gamma 0.10  (72s)
+  [ 37] -logpost     -301.990  median rho 0.2277  theta [-0.24, 0.33, 0.07, -0.38, 0.24, -0.33, 0.43] gamma 0.62  (71s)
+  [ 38] -logpost     -304.205  median rho 0.2393  theta [-0.2, 0.26, -0.03, -0.35, 0.2, -0.26, 0.38] gamma 0.68  (70s)
+  [ 39] -logpost     -307.581  median rho 0.2385  theta [-0.19, 0.25, -0.05, -0.34, 0.19, -0.25, 0.37] gamma 0.69  (73s)
+  [ 40] -logpost     -307.886  median rho 0.2385  theta [-0.19, 0.25, -0.05, -0.34, 0.19, -0.25, 0.37] gamma 0.69  (73s)
+  [ 41] -logpost     -307.892  median rho 0.2385  theta [-0.19, 0.25, -0.05, -0.34, 0.19, -0.25, 0.37] gamma 0.69  (73s)
+  [ 42] -logpost     -307.895  median rho 0.2385  theta [-0.19, 0.25, -0.05, -0.34, 0.19, -0.25, 0.37] gamma 0.69  (73s)
+  [ 43] -logpost     -307.895  median rho 0.2385  theta [-0.19, 0.25, -0.05, -0.34, 0.19, -0.25, 0.37] gamma 0.69  (73s)
+  [ 44] -logpost     -307.895  median rho 0.2385  theta [-0.19, 0.25, -0.05, -0.34, 0.19, -0.25, 0.37] gamma 0.69  (72s)
+  [ 45] -logpost     -307.895  median rho 0.2385  theta [-0.19, 0.25, -0.05, -0.34, 0.19, -0.25, 0.37] gamma 0.69  (72s)
+
+MAP: theta {'unp_A': -0.19, 'unp_C': 0.25, 'unp_G': -0.05, 'unp_U': -0.34, 'pair_AU': 0.19, 'pair_CG': -0.25, 'pair_GU': 0.37}  gamma 0.69  converged True
+-log posterior: Turner(gamma0) -288.60 -> MAP -307.89
+-> configs/energetics_logo/hammerhead.json
+theta {'unp_A': np.float64(-0.19), 'unp_C': np.float64(0.25), 'unp_G': np.float64(-0.05), 'unp_U': np.float64(-0.34), 'pair_AU': np.float64(0.19), 'pair_CG': np.float64(-0.25), 'pair_GU': np.float64(0.37)}  gamma 0.69  -> /usr4/ugrad/etopkoc/final_project/data/processed/scores_energetics/logo_hammerhead
+Roberts_2023_hh_ribozyme:   0%|          | 0/9045 [00:00<?, ?it/s]                                                                  Roberts_2023_hh_ribozyme: 9045 variants
+Mon Nov 30 17:45:46 EST 2026 done

@@ -1,0 +1,35 @@
+Mon Nov 30 16:44:53 EST 2026 group: NELF-E aptamer -> configs/energetics_logo/NELF_E_aptamer.json on 16 cores
+20 dev assays, 5882 sequences (m = 300 per assay + WT); leave out: NELF-E aptamer
+  [  1] -logpost     -292.312  median rho 0.2207  theta [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] gamma 1.00  (71s)
+  [  2] -logpost     -292.343  median rho 0.2207  theta [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] gamma 1.00  (72s)
+  [  3] -logpost     -141.181  median rho 0.1175  theta [-1.0, 1.0, 1.0, -1.0, 1.0, -1.0, 1.0] gamma 0.10  (70s)
+  [  4] -logpost     -300.722  median rho 0.2251  theta [-0.09, 0.09, 0.09, -0.09, 0.09, -0.09, 0.09] gamma 0.92  (70s)
+  [  5] -logpost     -296.038  median rho 0.2229  theta [-0.04, 0.04, 0.04, -0.04, 0.04, -0.04, 0.04] gamma 0.97  (71s)
+  [  6] -logpost     -307.909  median rho 0.2328  theta [-0.15, 0.14, 0.05, -0.24, 0.15, -0.14, 0.27] gamma 0.75  (70s)
+  [  7] -logpost     -231.203  median rho 0.1490  theta [-0.48, 0.47, 0.08, -0.87, 0.48, -0.47, 0.96] gamma 0.10  (65s)
+  [  8] -logpost     -296.341  median rho 0.2092  theta [-0.27, 0.27, 0.06, -0.48, 0.27, -0.27, 0.53] gamma 0.50  (65s)
+  [  9] -logpost     -308.630  median rho 0.2359  theta [-0.18, 0.18, 0.05, -0.31, 0.18, -0.18, 0.33] gamma 0.69  (68s)
+  [ 10] -logpost     -149.556  median rho 0.1493  theta [-1.0, 1.0, 0.24, -1.0, 1.0, -1.0, 1.0] gamma 0.10  (70s)
+  [ 11] -logpost     -306.523  median rho 0.2392  theta [-0.21, 0.21, 0.06, -0.33, 0.21, -0.21, 0.36] gamma 0.66  (72s)
+  [ 12] -logpost     -308.353  median rho 0.2362  theta [-0.19, 0.18, 0.05, -0.31, 0.19, -0.18, 0.34] gamma 0.68  (72s)
+  [ 13] -logpost     -308.832  median rho 0.2359  theta [-0.18, 0.18, 0.05, -0.31, 0.18, -0.18, 0.33] gamma 0.69  (73s)
+  [ 14] -logpost     -309.334  median rho 0.2356  theta [-0.18, 0.18, 0.05, -0.31, 0.18, -0.18, 0.34] gamma 0.69  (72s)
+  [ 15] -logpost     -309.444  median rho 0.2360  theta [-0.18, 0.18, 0.05, -0.31, 0.18, -0.18, 0.34] gamma 0.68  (72s)
+  [ 16] -logpost     -309.522  median rho 0.2362  theta [-0.19, 0.18, 0.05, -0.31, 0.19, -0.18, 0.34] gamma 0.68  (71s)
+  [ 17] -logpost     -309.567  median rho 0.2362  theta [-0.19, 0.18, 0.05, -0.31, 0.19, -0.18, 0.34] gamma 0.68  (71s)
+  [ 18] -logpost     -309.567  median rho 0.2362  theta [-0.19, 0.18, 0.05, -0.31, 0.19, -0.18, 0.34] gamma 0.68  (71s)
+  [ 19] -logpost     -309.567  median rho 0.2362  theta [-0.19, 0.18, 0.05, -0.31, 0.19, -0.18, 0.34] gamma 0.68  (71s)
+  [ 20] -logpost     -148.421  median rho 0.1498  theta [-1.0, 1.0, 0.29, -1.0, 1.0, -1.0, 1.0] gamma 0.10  (71s)
+  [ 21] -logpost     -305.294  median rho 0.2376  theta [-0.23, 0.23, 0.07, -0.35, 0.23, -0.23, 0.38] gamma 0.65  (71s)
+  [ 22] -logpost     -309.086  median rho 0.2362  theta [-0.19, 0.18, 0.05, -0.31, 0.19, -0.18, 0.34] gamma 0.68  (72s)
+  [ 23] -logpost     -309.242  median rho 0.2362  theta [-0.19, 0.18, 0.05, -0.31, 0.19, -0.18, 0.34] gamma 0.68  (71s)
+  [ 24] -logpost     -309.242  median rho 0.2362  theta [-0.19, 0.18, 0.05, -0.31, 0.19, -0.18, 0.34] gamma 0.68  (71s)
+  [ 25] -logpost     -309.324  median rho 0.2362  theta [-0.19, 0.18, 0.05, -0.31, 0.19, -0.18, 0.34] gamma 0.68  (72s)
+  [ 26] -logpost     -309.458  median rho 0.2362  theta [-0.19, 0.18, 0.05, -0.31, 0.19, -0.18, 0.34] gamma 0.68  (71s)
+
+MAP: theta {'unp_A': -0.19, 'unp_C': 0.18, 'unp_G': 0.05, 'unp_U': -0.31, 'pair_AU': 0.19, 'pair_CG': -0.18, 'pair_GU': 0.34}  gamma 0.68  converged True
+-log posterior: Turner(gamma0) -292.31 -> MAP -309.46
+-> configs/energetics_logo/NELF_E_aptamer.json
+theta {'unp_A': np.float64(-0.19), 'unp_C': np.float64(0.18), 'unp_G': np.float64(0.05), 'unp_U': np.float64(-0.31), 'pair_AU': np.float64(0.19), 'pair_CG': np.float64(-0.18), 'pair_GU': np.float64(0.34)}  gamma 0.68  -> /usr4/ugrad/etopkoc/final_project/data/processed/scores_energetics/logo_NELF_E_aptamer
+Tome_2014_NELFE_aptamer:   0%|          | 0/2652 [00:00<?, ?it/s]                                                                 Tome_2014_NELFE_aptamer: 2652 variants
+Mon Nov 30 17:15:58 EST 2026 done

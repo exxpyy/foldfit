@@ -1,0 +1,45 @@
+17 out-of-scope assays with construct <= 425 nt (of 39 out of scope)
+  Ke_2017_mRNA                       n=  5559  bhatt +0.165  S1 +0.212
+  Julien_2016_mRNA                   n=   189  bhatt +0.163  S1 +0.142
+  SR43C_ARATH_Tsuboyama_2023_2N88    n=  1663  bhatt +0.084  S1 -0.151
+  BCHB_CHLTE_Tsuboyama_2023_2KRU     n=  1652  bhatt +0.075  S1 -0.058
+  POLG_PESV_Tsuboyama_2023_2MXD      n=  6287  bhatt +0.031  S1 -0.093
+  SPTN1_CHICK_Tsuboyama_2023_1TUD    n=  3485  bhatt +0.142  S1 +0.038
+  RCRO_LAMBD_Tsuboyama_2023_1ORC     n=  2401  bhatt +0.188  S1 -0.152
+  OBSCN_HUMAN_Tsuboyama_2023_1V1C    n=  3421  bhatt +0.163  S1 +0.042
+  DOCK1_MOUSE_Tsuboyama_2023_2M0Y    n=  3099  bhatt +0.109  S1 +0.002
+  PSAE_PICP2_Tsuboyama_2023_1PSE     n=  1616  bhatt +0.052  S1 -0.003
+  PKN1_HUMAN_Tsuboyama_2023_1URF     n=  1305  bhatt -0.003  S1 +0.039
+  HECD1_HUMAN_Tsuboyama_2023_3DKM    n=  6835  bhatt +0.064  S1 +0.101
+  IF1_ECOLI_Kelsic_2016              n=  1367  bhatt +0.009  S1 -0.040
+  TAT_HV1BR_Fernandes_2016           n=  1577  bhatt +0.117  S1 -0.089
+  F7YBW8_MESOW_Ding_2023             n=  7922  bhatt +0.235  S1 +0.083
+  CCDB_ECOLI_Adkar_2012              n=  1176  bhatt -0.034  S1 -0.028
+  SUMO1_HUMAN_Weile_2017             n=  1700  bhatt +0.092  S1 +0.060
+
+=== out-of-scope assays (hypothesis does not predict these) ===
+                          assay      rna_type  length    n  n_mut_median  bhatt  overlap     S1
+                   Ke_2017_mRNA mRNA-splicing      51 5559         6.000  0.165    0.232  0.212
+               Julien_2016_mRNA mRNA-splicing      63  189         1.000  0.163    0.150  0.142
+SR43C_ARATH_Tsuboyama_2023_2N88   mRNA-coding     144 1663        12.000  0.084    0.042 -0.151
+ BCHB_CHLTE_Tsuboyama_2023_2KRU   mRNA-coding     156 1652        18.000  0.075    0.063 -0.058
+  POLG_PESV_Tsuboyama_2023_2MXD   mRNA-coding     159 6287        15.000  0.031   -0.002 -0.093
+SPTN1_CHICK_Tsuboyama_2023_1TUD   mRNA-coding     180 3485        16.000  0.142    0.180  0.038
+ RCRO_LAMBD_Tsuboyama_2023_1ORC   mRNA-coding     189 2401         8.000  0.188    0.181 -0.152
+OBSCN_HUMAN_Tsuboyama_2023_1V1C   mRNA-coding     195 3421         9.000  0.163    0.136  0.042
+DOCK1_MOUSE_Tsuboyama_2023_2M0Y   mRNA-coding     198 3099        10.000  0.109    0.098  0.002
+ PSAE_PICP2_Tsuboyama_2023_1PSE   mRNA-coding     204 1616        15.000  0.052    0.027 -0.003
+ PKN1_HUMAN_Tsuboyama_2023_1URF   mRNA-coding     213 1305         9.000 -0.003    0.018  0.039
+HECD1_HUMAN_Tsuboyama_2023_3DKM   mRNA-coding     216 6835        17.000  0.064    0.040  0.101
+          IF1_ECOLI_Kelsic_2016   mRNA-coding     219 1367         2.000  0.009   -0.077 -0.040
+       TAT_HV1BR_Fernandes_2016   mRNA-coding     258 1577         2.000  0.117    0.057 -0.089
+         F7YBW8_MESOW_Ding_2023   mRNA-coding     282 7922         9.000  0.235    0.183  0.083
+          CCDB_ECOLI_Adkar_2012   mRNA-coding     306 1176         2.000 -0.034    0.007 -0.028
+         SUMO1_HUMAN_Weile_2017   mRNA-coding     306 1700         2.000  0.092    0.065  0.060
+
+=== bhatt: in scope vs out of scope ===
+  out of scope (17 assays, 51-306 nt): mean +0.0971, median +0.0916, |rho| > 0.1 in 8/17
+  in scope: see results/log.md 17 (ribozyme mean 0.1724, macro 0.1875)
+
+  one-sided Wilcoxon of out-of-scope bhatt vs 0: p 0.0002 (two-sided)
+-> results/out_of_scope_control.csv

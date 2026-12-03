@@ -1,0 +1,10 @@
+NELF-E aptamer
+TPR polymerase (in vitro)
+aminoacylation Fam1 (in vitro)
+aminoacylation Fam2 (in vitro)
+aminoacylation Fam3 (in vitro)
+class II ligase (in vitro)
+group I intron
+hammerhead
+tRNA
+twister / twister-sister

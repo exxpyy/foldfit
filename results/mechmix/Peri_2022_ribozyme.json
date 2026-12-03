@@ -1,0 +1,49 @@
+{
+ "assay": "Peri_2022_ribozyme",
+ "score": "soft_2.0",
+ "n": 210,
+ "n_single": 21,
+ "n_double": 189,
+ "full_fit": {
+  "b0": -1.8408388095988049,
+  "b1": 5711454.298685658,
+  "k": 0.21349711584885506,
+  "c": -14.369916118943687,
+  "delta": -3.201661190958696,
+  "sigma": 0.651311444272372,
+  "pi": 0.285714285714286
+ },
+ "full_fit_elbo_monotone": true,
+ "identifiability": {
+  "pi_sim": 0.285714285714286,
+  "delta_sim": -3.201661190958696,
+  "pi_hat": 0.3667580841791715,
+  "auroc_z": NaN,
+  "n_pos": 7
+ },
+ "t1": {
+  "mixture": {
+   "mean_lpd": -1.024558485077795,
+   "spearman": 0.7193768566180639
+  },
+  "ensemble_only": {
+   "mean_lpd": -1.3899766444614627,
+   "spearman": 0.25503461367766683
+  },
+  "site_only": {
+   "mean_lpd": -1.19028417790131,
+   "spearman": 0.5587406650779759
+  },
+  "additive_ge": {
+   "mean_lpd": -0.5701935032515788,
+   "spearman": 0.9197843812460923
+  }
+ },
+ "t3": {
+  "frac_site_positions": 0.2857142857142857,
+  "n_positions": 7,
+  "frac_deleterious_singles_at_site": 0.5,
+  "frac_site_paired": 0.3333333333333333,
+  "frac_site_unpaired": 0.25
+ }
+}

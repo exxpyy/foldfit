@@ -1,0 +1,41 @@
+10 assays, score = bhatt, schemes = ['position']
+
+
+=== held-out log predictive density per variant, position CV ===
+                       assay  lpd_position_full  lpd_position_ensemble_only  lpd_position_site_only  lpd_position_additive
+    Andreasson_2020_ribozyme            -1.5188                     -1.3958                 -1.4940                -1.5281
+          Beck_2022_ribozyme            -1.3414                     -1.4037                 -1.3793                -1.3258
+    Kobori_2015_ribozyme_j12            -1.6944                     -1.9103                 -1.8779                -1.7040
+     Kobori_2015_ribozyme_p4            -1.7384                     -1.6498                 -1.4612                -1.7406
+        Kobori_2018_ribozyme            -1.4158                     -1.4722                 -1.4210                -1.4177
+Roberts_2023_cepeb3_ribozyme            -1.3353                     -1.4046                 -1.4087                -1.3216
+   Roberts_2023_HDV_ribozyme            -1.2998                     -1.4164                 -1.4428                -1.2984
+    Roberts_2023_hp_ribozyme            -1.3838                     -1.4140                 -1.4064                -1.3776
+       Tome_2014_GFP_aptamer            -1.4367                     -1.4284                 -1.4245                -1.4334
+   Zhang_2020_cpeb3_ribozyme            -1.3494                     -1.4066                 -1.3985                -1.3557
+
+median:
+lpd_position_full            -1.3998
+lpd_position_ensemble_only   -1.4152
+lpd_position_site_only       -1.4228
+lpd_position_additive        -1.3977
+  full - ensemble_only : median  0.0568  wins 7/10
+  full - site_only     : median  0.0303  wins 7/10
+  full - additive      : median  0.0003  wins 5/10
+
+=== how much of the latent fitness acts through the folding ensemble ===
+                       assay  additive_alpha  additive_fold_share  additive_var_fold  additive_var_site  full_pi   L
+    Andreasson_2020_ribozyme          0.2281               0.0506             0.0520             0.9764   1.0000  74
+          Beck_2022_ribozyme          0.0935               0.0188             0.0087             0.4572   1.0000  69
+    Kobori_2015_ribozyme_j12          0.1644               0.4226             0.0270             0.0369   1.0000 230
+     Kobori_2015_ribozyme_p4          3.5280               1.0000            12.4471             0.0000   1.0000 190
+        Kobori_2018_ribozyme          0.0156               0.0188             0.0002             0.0127   1.0000 160
+Roberts_2023_cepeb3_ribozyme          0.0839               0.0194             0.0070             0.3552   1.0000  69
+   Roberts_2023_HDV_ribozyme          0.2784               0.0349             0.0775             2.1459   1.0000  87
+    Roberts_2023_hp_ribozyme          0.2182               0.0153             0.0476             3.0632   1.0000  71
+       Tome_2014_GFP_aptamer         -0.0236               0.9763             0.0006             0.0000   1.0000  82
+   Zhang_2020_cpeb3_ribozyme          0.2112               0.0484             0.0446             0.8779   1.0000  81
+
+median fold share of explained latent variance: 0.0416
+
+-> results/spikeslab_summary_held-out_integrate.csv  and  results/spikeslab_integrate/<assay>.json

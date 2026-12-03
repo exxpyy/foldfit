@@ -1,0 +1,4 @@
+Mon Nov 30 00:29:21 EST 2026  host=scc-zk1  task=9  assay=Kobori_2015_ribozyme_tw  slots=8
+energy model: turner2004 at 30 C -> data/processed/scores_T30/
+Kobori_2015_ribozyme_tw:   0%|          | 0/1023 [00:00<?, ?it/s]Kobori_2015_ribozyme_tw:   0%|          | 1/1023 [00:03<51:50,  3.04s/it]Kobori_2015_ribozyme_tw:  19%|█▉        | 193/1023 [00:03<00:09, 85.18it/s]Kobori_2015_ribozyme_tw:  50%|█████     | 513/1023 [00:06<00:05, 100.19it/s]Kobori_2015_ribozyme_tw:  69%|██████▉   | 705/1023 [00:06<00:02, 152.45it/s]Kobori_2015_ribozyme_tw:  94%|█████████▍| 961/1023 [00:06<00:00, 250.20it/s]                                                                            Kobori_2015_ribozyme_tw: 1023 variants, incompatible=0, LM coverage={'lm_evo2': 1.0, 'lm_evo1.5': 1.0, 'lm_evo1': 1.0, 'lm_RNAErnie': 1.0, 'lm_RNA-FM': 1.0, 'lm_NT': 1.0, 'lm_GenSLM': 1.0, 'lm_rinalmo': 1.0}
+Mon Nov 30 00:29:32 EST 2026  done

@@ -1,0 +1,43 @@
+Mon Nov 30 16:48:07 EST 2026 group: class II ligase (in vitro) -> configs/energetics_logo/class_II_ligase__in_vitro_.json on 16 cores
+20 dev assays, 6020 sequences (m = 300 per assay + WT); leave out: class II ligase (in vitro)
+  [  1] -logpost     -303.124  median rho 0.2207  theta [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] gamma 1.00  (82s)
+  [  2] -logpost     -303.178  median rho 0.2207  theta [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] gamma 1.00  (82s)
+  [  3] -logpost     -150.520  median rho 0.0997  theta [-1.0, 1.0, 1.0, -1.0, 1.0, -1.0, 1.0] gamma 0.10  (83s)
+  [  4] -logpost     -312.469  median rho 0.2271  theta [-0.12, 0.12, 0.12, -0.12, 0.12, -0.12, 0.12] gamma 0.89  (84s)
+  [  5] -logpost     -315.846  median rho 0.2310  theta [-0.1, 0.15, 0.14, -0.11, 0.1, -0.15, 0.15] gamma 0.80  (83s)
+  [  6] -logpost     -199.152  median rho 0.1357  theta [-0.07, 0.74, 0.56, -0.26, 0.07, -0.74, 0.73] gamma 0.10  (82s)
+  [  7] -logpost     -315.509  median rho 0.2355  theta [-0.09, 0.2, 0.17, -0.12, 0.09, -0.2, 0.19] gamma 0.75  (84s)
+  [  8] -logpost     -316.340  median rho 0.2316  theta [-0.1, 0.16, 0.14, -0.11, 0.1, -0.16, 0.16] gamma 0.80  (84s)
+  [  9] -logpost     -316.677  median rho 0.2326  theta [-0.1, 0.17, 0.15, -0.11, 0.1, -0.17, 0.17] gamma 0.79  (83s)
+  [ 10] -logpost     -316.285  median rho 0.2315  theta [-0.1, 0.16, 0.15, -0.11, 0.1, -0.16, 0.16] gamma 0.79  (83s)
+  [ 11] -logpost     -317.242  median rho 0.2428  theta [-0.08, 0.3, 0.24, -0.15, 0.08, -0.3, 0.3] gamma 0.76  (83s)
+  [ 12] -logpost     -320.947  median rho 0.2440  theta [-0.06, 0.3, 0.2, -0.16, 0.06, -0.3, 0.33] gamma 0.69  (83s)
+  [ 13] -logpost     -312.034  median rho 0.2463  theta [-0.01, 0.27, 0.05, -0.22, 0.01, -0.27, 0.43] gamma 0.40  (82s)
+  [ 14] -logpost     -319.557  median rho 0.2425  theta [-0.05, 0.29, 0.15, -0.18, 0.05, -0.29, 0.36] gamma 0.60  (84s)
+  [ 15] -logpost     -319.042  median rho 0.2436  theta [-0.06, 0.29, 0.19, -0.17, 0.06, -0.29, 0.34] gamma 0.66  (83s)
+  [ 16] -logpost     -319.680  median rho 0.2441  theta [-0.06, 0.3, 0.2, -0.16, 0.06, -0.3, 0.33] gamma 0.68  (83s)
+  [ 17] -logpost     -259.098  median rho 0.1935  theta [0.02, 0.0, -0.31, -0.29, -0.02, -0.0, 0.35] gamma 0.15  (83s)
+  [ 18] -logpost     -321.211  median rho 0.2428  theta [-0.05, 0.26, 0.13, -0.18, 0.05, -0.26, 0.33] gamma 0.62  (83s)
+  [ 19] -logpost     -314.590  median rho 0.2436  theta [-0.02, 0.13, -0.09, -0.24, 0.02, -0.13, 0.34] gamma 0.38  (83s)
+  [ 20] -logpost     -321.546  median rho 0.2391  theta [-0.04, 0.22, 0.07, -0.2, 0.04, -0.22, 0.33] gamma 0.55  (83s)
+  [ 21] -logpost     -260.901  median rho 0.1203  theta [0.13, -0.21, -0.88, -0.54, -0.13, 0.21, 0.57] gamma 0.10  (82s)
+  [ 22] -logpost     -322.207  median rho 0.2388  theta [-0.03, 0.2, 0.03, -0.21, 0.03, -0.2, 0.35] gamma 0.53  (83s)
+  [ 23] -logpost     -250.522  median rho 0.1551  theta [0.05, -0.0, -0.43, -0.38, -0.05, 0.0, 0.47] gamma 0.10  (84s)
+  [ 24] -logpost     -321.583  median rho 0.2391  theta [-0.03, 0.19, 0.01, -0.22, 0.03, -0.19, 0.35] gamma 0.51  (83s)
+  [ 25] -logpost     -322.025  median rho 0.2386  theta [-0.03, 0.2, 0.02, -0.21, 0.03, -0.2, 0.35] gamma 0.53  (83s)
+  [ 26] -logpost     -322.262  median rho 0.2388  theta [-0.03, 0.2, 0.03, -0.21, 0.03, -0.2, 0.35] gamma 0.53  (82s)
+  [ 27] -logpost     -322.530  median rho 0.2388  theta [-0.03, 0.2, 0.03, -0.21, 0.03, -0.2, 0.35] gamma 0.53  (82s)
+  [ 28] -logpost     -318.360  median rho 0.2411  theta [-0.05, 0.26, 0.11, -0.19, 0.05, -0.26, 0.35] gamma 0.55  (82s)
+  [ 29] -logpost     -321.488  median rho 0.2389  theta [-0.04, 0.21, 0.03, -0.21, 0.04, -0.21, 0.35] gamma 0.53  (82s)
+  [ 30] -logpost     -322.207  median rho 0.2388  theta [-0.03, 0.2, 0.03, -0.21, 0.03, -0.2, 0.35] gamma 0.53  (82s)
+  [ 31] -logpost     -322.530  median rho 0.2388  theta [-0.03, 0.2, 0.03, -0.21, 0.03, -0.2, 0.35] gamma 0.53  (82s)
+  [ 32] -logpost     -322.530  median rho 0.2388  theta [-0.03, 0.2, 0.03, -0.21, 0.03, -0.2, 0.35] gamma 0.53  (82s)
+  [ 33] -logpost     -322.530  median rho 0.2388  theta [-0.03, 0.2, 0.03, -0.21, 0.03, -0.2, 0.35] gamma 0.53  (82s)
+  [ 34] -logpost     -322.530  median rho 0.2388  theta [-0.03, 0.2, 0.03, -0.21, 0.03, -0.2, 0.35] gamma 0.53  (82s)
+
+MAP: theta {'unp_A': -0.03, 'unp_C': 0.2, 'unp_G': 0.03, 'unp_U': -0.21, 'pair_AU': 0.03, 'pair_CG': -0.2, 'pair_GU': 0.35000000000000003}  gamma 0.53  converged True
+-log posterior: Turner(gamma0) -303.12 -> MAP -322.53
+-> configs/energetics_logo/class_II_ligase__in_vitro_.json
+theta {'unp_A': np.float64(-0.03), 'unp_C': np.float64(0.2), 'unp_G': np.float64(0.03), 'unp_U': np.float64(-0.21), 'pair_AU': np.float64(0.03), 'pair_CG': np.float64(-0.2), 'pair_GU': np.float64(0.35)}  gamma 0.53  -> /usr4/ugrad/etopkoc/final_project/data/processed/scores_energetics/logo_class_II_ligase__in_vitro_
+Pitt_2010_ribozyme:   0%|          | 0/162 [00:00<?, ?it/s]                                                           Pitt_2010_ribozyme: 162 variants
+Mon Nov 30 17:35:24 EST 2026 done

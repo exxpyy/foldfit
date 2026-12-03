@@ -1,0 +1,22 @@
+assay,rna_type,fam,split,rho,rho_p
+Tome_2014_NELFE_aptamer,Aptamer,NELF-E aptamer,dev,0.18737279704214133,0.1646963339713618
+McRae_2024_5tu_ribozyme,Ribozyme,TPR polymerase (in vitro),dev,0.4603307890453417,0.05244126057088012
+McRae_2024_t1_ribozyme,Ribozyme,TPR polymerase (in vitro),dev,0.4009169183181551,0.19226728706553473
+Janzen_2022_fam1a1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),dev,0.0344215140160433,0.009747385582429782
+Janzen_2022_fam1b1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),dev,0.0326511440887124,0.020614133506601576
+Janzen_2022_fam21_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),dev,0.21809538153177183,0.2023251838571551
+Janzen_2022_fam22_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),dev,0.14972494175999904,0.12981797742785794
+Janzen_2022_fam31_ribozyme,Ribozyme,aminoacylation Fam3 (in vitro),dev,-0.1784406329461166,-0.1908436757131174
+Pitt_2010_ribozyme,Ribozyme,class II ligase (in vitro),dev,-0.02831008855387647,-0.02831008855387647
+Peri_2022_ribozyme,Ribozyme,group I intron,dev,0.459155377550495,0.24869281353312409
+Soo_2021_ribozyme,Ribozyme,group I intron,dev,0.08119085264388133,0.07172001941320194
+Roberts_2023_hh_ribozyme,Ribozyme,hammerhead,dev,0.44184918245111876,0.4324307396073937
+Domingo_2018_tRNA,tRNA,tRNA,dev,0.4937543444908014,0.28404116357935616
+Guy_2014_tRNA,tRNA,tRNA,dev,0.3664728289410925,0.13477431213521604
+Li_2016_tRNA,tRNA,tRNA,dev,0.5511229753931707,0.1383873039601262
+Kobori_2015_ribozyme_tw,Ribozyme,twister / twister-sister,dev,0.07934313871098334,-0.011931535915585401
+Kobori_2016_osa_ribozyme,Ribozyme,twister / twister-sister,dev,0.2219345750759867,0.20569392949962742
+Roberts_2023_tw_ribozyme,Ribozyme,twister / twister-sister,dev,0.3213407626729503,0.3074622349506997
+Zhang_2024_OR4K15_ribozyme,Ribozyme,twister / twister-sister,dev,0.29703108363358655,0.15508637363973146
+Zhang_2024_line1_full_ribozyme,Ribozyme,twister / twister-sister,dev,0.22915316697953264,0.12016000459330949
+Zhang_2024_line1_mini_ribozyme,Ribozyme,twister / twister-sister,dev,0.1493471660076008,-0.012906998079050078

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FOLD-FIT — live ensemble demo</title>
+<style>
+  :root {
+    --bg: #11151c; --panel: #192029; --line: #2a3340; --ink: #e6edf3; --dim: #93a1b1;
+    --teal: #3fb9a6; --amber: #e0a33e; --red: #e06c75; --blue: #61a6e8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 14px 20px; border-bottom: 1px solid var(--line);
+           display: flex; gap: 18px; align-items: baseline; flex-wrap: wrap; }
+  h1 { font-size: 16px; margin: 0; font-weight: 650; letter-spacing: .01em; }
+  h1 span { color: var(--dim); font-weight: 400; }
+  .wrap { display: grid; grid-template-columns: minmax(380px, 1fr) 460px; gap: 20px; padding: 20px;
+          align-items: start; }
+  @media (max-width: 1100px) { .wrap { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+           padding: 16px; }
+  .panel h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+              color: var(--dim); margin: 0 0 12px; font-weight: 600; }
+  select, button, textarea, input {
+    background: #0e1319; color: var(--ink); border: 1px solid var(--line);
+    border-radius: 6px; padding: 6px 10px; font: inherit; }
+  button { cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--teal); color: var(--teal); }
+  button:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .seq { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 15px;
+         display: flex; flex-wrap: wrap; gap: 1px; margin: 4px 0 2px; user-select: none; }
+  .nt { width: 20px; height: 34px; border-radius: 4px; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; cursor: pointer; position: relative;
+        border: 1px solid transparent; line-height: 1.1; }
+  .nt:hover { border-color: var(--teal); }
+  .nt small { font-size: 8px; color: var(--dim); height: 9px; }
+  .nt.mut { background: #3a2a18; border-color: var(--amber); color: var(--amber); }
+  .nt .up { position: absolute; bottom: 0; left: 2px; right: 2px; height: 3px; border-radius: 2px; }
+  .chip { background: #0e1319; border: 1px solid var(--amber); color: var(--amber);
+          border-radius: 20px; padding: 1px 9px; font-size: 12px;
+          font-family: ui-monospace, monospace; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  td, th { padding: 5px 4px; text-align: right; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; color: var(--dim); font-weight: 400; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim);
+       font-weight: 600; }
+  tr.primary td { color: var(--teal); font-weight: 600; }
+  tr.primary td:first-child { color: var(--teal); }
+  .pos { color: var(--teal); } .neg { color: var(--red); }
+  .hint { color: var(--dim); font-size: 12px; }
+  .bar { height: 8px; background: #0e1319; border: 1px solid var(--line); border-radius: 5px;
+         position: relative; overflow: hidden; margin-top: 6px; }
+  .bar i { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); }
+  .bar b { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--amber); }
+  canvas { display: block; max-width: 100%; }
+  .legend { display: flex; gap: 14px; font-size: 11px; color: var(--dim); margin-top: 8px;
+            flex-wrap: wrap; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+        vertical-align: -1px; margin-right: 4px; }
+  .err { color: var(--red); font-size: 12px; min-height: 18px; }
+  .tabs { display: flex; gap: 4px; margin-bottom: 12px; }
+  .tabs button.on { border-color: var(--teal); color: var(--teal); background: #14241f; }
+  .meta { color: var(--dim); font-size: 12px; }
+  .meta b { color: var(--ink); font-weight: 600; }
+  #tip { position: fixed; pointer-events: none; background: #000d; border: 1px solid var(--line);
+         border-radius: 5px; padding: 4px 8px; font-size: 12px; display: none; z-index: 9;
+         font-family: ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<header>
+  <h1>FOLD-FIT <span>— click a nucleotide, watch the ensemble move</span></h1>
+  <div class="row">
+    <select id="assay"></select>
+    <button id="rand">Random measured variant</button>
+    <button id="reset">Reset to wild type</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div>
+    <div class="panel">
+      <h2>Sequence</h2>
+      <div id="meta" class="meta"></div>
+      <div id="seq" class="seq"></div>
+      <div class="row" style="margin-top:10px">
+        <span class="hint">click = cycle A→C→G→U</span>
+        <span id="chips" class="row"></span>
+      </div>
+      <div class="legend">
+        <span>bar under each base = P(unpaired):</span>
+        <span><i class="sw" style="background:var(--blue)"></i>low</span>
+        <span><i class="sw" style="background:var(--amber)"></i>high</span>
+      </div>
+      <div id="err" class="err"></div>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <h2>Base-pair probability matrix</h2>
+      <div class="tabs">
+        <button data-m="split" class="on">Variant vs WT</button>
+        <button data-m="diff">Difference</button>
+        <button data-m="var">Variant only</button>
+      </div>
+      <canvas id="mat" width="430" height="430"></canvas>
+      <div class="legend" id="matleg"></div>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <h2>Pairing arcs (p &gt; 0.05)</h2>
+      <canvas id="arc" width="430" height="190"></canvas>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--teal)"></i>variant (above)</span>
+        <span><i class="sw" style="background:var(--dim)"></i>wild type (below)</span>
+        <span>opacity = probability</span>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="panel">
+      <h2>Scores, relative to wild type</h2>
+      <table id="scores"><tbody></tbody></table>
+      <p class="hint" id="scorenote" style="margin:12px 0 0"></p>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <h2>Measured fitness</h2>
+      <div id="measured"></div>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <h2>Fold your own sequence</h2>
+      <p class="hint" style="margin:0 0 8px">
+        No reference structure, so only ensemble quantities — this is the free-fold path.</p>
+      <textarea id="own" rows="3" style="width:100%"
+        placeholder="GGGCGACCCUGAUGAGCUUGAGUUUAGCUCGUCACUGUCCA"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button id="foldown">Fold it</button><span id="ownout" class="meta"></span>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="tip"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const BASES = ["A","C","G","U"];
+let A = null, wt = "", seq = "", last = null, mode = "split";
+
+const api = async (path, body) => {
+  const r = await fetch(path, body ? {method:"POST", headers:{"Content-Type":"application/json"},
+                                     body: JSON.stringify(body)} : {});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+};
+
+// ---------------------------------------------------------------- sequence strip
+function drawSeq(unp) {
+  const el = $("#seq"); el.innerHTML = "";
+  for (let i = 0; i < seq.length; i++) {
+    const d = document.createElement("div");
+    d.className = "nt" + (seq[i] !== wt[i] ? " mut" : "");
+    d.title = `position ${i+1}`;
+    const u = unp ? unp[i] : null;
+    d.innerHTML = `<small>${seq[i] !== wt[i] ? wt[i] : ""}</small>${seq[i]}`;
+    if (u !== null) {
+      const bar = document.createElement("div");
+      bar.className = "up";
+      bar.style.background = mixBlueAmber(u);
+      bar.title = `P(unpaired) = ${u.toFixed(3)}`;
+      d.appendChild(bar);
+    }
+    d.onclick = () => {
+      const k = (BASES.indexOf(seq[i]) + 1) % 4;
+      seq = seq.slice(0, i) + BASES[k] + seq.slice(i+1);
+      score();
+    };
+    el.appendChild(d);
+  }
+  const chips = $("#chips"); chips.innerHTML = "";
+  for (let i = 0; i < seq.length; i++) if (seq[i] !== wt[i]) {
+    const c = document.createElement("span");
+    c.className = "chip"; c.textContent = `${wt[i]}${i+1}${seq[i]}`;
+    chips.appendChild(c);
+  }
+}
+const mixBlueAmber = u => {
+  const a = [97,166,232], b = [224,163,62];
+  return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*u)).join(",")})`;
+};
+
+// ---------------------------------------------------------------- matrix
+function drawMatrix(d) {
+  const c = $("#mat"), g = c.getContext("2d"), n = d.n, S = c.width / n;
+  g.fillStyle = "#0e1319"; g.fillRect(0,0,c.width,c.height);
+  const put = (i,j,p,col) => {
+    if (p <= 0.001) return;
+    g.fillStyle = col(Math.min(1, Math.pow(p, 0.55)));
+    g.fillRect(j*S, i*S, Math.max(S,1.2), Math.max(S,1.2));
+  };
+  const teal = a => `rgba(63,185,166,${a})`, grey = a => `rgba(147,161,177,${a})`;
+  const red = a => `rgba(224,108,117,${a})`;
+  const V = new Map(d.bpp.map(([i,j,p]) => [i*n+j, p]));
+  const W = new Map(d.wt_bpp.map(([i,j,p]) => [i*n+j, p]));
+  if (mode === "var") {
+    d.bpp.forEach(([i,j,p]) => { put(i,j,p,teal); put(j,i,p,teal); });
+  } else if (mode === "split") {
+    d.bpp.forEach(([i,j,p]) => put(i,j,p,teal));        // upper triangle: variant
+    d.wt_bpp.forEach(([i,j,p]) => put(j,i,p,grey));     // lower triangle: wild type
+  } else {
+    const keys = new Set([...V.keys(), ...W.keys()]);
+    keys.forEach(k => {
+      const i = Math.floor(k/n), j = k%n, dp = (V.get(k)||0) - (W.get(k)||0);
+      if (Math.abs(dp) < 0.005) return;
+      put(i, j, Math.abs(dp), dp > 0 ? teal : red);
+      put(j, i, Math.abs(dp), dp > 0 ? teal : red);
+    });
+  }
+  // mutated positions as guide lines
+  g.strokeStyle = "rgba(224,163,62,.5)"; g.lineWidth = 1;
+  d.mutations.forEach(m => {
+    g.beginPath(); g.moveTo(m.pos*S+S/2, 0); g.lineTo(m.pos*S+S/2, c.height);
+    g.moveTo(0, m.pos*S+S/2); g.lineTo(c.width, m.pos*S+S/2); g.stroke();
+  });
+  $("#matleg").innerHTML = mode === "split"
+    ? `<span><i class="sw" style="background:var(--teal)"></i>upper: variant</span>
+       <span><i class="sw" style="background:var(--dim)"></i>lower: wild type</span>
+       <span>amber lines = mutated positions</span>`
+    : mode === "diff"
+    ? `<span><i class="sw" style="background:var(--teal)"></i>pair gained</span>
+       <span><i class="sw" style="background:var(--red)"></i>pair lost</span>`
+    : `<span><i class="sw" style="background:var(--teal)"></i>variant pair probability</span>`;
+
+  c.onmousemove = e => {
+    const r = c.getBoundingClientRect();
+    const i = Math.floor((e.clientY - r.top) / (r.height/n));
+    const j = Math.floor((e.clientX - r.left) / (r.width/n));
+    if (i < 0 || j < 0 || i >= n || j >= n) return;
+    const a = Math.min(i,j), b = Math.max(i,j);
+    const t = $("#tip");
+    t.style.display = "block"; t.style.left = (e.clientX+12)+"px"; t.style.top = (e.clientY+12)+"px";
+    t.innerHTML = `${a+1}·${b+1}<br>variant ${(V.get(a*n+b)||0).toFixed(3)}`
+                + `<br>WT ${(W.get(a*n+b)||0).toFixed(3)}`;
+  };
+  c.onmouseleave = () => $("#tip").style.display = "none";
+}
+
+// ---------------------------------------------------------------- arcs
+function drawArcs(d) {
+  const c = $("#arc"), g = c.getContext("2d"), n = d.n;
+  const pad = 14, W = c.width - 2*pad, mid = c.height/2;
+  g.clearRect(0,0,c.width,c.height);
+  g.strokeStyle = "#2a3340"; g.beginPath();
+  g.moveTo(pad, mid); g.lineTo(c.width-pad, mid); g.stroke();
+  const x = i => pad + (i + .5) * (W/n);
+  const arcs = (list, up, col) => list.forEach(([i,j,p]) => {
+    if (p < 0.05) return;
+    g.strokeStyle = col(Math.min(1, p)); g.lineWidth = 1.4;
+    g.beginPath();
+    const r = (x(j)-x(i))/2, cx = (x(i)+x(j))/2;
+    const h = Math.min(mid - 6, r * 0.9);
+    g.ellipse(cx, mid, r, h, 0, up ? Math.PI : 0, up ? 2*Math.PI : Math.PI);
+    g.stroke();
+  });
+  arcs(d.bpp, true, a => `rgba(63,185,166,${a})`);
+  arcs(d.wt_bpp, false, a => `rgba(147,161,177,${a*0.85})`);
+  g.fillStyle = "rgba(224,163,62,.9)";
+  d.mutations.forEach(m => g.fillRect(x(m.pos)-1.5, mid-4, 3, 8));
+}
+
+// ---------------------------------------------------------------- score panel
+const LABELS = {
+  bhatt: ["bhatt — ensemble overlap with WT", "primary zero-shot score (PREREG Amendment 1 F)"],
+  overlap: ["overlap — ensemble agreement", ""],
+  S1: ["S1 — ΔΔG ensemble", "stability only"],
+  S2: ["S2 — Δ log P(reference pairs)", "all reference pairs enforced"],
+  S3: ["S3 — Δ reference agreement", "1 − ensemble defect"],
+  S4: ["S4 — ΔMFE", "baseline"],
+  "soft_1.0": ["soft γ=1 — functional-ensemble log-prob", "Approach 3's trainable score"],
+};
+function drawScores(d) {
+  const t = $("#scores").querySelector("tbody"); t.innerHTML = "";
+  const head = document.createElement("tr");
+  head.innerHTML = "<th>score</th><th>value</th>"; t.appendChild(head);
+  for (const [k,[lab,note]] of Object.entries(LABELS)) {
+    if (!(k in d.scores)) continue;
+    const v = d.scores[k];
+    const tr = document.createElement("tr");
+    if (k === "bhatt") tr.className = "primary";
+    const cls = v === null ? "" : v > 0 ? "pos" : v < 0 ? "neg" : "";
+    tr.innerHTML = `<td>${lab}${note?`<br><span class="hint">${note}</span>`:""}</td>`
+                 + `<td class="${cls}">${v === null ? "−∞" : (v>=0?"+":"") + v.toFixed(4)}</td>`;
+    t.appendChild(tr);
+  }
+  const extra = document.createElement("tr");
+  extra.innerHTML = `<td>ensemble free energy</td><td>${d.g_ens.toFixed(2)} kcal/mol</td>`;
+  t.appendChild(extra);
+  $("#scorenote").innerHTML = d.incompatible
+    ? `<span class="neg">Structurally incompatible:</span> a mutation makes a reference pair
+       impossible, so P(reference pairs) = 0 and S2 is −∞. The pre-registered rule ranks these last
+       for S2 and counts them (PREREG Amendment 1).`
+    : `Every score is 0 at the wild type by construction. Positive = predicted fitter.`;
+}
+
+function drawMeasured(d) {
+  const el = $("#measured");
+  if (!d.measured_available) {
+    el.innerHTML = `<p class="hint" style="margin:0">This exact variant is not in the assay, so
+      there is no measured value to compare against. ${d.n_mut === 0 ? "" :
+      `Try <b>Random measured variant</b> to land on one of the ${A.n_variants.toLocaleString()}
+      that were measured.`}</p>`;
+    return;
+  }
+  const lo = d.y_lo, hi = d.y_hi, f = v => Math.max(0, Math.min(1, (v-lo)/(hi-lo)));
+  // The wild type is not measured in every assay. Fall back to the assay median and label it,
+  // rather than comparing against 0, which is below the whole fitness range here.
+  const haveWT = d.y_wt !== null && d.y_wt !== undefined;
+  const base = haveWT ? d.y_wt : d.y_med;
+  const baseLab = haveWT ? "wild type" : "assay median (the wild type was not measured here)";
+  const agree = (d.scores.bhatt > 0) === (d.measured > base);
+  el.innerHTML = `
+    <div class="meta">measured fitness <b>${d.measured.toFixed(3)}</b>
+      · ${baseLab} <b>${base.toFixed(3)}</b></div>
+    <div class="bar">
+      <b style="left:${f(d.measured)*100}%"></b>
+      <i style="left:${f(base)*100}%"></i>
+    </div>
+    <div class="legend"><span>2nd–98th percentile of this assay</span>
+      <span><i class="sw" style="background:var(--amber)"></i>this variant</span>
+      <span><i class="sw" style="background:var(--ink)"></i>${haveWT ? "wild type" : "median"}</span></div>
+    <p class="hint" style="margin:10px 0 0">
+      Our primary score says <b class="${d.scores.bhatt>0?'pos':'neg'}">${
+        d.scores.bhatt>0?"fitter":"less fit"}</b> than wild type; the measurement puts it <b>${
+        d.measured > base ? "above" : "below"}</b> the ${haveWT ? "wild type" : "assay median"} —
+      <b class="${agree?'pos':'neg'}">${agree ? "agree" : "disagree"}</b>.
+      One variant proves nothing either way; the paper's claim is a rank correlation over all
+      ${A.n_variants.toLocaleString()} of them (this assay: ρ = ${
+        A.our_rho === null ? "n/a" : A.our_rho.toFixed(3)}).</p>`;
+}
+
+// ---------------------------------------------------------------- drive
+async function score() {
+  $("#err").textContent = "";
+  try {
+    const d = await api("/api/score", {assay: A.id, seq});
+    last = d;
+    drawSeq(d.unpaired); drawMatrix(d); drawArcs(d); drawScores(d); drawMeasured(d);
+  } catch (e) { $("#err").textContent = e.message; }
+}
+
+function setAssay(a) {
+  A = a; wt = a.wt; seq = a.wt;
+  $("#meta").innerHTML = `<b>${a.id}</b> · ${a.length} nt · ${a.rna_type} ·
+    ${a.n_variants.toLocaleString()} measured variants · ${a.split} split ·
+    reference: ${a.rfam ? "Rfam " + a.rfam : "WT MFE fallback"} ·
+    our out-of-fold ρ = <b>${a.our_rho === null ? "n/a" : a.our_rho.toFixed(3)}</b>`;
+  score();
+}
+
+$("#reset").onclick = () => { seq = wt; score(); };
+$("#rand").onclick = async () => {
+  // walk to a random measured variant by sampling single/double mutants until one is measured
+  for (let tries = 0; tries < 400; tries++) {
+    let s = wt, k = 1 + Math.floor(Math.random()*3);
+    for (let m = 0; m < k; m++) {
+      const i = Math.floor(Math.random()*wt.length);
+      const alt = BASES.filter(b => b !== s[i]);
+      s = s.slice(0,i) + alt[Math.floor(Math.random()*3)] + s.slice(i+1);
+    }
+    const d = await api("/api/score", {assay: A.id, seq: s});
+    if (d.measured_available) {
+      seq = s; last = d;
+      drawSeq(d.unpaired); drawMatrix(d); drawArcs(d); drawScores(d); drawMeasured(d);
+      return;
+    }
+  }
+  $("#err").textContent = "No measured variant found in 400 random tries — this assay's "
+    + "variant library is sparse in sequence space. Click nucleotides instead.";
+};
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); mode = b.dataset.m; if (last) drawMatrix(last);
+});
+$("#foldown").onclick = async () => {
+  $("#ownout").textContent = "folding…";
+  try {
+    const d = await api("/api/fold", {seq: $("#own").value});
+    $("#ownout").innerHTML = `<b>${d.n} nt</b> · ΔG<sub>ens</sub> ${d.g_ens.toFixed(2)} kcal/mol ·
+      MFE ${d.mfe_energy.toFixed(2)} · expected paired bases ${d.paired_expect.toFixed(1)}
+      <br><span style="font-family:ui-monospace">${d.mfe}</span>`;
+  } catch (e) { $("#ownout").innerHTML = `<span class="neg">${e.message}</span>`; }
+};
+
+api("/api/assays").then(({assays}) => {
+  const sel = $("#assay");
+  assays.forEach((a,i) => {
+    const o = document.createElement("option");
+    o.value = i; o.textContent = `${a.id} (${a.length} nt, ρ=${
+      a.our_rho === null ? "n/a" : a.our_rho.toFixed(2)})`;
+    sel.appendChild(o);
+  });
+  sel.onchange = () => setAssay(assays[sel.value]);
+  setAssay(assays[0]);
+}).catch(e => $("#err").textContent = e.message);
+</script>
+</body>
+</html>

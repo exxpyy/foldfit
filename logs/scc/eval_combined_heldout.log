@@ -1,0 +1,41 @@
+=== held-out: leaderboard metric (signed Spearman, mean within type, mean of type means) ===
+             Ribozyme  tRNA  Aptamer   macro  macro_count_controlled
+poe_equal      0.3224   NaN  -0.0529  0.1348                  0.1738
+poe_hier       0.3306   NaN  -0.0572  0.1367                  0.1815
+poe_fa         0.3344   NaN  -0.0529  0.1408                  0.1745
+bhatt          0.2208   NaN  -0.0574  0.0817                  0.1029
+cm             0.2914   NaN      NaN  0.2914                  0.2691
+lm_RNAErnie    0.1414   NaN  -0.0068  0.0673                  0.0870
+lm_evo2        0.0164   NaN   0.2195  0.1179                  0.0594
+lm_NT          0.0877   NaN  -0.2351 -0.0737                  0.0339
+lm_evo1.5      0.0078   NaN   0.0447  0.0262                  0.0066
+lm_evo1       -0.1120   NaN   0.0403 -0.0358                 -0.0517
+lm_GenSLM     -0.0895   NaN   0.1221  0.0163                  0.0216
+
+=== per assay ===
+model                         poe_equal  poe_hier  poe_fa  bhatt     cm  lm_RNAErnie  lm_evo2  lm_NT  lm_evo1.5  lm_evo1  lm_GenSLM
+assay                                                                                                                              
+Andreasson_2020_ribozyme          0.414     0.437   0.442  0.252  0.435        0.226    0.395  0.048      0.198   -0.034      0.071
+Beck_2022_ribozyme                0.342     0.366   0.403  0.171  0.405        0.198   -0.170  0.082     -0.229   -0.217      0.122
+Kobori_2015_ribozyme_j12          0.376     0.347   0.028  0.451  0.120        0.024    0.341  0.078      0.353   -0.195     -0.463
+Kobori_2015_ribozyme_p4           0.424     0.278   0.419  0.476 -0.127        0.413   -0.186  0.062      0.154   -0.064     -0.427
+Kobori_2018_ribozyme             -0.013     0.014   0.104 -0.111  0.088        0.023    0.072  0.132      0.058    0.005     -0.121
+Roberts_2023_HDV_ribozyme         0.195     0.229   0.276  0.081  0.278        0.024   -0.047  0.087     -0.132   -0.178      0.089
+Roberts_2023_cepeb3_ribozyme      0.352     0.375   0.408  0.177  0.410        0.209   -0.169  0.084     -0.234   -0.198      0.135
+Roberts_2023_hp_ribozyme          0.335     0.388   0.334  0.260  0.419       -0.001   -0.112  0.025     -0.205   -0.130     -0.061
+Tome_2014_GFP_aptamer            -0.053    -0.057  -0.053 -0.057    NaN       -0.007    0.219 -0.235      0.045    0.040      0.122
+Zhang_2020_cpeb3_ribozyme         0.477     0.542   0.596  0.230  0.595        0.156    0.023  0.192      0.108    0.004     -0.151
+
+=== ribozymes (9 assays): mean difference, family-group cluster bootstrap 95% CI, wins, Wilcoxon ===
+  [raw]
+    poe_equal - lm_RNAErnie  +0.1810  [+0.0575, +0.2619]  wins 8/9  Wilcoxon p 0.0117  excludes 0
+    poe_equal - lm_evo2      +0.3060  [-0.0330, +0.4029]  wins 8/9  Wilcoxon p 0.0195  
+    poe_equal - bhatt        +0.1016  [+0.0871, +0.1400]  wins 7/9  Wilcoxon p 0.0195  excludes 0
+    poe_equal - cm           +0.0310  [-0.0919, +0.0720]  wins 2/9  Wilcoxon p 0.5703  
+  [count-controlled]
+    poe_equal - lm_RNAErnie  +0.1993  [+0.0525, +0.2739]  wins 8/9  Wilcoxon p 0.0078  excludes 0
+    poe_equal - lm_evo2      +0.2403  [-0.0391, +0.3383]  wins 7/9  Wilcoxon p 0.0273  
+    poe_equal - bhatt        +0.0698  [+0.0482, +0.1444]  wins 7/9  Wilcoxon p 0.3008  excludes 0
+    poe_equal - cm           -0.0300  [-0.1344, -0.0020]  wins 2/9  Wilcoxon p 0.4961  excludes 0
+
+-> /usr4/ugrad/etopkoc/final_project/results/combined_held-out.csv

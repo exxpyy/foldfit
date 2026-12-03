@@ -1,0 +1,98 @@
+=== all (31 assays; Approach 3 scores from dev: LOGO fits; held-out: frozen fit) ===
+              Ribozyme    tRNA  Aptamer   macro  macro_count_controlled  ribozyme_count_controlled
+soft_learned    0.1801  0.3058   0.0799  0.1886                  0.1288                     0.1166
+soft_turner     0.2064  0.3077   0.0988  0.2043                  0.1403                     0.1460
+soft_1.0        0.2187  0.3085   0.1020  0.2097                  0.1427                     0.1588
+bhatt           0.1724  0.2815   0.1085  0.1875                  0.1182                     0.1159
+poe_learned     0.2439  0.4649   0.0617  0.2568                  0.1699                     0.1579
+poe_equal       0.2510  0.4659   0.0781  0.2650                  0.1709                     0.1709
+lm_evo2         0.0659  0.3867   0.1192  0.1906                  0.0897                     0.0344
+lm_RNAErnie     0.1336  0.4161   0.0306  0.1935                  0.1069                     0.0492
+
+=== per assay (signed Spearman) ===
+model                           soft_learned  soft_turner  soft_1.0  bhatt  poe_learned  poe_equal  lm_evo2  lm_RNAErnie
+assay                                                                                                                   
+Andreasson_2020_ribozyme               0.177        0.216     0.227  0.252        0.367      0.414    0.395        0.226
+Beck_2022_ribozyme                     0.265        0.320     0.327  0.171        0.361      0.342   -0.170        0.198
+Domingo_2018_tRNA                      0.267        0.275     0.272  0.306        0.534      0.541    0.264        0.570
+Guy_2014_tRNA                          0.290        0.283     0.285  0.202        0.352      0.340    0.356        0.255
+Janzen_2022_fam1a1_ribozyme           -0.141       -0.013    -0.002 -0.097       -0.005      0.038    0.181        0.140
+Janzen_2022_fam1b1_ribozyme            0.199        0.325     0.324  0.085        0.107      0.036    0.085       -0.058
+Janzen_2022_fam21_ribozyme             0.032        0.095     0.099  0.276        0.099      0.262   -0.382        0.122
+Janzen_2022_fam22_ribozyme             0.024        0.010     0.003  0.114        0.099      0.154    0.008        0.119
+Janzen_2022_fam31_ribozyme            -0.343       -0.330    -0.351 -0.411       -0.149     -0.170   -0.226        0.133
+Kobori_2015_ribozyme_j12               0.260        0.374     0.558  0.451        0.236      0.376    0.341        0.024
+Kobori_2015_ribozyme_p4                0.561        0.698     0.769  0.476        0.481      0.424   -0.186        0.413
+Kobori_2015_ribozyme_tw                0.097        0.102     0.115  0.077        0.107      0.096   -0.072        0.004
+Kobori_2016_osa_ribozyme               0.028        0.034     0.014  0.095        0.248      0.273    0.384        0.047
+Kobori_2018_ribozyme                   0.086        0.105     0.127 -0.111        0.117     -0.013    0.072        0.023
+Li_2016_tRNA                           0.360        0.365     0.368  0.336        0.509      0.517    0.540        0.424
+McRae_2024_5tu_ribozyme                0.391        0.393     0.408  0.360        0.433      0.421    0.243        0.355
+McRae_2024_t1_ribozyme                 0.376        0.404     0.396  0.382        0.392      0.412    0.109        0.295
+Peri_2022_ribozyme                     0.316        0.287     0.280  0.247        0.465      0.447    0.430        0.425
+Pitt_2010_ribozyme                     0.040        0.027     0.041  0.069        0.010      0.052    0.002       -0.023
+Roberts_2023_HDV_ribozyme              0.271        0.271     0.281  0.081        0.266      0.195   -0.047        0.024
+Roberts_2023_cepeb3_ribozyme           0.266        0.320     0.327  0.177        0.368      0.352   -0.169        0.209
+Roberts_2023_hh_ribozyme               0.095        0.095     0.121  0.188        0.352      0.395    0.403        0.172
+Roberts_2023_hp_ribozyme               0.200        0.222     0.204  0.260        0.286      0.335   -0.112       -0.001
+Roberts_2023_tw_ribozyme               0.028        0.062     0.088  0.201        0.201      0.340    0.342       -0.032
+Soo_2021_ribozyme                      0.291        0.300     0.279  0.212        0.218      0.156   -0.000        0.144
+Tome_2014_GFP_aptamer                 -0.010        0.012     0.036 -0.057       -0.011     -0.053    0.219       -0.007
+Tome_2014_NELFE_aptamer                0.170        0.186     0.168  0.274        0.135      0.209    0.019        0.068
+Zhang_2020_cpeb3_ribozyme              0.363        0.341     0.361  0.230        0.500      0.477    0.023        0.156
+Zhang_2024_OR4K15_ribozyme             0.277        0.234     0.247  0.254        0.295      0.266    0.023        0.136
+Zhang_2024_line1_full_ribozyme         0.278        0.233     0.221  0.226        0.274      0.243    0.045        0.119
+Zhang_2024_line1_mini_ribozyme         0.247        0.241     0.221  0.217        0.213      0.203   -0.011        0.103
+
+=== ribozymes (26 assays): mean difference, family-group cluster bootstrap 95% CI (B = 5000), wins, Wilcoxon ===
+  [raw]
+    soft_learned - soft_turner  -0.0263  [-0.0532, -0.0014]  wins 7/26  Wilcoxon p 0.0254  excludes 0
+    soft_learned - soft_1.0     -0.0386  [-0.0779, -0.0015]  wins 9/26  Wilcoxon p 0.0272  excludes 0
+    soft_learned - bhatt        +0.0077  [-0.0429, +0.0494]  wins 15/26  Wilcoxon p 0.5483  
+    soft_learned - lm_evo2      +0.1142  [-0.0227, +0.2362]  wins 18/26  Wilcoxon p 0.0669  
+    soft_learned - lm_RNAErnie  +0.0465  [-0.0554, +0.1035]  wins 18/26  Wilcoxon p 0.0630  
+    poe_learned  - poe_equal    -0.0071  [-0.0344, +0.0160]  wins 15/26  Wilcoxon p 0.8028  
+  [count-controlled]
+    soft_learned - soft_turner  -0.0294  [-0.0576, -0.0013]  wins 8/26  Wilcoxon p 0.0151  excludes 0
+    soft_learned - soft_1.0     -0.0422  [-0.0847, -0.0006]  wins 8/26  Wilcoxon p 0.0220  excludes 0
+    soft_learned - bhatt        +0.0007  [-0.0459, +0.0373]  wins 15/26  Wilcoxon p 0.7644  
+    soft_learned - lm_evo2      +0.0822  [-0.0415, +0.1905]  wins 17/26  Wilcoxon p 0.1358  
+    soft_learned - lm_RNAErnie  +0.0674  [-0.0491, +0.1388]  wins 18/26  Wilcoxon p 0.0435  
+    poe_learned  - poe_equal    -0.0129  [-0.0363, +0.0099]  wins 14/26  Wilcoxon p 0.6893  
+
+=== all 31 assays: mean difference, family-group cluster bootstrap 95% CI (B = 5000), wins, Wilcoxon ===
+  [raw]
+    soft_learned - soft_turner  -0.0235  [-0.0469, -0.0028]  wins 8/31  Wilcoxon p 0.0132  excludes 0
+    soft_learned - soft_1.0     -0.0341  [-0.0685, -0.0035]  wins 11/31  Wilcoxon p 0.0187  excludes 0
+    soft_learned - bhatt        +0.0069  [-0.0354, +0.0424]  wins 18/31  Wilcoxon p 0.5682  
+    soft_learned - lm_evo2      +0.0854  [-0.0374, +0.1993]  wins 20/31  Wilcoxon p 0.1110  
+    soft_learned - lm_RNAErnie  +0.0315  [-0.0559, +0.0923]  wins 20/31  Wilcoxon p 0.1203  
+    poe_learned  - poe_equal    -0.0071  [-0.0295, +0.0118]  wins 17/31  Wilcoxon p 0.8092  
+  [count-controlled]
+    soft_learned - soft_turner  -0.0249  [-0.0506, -0.0015]  wins 11/31  Wilcoxon p 0.0157  excludes 0
+    soft_learned - soft_1.0     -0.0352  [-0.0740, +0.0003]  wins 12/31  Wilcoxon p 0.0374  
+    soft_learned - bhatt        +0.0051  [-0.0391, +0.0386]  wins 19/31  Wilcoxon p 0.5682  
+    soft_learned - lm_evo2      +0.0710  [-0.0281, +0.1672]  wins 19/31  Wilcoxon p 0.1353  
+    soft_learned - lm_RNAErnie  +0.0561  [-0.0388, +0.1218]  wins 21/31  Wilcoxon p 0.0552  
+    poe_learned  - poe_equal    -0.0094  [-0.0320, +0.0104]  wins 18/31  Wilcoxon p 0.8393  
+
+=== EXPLORATORY: all 31 assays beside the published RNAGym leaderboard (v0.1.1) ===
+                       model  Ribozyme    tRNA  Aptamer  macro_3ncRNA
+   FOLD-FIT poe_equal (ours)    0.2510  0.4659   0.0781        0.2650
+ FOLD-FIT poe_learned (ours)    0.2439  0.4649   0.0617        0.2568
+                    evo2_40b    0.1081  0.4310   0.0970        0.2120
+                    RNAErnie    0.1343  0.4161   0.0306        0.1937
+                        evo2    0.0651  0.3867   0.1192        0.1904
+FOLD-FIT soft_learned (ours)    0.1801  0.3058   0.0799        0.1886
+       FOLD-FIT bhatt (ours)    0.1724  0.2815   0.1085        0.1875
+                    aido_rna    0.0740  0.3885   0.0847        0.1824
+                  rnagenesis    0.0465  0.3735   0.0292        0.1498
+                     rinalmo   -0.0092  0.3910   0.0356        0.1391
+                      evo1.5    0.0278  0.3850   0.0007        0.1378
+                          NT    0.1329  0.3166  -0.0886        0.1203
+                      RNA-FM   -0.0303  0.3342   0.0004        0.1014
+                     orthrus   -0.0276 -0.0068   0.1495        0.0384
+                        evo1   -0.0216  0.0948   0.0058        0.0263
+                      GenSLM   -0.0045 -0.0934  -0.0036       -0.0338
+
+-> /usr4/ugrad/etopkoc/final_project/results/energetics_all.csv

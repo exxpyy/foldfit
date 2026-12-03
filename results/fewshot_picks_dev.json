@@ -1,0 +1,74 @@
+{
+ "pool": [
+  "bhatt",
+  "cm",
+  "lm_evo2",
+  "lm_RNAErnie",
+  "lm_NT",
+  "lm_evo1.5",
+  "lm_evo1",
+  "lm_GenSLM"
+ ],
+ "nus": [
+  0.003,
+  0.01,
+  0.03,
+  0.1,
+  0.3,
+  1.0
+ ],
+ "frac": 0.1,
+ "seed": 562,
+ "picks": [
+  {
+   "fam": "NELF-E aptamer",
+   "nu": 1.0,
+   "inner_macro": 0.44287897282090166
+  },
+  {
+   "fam": "TPR polymerase (in vitro)",
+   "nu": 1.0,
+   "inner_macro": 0.3974271582215998
+  },
+  {
+   "fam": "aminoacylation Fam1 (in vitro)",
+   "nu": 1.0,
+   "inner_macro": 0.4039729929333538
+  },
+  {
+   "fam": "aminoacylation Fam2 (in vitro)",
+   "nu": 1.0,
+   "inner_macro": 0.4002849380068441
+  },
+  {
+   "fam": "aminoacylation Fam3 (in vitro)",
+   "nu": 1.0,
+   "inner_macro": 0.4014632955712014
+  },
+  {
+   "fam": "class II ligase (in vitro)",
+   "nu": 1.0,
+   "inner_macro": 0.408283351568896
+  },
+  {
+   "fam": "group I intron",
+   "nu": 1.0,
+   "inner_macro": 0.4003080670368598
+  },
+  {
+   "fam": "hammerhead",
+   "nu": 1.0,
+   "inner_macro": 0.39838292367135847
+  },
+  {
+   "fam": "tRNA",
+   "nu": 1.0,
+   "inner_macro": 0.336969294935862
+  },
+  {
+   "fam": "twister / twister-sister",
+   "nu": 1.0,
+   "inner_macro": 0.40404065698913333
+  }
+ ]
+}

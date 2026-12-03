@@ -1,0 +1,12 @@
+theta {'unp_A': np.float64(-0.2), 'unp_C': np.float64(0.3), 'unp_G': np.float64(0.16), 'unp_U': np.float64(-0.3), 'pair_AU': np.float64(0.2), 'pair_CG': np.float64(-0.3), 'pair_GU': np.float64(0.36)}  (gamma 0.66 is not used here: probing constrains the ensemble, not the functional state)
+792,526 probing measurements; chemicals 14, modifiers ['1M7', '2A3', 'BzCN', 'CMCT', 'DMS', 'NMIA']
+249,259 after SNR >= 2.0, length <= 200, DMS/2A3
+
+=== 3000 sequences scored (of 3000) ===
+  2A3: n  1432  learned +0.4719  turner +0.4337  diff +0.0382  wins 69.6%  Wilcoxon p 2.17e-75
+  DMS: n  1568  learned +0.5769  turner +0.5873  diff -0.0104  wins 46.3%  Wilcoxon p 0.00025
+
+=== PRIMARY: Spearman(P(unpaired), reactivity), learned minus Turner ===
+  mean difference +0.0128  95% CI [+0.0094, +0.0160]  better on 57.4% of sequences  Wilcoxon p 1.06e-23
+  -> the learned corrections agree BETTER with probing
+-> results/probing_check.csv

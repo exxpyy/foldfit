@@ -1,0 +1,61 @@
+=== Aim 2, position-level CV, dev (21 assays) ===
+  g1_integrate      median +0.0563  assay CI [+0.0053, +0.0754]  group CI [+0.0135, +0.0776]  wins 16/21  Wilcoxon p 0.0216  PASS
+  g1_plugin         median +0.0555  assay CI [+0.0022, +0.1459]  group CI [+0.0022, +0.1714]  wins 15/21  Wilcoxon p 0.0701  PASS
+  c1_integrate      median -0.0126  assay CI [-0.0184, +0.0053]  group CI [-0.0163, +0.0126]  wins 9/21  Wilcoxon p 0.3737  fail
+  c1_plugin         median -0.1233  assay CI [-0.2171, -0.0933]  group CI [-0.1908, -0.0688]  wins 2/21  Wilcoxon p 0.0000  fail
+  vs_ens_integrate  median +0.0006  assay CI [-0.0144, +0.0292]  group CI [-0.0126, +0.0261]  wins 12/21  Wilcoxon p 0.6578  fail
+  g1_variant        median +0.0305  assay CI [+0.0171, +0.0532]  group CI [+0.0171, +0.0532]  wins 20/21  Wilcoxon p 0.0000  PASS
+  c1_variant        median +0.0305  assay CI [+0.0114, +0.0532]  group CI [+0.0114, +0.0532]  wins 19/21  Wilcoxon p 0.0000  PASS
+  fold share (additive fit), median 0.065  (a lower bound)
+
+=== identifiability gate: 17/21 pass (AUROC of q >= 0.8) ===
+                         assay  pi_sim  pi_hat  auroc_q  auroc_abs_qbeta  gate_pass
+             Domingo_2018_tRNA   0.200   1.000    0.381            0.381      False
+                 Guy_2014_tRNA   0.200   1.000    0.960            0.956       True
+   Janzen_2022_fam1a1_ribozyme   0.200   1.000    0.897            0.897       True
+   Janzen_2022_fam1b1_ribozyme   0.200   1.000    0.750            0.750      False
+    Janzen_2022_fam21_ribozyme   0.200   1.000    0.882            0.882       True
+    Janzen_2022_fam22_ribozyme   0.200   1.000    0.882            0.868       True
+    Janzen_2022_fam31_ribozyme   0.200   1.000    0.912            0.912       True
+       Kobori_2015_ribozyme_tw   0.200   1.000    1.000            1.000       True
+                  Li_2016_tRNA   0.200   1.000    0.969            0.968       True
+            Peri_2022_ribozyme   0.200   1.000      NaN              NaN      False
+            Pitt_2010_ribozyme   0.200   1.000    0.481            0.501      False
+      Roberts_2023_hh_ribozyme   0.200   1.000    0.971            0.973       True
+      Roberts_2023_tw_ribozyme   0.200   1.000    0.993            0.993       True
+             Soo_2021_ribozyme   0.200   1.000    1.000            1.000       True
+       Tome_2014_NELFE_aptamer   0.200   1.000    0.859            0.846       True
+Zhang_2024_line1_mini_ribozyme   0.200   1.000    1.000            0.995       True
+Zhang_2024_line1_full_ribozyme   0.200   1.000    0.984            0.986       True
+    Zhang_2024_OR4K15_ribozyme   0.200   1.000    0.940            0.939       True
+       McRae_2024_5tu_ribozyme   0.200   1.000    0.964            0.974       True
+        McRae_2024_t1_ribozyme   0.200   1.000    0.985            0.988       True
+      Kobori_2016_osa_ribozyme   0.200   1.000    0.916            0.918       True
+
+=== C2: doubles and rescue (16 assays with >= 30 singles and >= 1000 doubles) ===
+                         assay  alpha_singles  n_doubles  rho_model  rho_evo2  n_rescue  n_rescue_restoring  rescue_auroc_model  rescue_auroc_evo2  rescue_auroc_model_restoring  rescue_auroc_model_distal
+                 Guy_2014_tRNA          2.196       9349      0.129     0.083       112                   8               0.600              0.555                         0.907                      0.577
+   Janzen_2022_fam1a1_ribozyme        -10.000       1890     -0.244    -0.118        32                   0               0.544              0.541                           NaN                      0.544
+   Janzen_2022_fam1b1_ribozyme         10.000       1890      0.120    -0.073        22                   0               0.541              0.536                           NaN                      0.541
+    Janzen_2022_fam21_ribozyme          5.150       1890      0.308    -0.024        24                   0               0.703              0.356                           NaN                      0.703
+    Janzen_2022_fam22_ribozyme          7.849       1890      0.353     0.077         8                   0               0.869              0.578                           NaN                      0.869
+    Janzen_2022_fam31_ribozyme        -10.000       1890      0.046     0.080        62                   0               0.652              0.507                           NaN                      0.652
+                  Li_2016_tRNA          3.847      12985      0.055     0.114        17                   2               0.723              0.721                           NaN                      0.687
+      Roberts_2023_hh_ribozyme         10.000       8910      0.112     0.033        11                   4               0.663              0.558                         0.712                      0.635
+      Roberts_2023_tw_ribozyme          3.995      10152     -0.001     0.061         8                   0               0.335              0.630                           NaN                      0.335
+       Tome_2014_NELFE_aptamer          4.498       2442      0.018    -0.053         6                   0               0.726              0.802                           NaN                      0.726
+Zhang_2024_line1_mini_ribozyme          0.201       9293      0.271     0.046        41                   9               0.706              0.510                         0.986                      0.627
+Zhang_2024_line1_full_ribozyme          0.061      17587      0.028     0.021        60                   5               0.556              0.510                         0.985                      0.517
+    Zhang_2024_OR4K15_ribozyme         -0.002      14122      0.005    -0.039       129                   7               0.352              0.548                         0.013                      0.372
+       McRae_2024_5tu_ribozyme         -1.790      10443      0.058     0.050         4                   3               0.060              0.442                         0.052                        NaN
+        McRae_2024_t1_ribozyme         10.000      17027      0.040     0.018         5                   3               0.732              0.496                         0.987                        NaN
+      Kobori_2016_osa_ribozyme          0.035      10152      0.087     0.079         5                   0               0.467              0.673                           NaN                      0.467
+  eps Spearman > 0: 14/16; > Evo 2: 12/16 (need 11); median rescue AUROC 0.626 (need > 0.6), Evo 2 0.544; distal 0.602  -> PASS
+
+=== anticodon on Domingo_2018_tRNA ===  n_site 0  n_other 10  p nan
+
+=== anticodon on Guy_2014_tRNA ===  n_site 0  n_other 71  p nan
+
+=== anticodon on Li_2016_tRNA ===  n_site 3  n_other 66  p 0.0005917  auroc 0.9646  median_site 0.3559  median_other 0.1079  p_signed 0.0005917  auroc_signed 0.9646
+
+-> /usr4/ugrad/etopkoc/final_project/results/aim23_dev.json

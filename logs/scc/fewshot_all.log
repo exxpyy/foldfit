@@ -1,0 +1,66 @@
+31 assays, 15 family groups, 856,604 variants; adaptation fraction 10%, seed 562
+  adaptation sizes: 734, 2132, 418, 2549, 195, 195, 195, 195 ...
+  mu[GFP aptamer                       ] lambda 0.01
+  mu[HDV-like (HDV, CPEB3, drz-agam)   ] lambda 0.01
+  mu[NELF-E aptamer                    ] lambda 0.3
+  mu[TPR polymerase (in vitro)         ] lambda 0.01
+  mu[aminoacylation Fam1 (in vitro)    ] lambda 0.01
+  mu[aminoacylation Fam2 (in vitro)    ] lambda 0.01
+  mu[aminoacylation Fam3 (in vitro)    ] lambda 0.01
+  mu[class II ligase (in vitro)        ] lambda 0.01
+  mu[glmS                              ] lambda 0.01
+  mu[group I intron                    ] lambda 0.01
+  mu[hairpin                           ] lambda 0.01
+  mu[hammerhead                        ] lambda 0.01
+  mu[pistol                            ] lambda 0.01
+  mu[tRNA                              ] lambda 0.01
+  mu[twister / twister-sister          ] lambda 0.01
+/usr4/ugrad/etopkoc/final_project/scripts/combine_experts.py:169: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return float(stats.spearmanr(r(X), r(Y)).correlation)
+/usr4/ugrad/etopkoc/final_project/scripts/combine_experts.py:166: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return float(stats.spearmanr(X, Y).correlation)
+
+=== nu chosen out of fold ===
+                            fam      nu  inner_macro
+                    GFP aptamer  1.0000       0.4130
+HDV-like (HDV, CPEB3, drz-agam)  1.0000       0.3743
+                 NELF-E aptamer  1.0000       0.3571
+      TPR polymerase (in vitro)  1.0000       0.3833
+ aminoacylation Fam1 (in vitro)  1.0000       0.3872
+ aminoacylation Fam2 (in vitro)  1.0000       0.3853
+ aminoacylation Fam3 (in vitro)  1.0000       0.3850
+     class II ligase (in vitro)  1.0000       0.3907
+                           glmS  1.0000       0.3833
+                 group I intron  1.0000       0.3852
+                        hairpin  1.0000       0.3844
+                     hammerhead  1.0000       0.3834
+                         pistol  1.0000       0.3875
+                           tRNA  1.0000       0.3119
+       twister / twister-sister  1.0000       0.3897
+
+=== all scored on the same 90% evaluation sets (NOT comparable to zero-shot tables) ===
+                               model  Ribozyme    tRNA  Aptamer   macro  macro_cc
+      few-shot (10%), nu out of fold    0.3896  0.5312   0.2343  0.3850    0.2579
+zero-shot (same 90% evaluation sets)    0.2463  0.4746   0.0063  0.2424    0.1559
+                         bhatt alone    0.1724  0.2831   0.1039  0.1865    0.1178
+                            cm alone    0.2928  0.3776      NaN  0.3352    0.1171
+                       lm_evo2 alone    0.0675  0.3898   0.1134  0.1902    0.0862
+                   lm_RNAErnie alone    0.1343  0.4180   0.0172  0.1898    0.1048
+                         lm_NT alone    0.1332  0.3163  -0.0979  0.1172    0.0209
+                     lm_evo1.5 alone    0.0270  0.3863  -0.0045  0.1363    0.0565
+                       lm_evo1 alone   -0.0215  0.0961   0.0104  0.0283   -0.0218
+                     lm_GenSLM alone   -0.0058 -0.0951  -0.0099 -0.0370    0.0307
+
+=== PRIMARY (Amendment 7 AI.1): few-shot minus zero-shot ===
+  all 31 assays          +0.1404  [+0.0923, +0.2294]  wins 31/31  Wilcoxon p 0.0000  excludes 0
+  ribozymes              +0.1433  [+0.0888, +0.2137]  wins 26/26  Wilcoxon p 0.0000  excludes 0
+
+=== AI.3: adapted weights on the five assays the zero-shot model fails (log 19) ===
+                      assay  nu    rho  w_bhatt   w_cm  w_lm_evo2  w_lm_RNAErnie  w_lm_NT  w_lm_evo1.5  w_lm_evo1  w_lm_GenSLM  rho_zero_shot
+      Tome_2014_GFP_aptamer 1.0  0.150    0.013  0.224      0.179          0.101   -0.016        0.033     -0.097        0.080         -0.153
+Janzen_2022_fam1a1_ribozyme 1.0  0.302   -0.001  0.223      0.077          0.096    0.090        0.120      0.054        0.120         -0.022
+Janzen_2022_fam1b1_ribozyme 1.0  0.324    0.097  0.223     -0.061          0.016    0.034        0.107      0.055        0.035         -0.002
+ Janzen_2022_fam31_ribozyme 1.0  0.390   -0.068  0.222     -0.035          0.085    0.091       -0.045     -0.060        0.041         -0.188
+         Pitt_2010_ribozyme 1.0 -0.034    0.257  0.224     -0.117          0.069   -0.013       -0.107     -0.163        0.019         -0.054
+
+-> results/fewshot_oof_all.csv, fewshot_table_all.csv

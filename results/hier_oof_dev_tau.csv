@@ -1,0 +1,22 @@
+assay,rna_type,fam,split,rho,rho_p
+Tome_2014_NELFE_aptamer,Aptamer,NELF-E aptamer,dev,0.183324961235692,0.1599931165338121
+McRae_2024_5tu_ribozyme,Ribozyme,TPR polymerase (in vitro),dev,0.46175098022931876,0.05478522303552883
+McRae_2024_t1_ribozyme,Ribozyme,TPR polymerase (in vitro),dev,0.39681700441706047,0.18395315511186716
+Janzen_2022_fam1a1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),dev,0.0344215140160433,0.009747385582429782
+Janzen_2022_fam1b1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),dev,0.0326511440887124,0.020614133506601576
+Janzen_2022_fam21_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),dev,0.17794719934948633,0.1612778492082265
+Janzen_2022_fam22_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),dev,0.1679537518087115,0.14885669000751514
+Janzen_2022_fam31_ribozyme,Ribozyme,aminoacylation Fam3 (in vitro),dev,-0.18498810636634744,-0.19733348616476665
+Pitt_2010_ribozyme,Ribozyme,class II ligase (in vitro),dev,-0.013414795937215009,-0.013414795937215009
+Peri_2022_ribozyme,Ribozyme,group I intron,dev,0.48688140238905275,0.2771203132145017
+Soo_2021_ribozyme,Ribozyme,group I intron,dev,0.11234004706302383,0.09626035940349319
+Roberts_2023_hh_ribozyme,Ribozyme,hammerhead,dev,0.41890650789438894,0.4087929747266712
+Domingo_2018_tRNA,tRNA,tRNA,dev,0.49316490921466555,0.2700746394790348
+Guy_2014_tRNA,tRNA,tRNA,dev,0.37355868709842666,0.13248214599047137
+Li_2016_tRNA,tRNA,tRNA,dev,0.5510661050498441,0.1303250019695074
+Kobori_2015_ribozyme_tw,Ribozyme,twister / twister-sister,dev,0.057890421501372476,-0.015993935058278327
+Kobori_2016_osa_ribozyme,Ribozyme,twister / twister-sister,dev,0.20165516696141433,0.1848176159927555
+Roberts_2023_tw_ribozyme,Ribozyme,twister / twister-sister,dev,0.2959581772222612,0.2816342616631923
+Zhang_2024_OR4K15_ribozyme,Ribozyme,twister / twister-sister,dev,0.2857749503843643,0.13465565300846938
+Zhang_2024_line1_full_ribozyme,Ribozyme,twister / twister-sister,dev,0.22163739690732684,0.11278880554462371
+Zhang_2024_line1_mini_ribozyme,Ribozyme,twister / twister-sister,dev,0.14697418412303523,-0.019239942400994036

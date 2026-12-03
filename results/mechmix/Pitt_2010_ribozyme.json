@@ -1,0 +1,49 @@
+{
+ "assay": "Pitt_2010_ribozyme",
+ "score": "soft_2.0",
+ "n": 162,
+ "n_single": 162,
+ "n_double": 0,
+ "full_fit": {
+  "b0": -0.9254737158237749,
+  "b1": 1.529765637971665,
+  "k": 1.1598391644901702,
+  "c": 621.3702542579717,
+  "delta": -536.5520450015474,
+  "sigma": 0.7280727347587204,
+  "pi": 0.45552482434406383
+ },
+ "full_fit_elbo_monotone": true,
+ "identifiability": {
+  "pi_sim": 0.45552482434406383,
+  "delta_sim": -536.5520450015474,
+  "pi_hat": 0.5917584106627922,
+  "auroc_z": 0.9971949509116409,
+  "n_pos": 54
+ },
+ "t1": {
+  "mixture": {
+   "mean_lpd": -1.350569844723715,
+   "spearman": 0.43641944087962475
+  },
+  "ensemble_only": {
+   "mean_lpd": -1.4324362352487343,
+   "spearman": -0.03026605932245638
+  },
+  "site_only": {
+   "mean_lpd": -1.2758426757615884,
+   "spearman": 0.5189004260961299
+  },
+  "additive_ge": {
+   "mean_lpd": -491555.56981599185,
+   "spearman": 0.030365695278048284
+  }
+ },
+ "t3": {
+  "frac_site_positions": 0.46296296296296297,
+  "n_positions": 54,
+  "frac_deleterious_singles_at_site": 0.9512195121951219,
+  "frac_site_paired": 0.4864864864864865,
+  "frac_site_unpaired": 0.4117647058823529
+ }
+}

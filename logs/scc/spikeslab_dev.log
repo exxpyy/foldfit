@@ -1,0 +1,100 @@
+21 assays, score = bhatt, schemes = ['variant', 'position']
+
+
+=== held-out log predictive density per variant, variant CV ===
+                         assay  lpd_variant_full  lpd_variant_ensemble_only  lpd_variant_site_only  lpd_variant_additive
+             Domingo_2018_tRNA           -1.4158                    -1.4275                -1.4165               -1.4354
+                 Guy_2014_tRNA           -1.1890                    -1.3998                -1.1982               -1.1870
+   Janzen_2022_fam1a1_ribozyme           -1.0128                    -1.4170                -1.3367               -1.0174
+   Janzen_2022_fam1b1_ribozyme           -1.1094                    -1.4038                -1.1088               -1.1142
+    Janzen_2022_fam21_ribozyme           -0.9897                    -1.3668                -1.0313               -0.9903
+    Janzen_2022_fam22_ribozyme           -1.0713                    -1.4105                -1.0905               -1.0750
+    Janzen_2022_fam31_ribozyme           -1.1220                    -1.3030                -1.1396               -1.1219
+       Kobori_2015_ribozyme_tw           -1.1253                    -1.4331                -1.2770               -1.2772
+                  Li_2016_tRNA           -1.1322                    -1.3897                -1.1670               -1.1317
+            Peri_2022_ribozyme           -0.8823                    -1.4353                -1.4195               -0.8863
+            Pitt_2010_ribozyme           -1.3997                    -1.3997                -1.4167               -1.3997
+      Roberts_2023_hh_ribozyme           -0.9672                    -1.3904                -0.9953               -0.9671
+      Roberts_2023_tw_ribozyme           -0.9928                    -1.3958                -1.0416               -0.9919
+             Soo_2021_ribozyme           -1.2673                    -1.3694                -1.4132               -1.2675
+       Tome_2014_NELFE_aptamer           -1.0611                    -1.3892                -1.0717               -1.0563
+Zhang_2024_line1_mini_ribozyme           -1.0596                    -1.3436                -1.1128               -1.0592
+Zhang_2024_line1_full_ribozyme           -0.9057                    -1.3982                -0.9170               -0.9050
+    Zhang_2024_OR4K15_ribozyme           -0.9522                    -1.4034                -0.9564               -0.9498
+       McRae_2024_5tu_ribozyme           -0.9583                    -1.4170                -1.3254               -0.9605
+        McRae_2024_t1_ribozyme           -0.8946                    -1.3932                -0.9251               -0.8944
+      Kobori_2016_osa_ribozyme           -0.8318                    -1.4020                -0.9162               -0.8284
+
+median:
+lpd_variant_full            -1.0596
+lpd_variant_ensemble_only   -1.3997
+lpd_variant_site_only       -1.1128
+lpd_variant_additive        -1.0563
+  full - ensemble_only : median  0.3392  wins 20/21
+  full - site_only     : median  0.0305  wins 20/21
+  full - additive      : median -0.0001  wins 10/21
+
+=== held-out log predictive density per variant, position CV ===
+                         assay  lpd_position_full  lpd_position_ensemble_only  lpd_position_site_only  lpd_position_additive
+             Domingo_2018_tRNA            -1.5553                     -1.5560                 -1.4925                -1.5484
+                 Guy_2014_tRNA            -1.4712                     -1.4123                 -1.5267                -1.5277
+   Janzen_2022_fam1a1_ribozyme            -1.8065                     -1.4686                 -2.0742                -1.8590
+   Janzen_2022_fam1b1_ribozyme            -1.5995                     -1.4502                 -1.6261                -1.6307
+    Janzen_2022_fam21_ribozyme            -1.5561                     -1.4422                 -1.7321                -1.5704
+    Janzen_2022_fam22_ribozyme            -1.6962                     -1.4791                 -1.8042                -1.7032
+    Janzen_2022_fam31_ribozyme            -1.3642                     -1.3300                 -1.4288                -1.3597
+       Kobori_2015_ribozyme_tw            -3.0580                     -1.4573                 -2.7288                -3.7213
+                  Li_2016_tRNA            -1.5468                     -1.4147                 -1.6676                -1.5303
+            Peri_2022_ribozyme            -3.3881                     -1.6751                 -3.6855                -3.1034
+            Pitt_2010_ribozyme            -1.4188                     -1.4287                 -1.4211                -1.4130
+      Roberts_2023_hh_ribozyme            -1.4955                     -1.4003                 -1.4763                -1.5145
+      Roberts_2023_tw_ribozyme            -1.6341                     -1.4096                 -1.4873                -1.6222
+             Soo_2021_ribozyme            -1.3758                     -1.3899                 -1.4131                -1.3762
+       Tome_2014_NELFE_aptamer            -1.5932                     -1.4024                 -1.7924                -1.5848
+Zhang_2024_line1_mini_ribozyme            -1.3632                     -1.3628                 -1.4136                -1.3808
+Zhang_2024_line1_full_ribozyme            -1.5230                     -1.4193                 -1.4605                -1.5034
+    Zhang_2024_OR4K15_ribozyme            -1.5379                     -1.4146                 -1.4245                -1.5060
+       McRae_2024_5tu_ribozyme            -2.1385                     -1.4326                 -2.4092                -2.1070
+        McRae_2024_t1_ribozyme            -1.5029                     -1.4096                 -1.6743                -1.5139
+      Kobori_2016_osa_ribozyme            -1.9678                     -1.4145                 -2.1137                -2.1255
+
+median:
+lpd_position_full            -1.5553
+lpd_position_ensemble_only   -1.4147
+lpd_position_site_only       -1.6261
+lpd_position_additive        -1.5484
+  full - ensemble_only : median -0.1233  wins 3/21
+  full - site_only     : median  0.0555  wins 15/21
+  full - additive      : median  0.0004  wins 11/21
+
+=== how much of the latent fitness acts through the folding ensemble ===
+                         assay  additive_alpha  additive_fold_share  additive_var_fold  additive_var_site  full_pi   L
+             Domingo_2018_tRNA          3.0933               1.0000             9.5683             0.0000   1.0000  72
+                 Guy_2014_tRNA          0.0575               0.0557             0.0033             0.0561   1.0000 105
+   Janzen_2022_fam1a1_ribozyme          0.1056               0.0445             0.0112             0.2399   1.0000  71
+   Janzen_2022_fam1b1_ribozyme          0.0026               0.0000             0.0000             0.2311   1.0000  71
+    Janzen_2022_fam21_ribozyme          0.1267               0.0654             0.0160             0.2294   1.0000  71
+    Janzen_2022_fam22_ribozyme          0.0457               0.0521             0.0021             0.0379   1.0000  71
+    Janzen_2022_fam31_ribozyme         -0.3509               0.1243             0.1231             0.8670   1.0000  71
+       Kobori_2015_ribozyme_tw          0.1035               0.1849             0.0107             0.0472   1.0000  77
+                  Li_2016_tRNA          0.1013               0.1692             0.0103             0.0504   1.0000  72
+            Peri_2022_ribozyme          0.0116               0.0028             0.0001             0.0488   1.0000 197
+            Pitt_2010_ribozyme         10.0000               1.0000           100.0000             0.0000   1.0000  87
+      Roberts_2023_hh_ribozyme          0.3833               0.0517             0.1470             2.6978   1.0000  45
+      Roberts_2023_tw_ribozyme          0.3611               0.1138             0.1304             1.0154   1.0000  48
+             Soo_2021_ribozyme          0.0947               0.4145             0.0090             0.0127   1.0000 425
+       Tome_2014_NELFE_aptamer          0.0594               0.0511             0.0035             0.0654   1.0000  70
+Zhang_2024_line1_mini_ribozyme          0.3419               0.2468             0.1169             0.3568   1.0000  46
+Zhang_2024_line1_full_ribozyme          0.0857               0.0141             0.0073             0.5145   1.0000 146
+    Zhang_2024_OR4K15_ribozyme          0.0513               0.0102             0.0026             0.2544   1.0000 140
+       McRae_2024_5tu_ribozyme          0.0804               0.0415             0.0065             0.1495   1.0000 152
+        McRae_2024_t1_ribozyme          0.1492               0.0885             0.0223             0.2292   1.0000 135
+      Kobori_2016_osa_ribozyme          0.1607               0.1471             0.0258             0.1497   1.0000  54
+
+median fold share of explained latent variance: 0.0654
+
+-> results/spikeslab_summary.csv  and  results/spikeslab/<assay>.json
+
+real	9m10.326s
+user	74m22.164s
+sys	0m0.990s

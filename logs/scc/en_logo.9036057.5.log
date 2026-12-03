@@ -1,0 +1,32 @@
+Mon Nov 30 16:48:07 EST 2026 group: aminoacylation Fam3 (in vitro) -> configs/energetics_logo/aminoacylation_Fam3__in_vitro_.json on 16 cores
+20 dev assays, 5882 sequences (m = 300 per assay + WT); leave out: aminoacylation Fam3 (in vitro)
+  [  1] -logpost     -300.457  median rho 0.2207  theta [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] gamma 1.00  (82s)
+  [  2] -logpost     -300.521  median rho 0.2207  theta [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] gamma 1.00  (82s)
+  [  3] -logpost     -149.824  median rho 0.1271  theta [-1.0, 1.0, 1.0, -1.0, 1.0, -1.0, 1.0] gamma 0.10  (83s)
+  [  4] -logpost     -310.150  median rho 0.2262  theta [-0.11, 0.11, 0.11, -0.11, 0.11, -0.11, 0.11] gamma 0.90  (83s)
+  [  5] -logpost     -272.649  median rho 0.1784  theta [-0.55, 0.55, 0.55, -0.55, 0.55, -0.55, 0.55] gamma 0.50  (84s)
+  [  6] -logpost     -313.982  median rho 0.2330  theta [-0.16, 0.16, 0.16, -0.16, 0.16, -0.16, 0.16] gamma 0.85  (84s)
+  [  7] -logpost     -313.148  median rho 0.2422  theta [-0.21, 0.3, 0.23, -0.28, 0.21, -0.3, 0.35] gamma 0.65  (83s)
+  [  8] -logpost     -315.211  median rho 0.2377  theta [-0.18, 0.2, 0.18, -0.2, 0.18, -0.2, 0.21] gamma 0.80  (84s)
+  [  9] -logpost     -314.550  median rho 0.2405  theta [-0.19, 0.23, 0.19, -0.22, 0.19, -0.23, 0.25] gamma 0.76  (83s)
+  [ 10] -logpost     -315.631  median rho 0.2378  theta [-0.18, 0.21, 0.18, -0.2, 0.18, -0.21, 0.22] gamma 0.79  (83s)
+  [ 11] -logpost     -315.676  median rho 0.2381  theta [-0.18, 0.21, 0.19, -0.2, 0.18, -0.21, 0.23] gamma 0.79  (83s)
+  [ 12] -logpost     -316.268  median rho 0.2396  theta [-0.18, 0.22, 0.19, -0.21, 0.18, -0.22, 0.24] gamma 0.77  (83s)
+  [ 13] -logpost     -325.064  median rho 0.2431  theta [-0.13, 0.27, 0.12, -0.29, 0.13, -0.27, 0.39] gamma 0.70  (82s)
+  [ 14] -logpost     -316.733  median rho 0.2333  theta [-0.03, 0.17, 0.02, -0.17, 0.03, -0.17, 0.28] gamma 0.76  (84s)
+  [ 15] -logpost     -325.879  median rho 0.2427  theta [-0.12, 0.26, 0.1, -0.27, 0.12, -0.26, 0.38] gamma 0.71  (83s)
+  [ 16] -logpost     -208.056  median rho 0.1468  theta [1.0, -1.0, -1.0, 1.0, -1.0, 1.0, -1.0] gamma 3.00  (84s)
+  [ 17] -logpost     -302.847  median rho 0.2255  theta [0.06, 0.06, -0.07, -0.07, -0.06, -0.06, 0.16] gamma 1.07  (83s)
+  [ 18] -logpost     -323.614  median rho 0.2398  theta [-0.09, 0.23, 0.08, -0.24, 0.09, -0.23, 0.34] gamma 0.76  (83s)
+  [ 19] -logpost     -323.703  median rho 0.2423  theta [-0.11, 0.25, 0.1, -0.27, 0.11, -0.25, 0.37] gamma 0.72  (83s)
+  [ 20] -logpost     -323.434  median rho 0.2427  theta [-0.12, 0.26, 0.1, -0.27, 0.12, -0.26, 0.38] gamma 0.71  (82s)
+  [ 21] -logpost     -323.439  median rho 0.2427  theta [-0.12, 0.26, 0.1, -0.27, 0.12, -0.26, 0.38] gamma 0.71  (82s)
+  [ 22] -logpost     -323.439  median rho 0.2427  theta [-0.12, 0.26, 0.1, -0.27, 0.12, -0.26, 0.38] gamma 0.71  (82s)
+  [ 23] -logpost     -323.439  median rho 0.2427  theta [-0.12, 0.26, 0.1, -0.27, 0.12, -0.26, 0.38] gamma 0.71  (82s)
+
+MAP: theta {'unp_A': -0.12, 'unp_C': 0.26, 'unp_G': 0.1, 'unp_U': -0.27, 'pair_AU': 0.12, 'pair_CG': -0.26, 'pair_GU': 0.38}  gamma 0.71  converged True
+-log posterior: Turner(gamma0) -300.46 -> MAP -323.44
+-> configs/energetics_logo/aminoacylation_Fam3__in_vitro_.json
+theta {'unp_A': np.float64(-0.12), 'unp_C': np.float64(0.26), 'unp_G': np.float64(0.1), 'unp_U': np.float64(-0.27), 'pair_AU': np.float64(0.12), 'pair_CG': np.float64(-0.26), 'pair_GU': np.float64(0.38)}  gamma 0.71  -> /usr4/ugrad/etopkoc/final_project/data/processed/scores_energetics/logo_aminoacylation_Fam3__in_vitro_
+Janzen_2022_fam31_ribozyme:   0%|          | 0/1953 [00:00<?, ?it/s]                                                                    Janzen_2022_fam31_ribozyme: 1953 variants
+Mon Nov 30 17:20:21 EST 2026 done

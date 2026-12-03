@@ -1,0 +1,188 @@
+{
+ "pool": [
+  "bhatt",
+  "cm",
+  "lm_evo2",
+  "lm_RNAErnie",
+  "lm_NT",
+  "lm_evo1.5",
+  "lm_evo1",
+  "lm_GenSLM"
+ ],
+ "schemes": [
+  "equal",
+  "fa"
+ ],
+ "picks": [
+  {
+   "fam": "GFP aptamer",
+   "subset": "bhatt,cm,lm_RNAErnie,lm_NT",
+   "scheme": "equal",
+   "inner_macro": 0.31622468171242407,
+   "n_assays": 1
+  },
+  {
+   "fam": "HDV-like (HDV, CPEB3, drz-agam)",
+   "subset": "bhatt,cm,lm_evo2,lm_RNAErnie",
+   "scheme": "equal",
+   "inner_macro": 0.2757486371504815,
+   "n_assays": 6
+  },
+  {
+   "fam": "NELF-E aptamer",
+   "subset": "bhatt,cm,lm_evo2,lm_NT,lm_GenSLM",
+   "scheme": "fa",
+   "inner_macro": 0.289555912911325,
+   "n_assays": 1
+  },
+  {
+   "fam": "TPR polymerase (in vitro)",
+   "subset": "bhatt,cm,lm_evo2,lm_RNAErnie",
+   "scheme": "equal",
+   "inner_macro": 0.2781734324822563,
+   "n_assays": 2
+  },
+  {
+   "fam": "aminoacylation Fam1 (in vitro)",
+   "subset": "bhatt,cm,lm_evo2,lm_RNAErnie",
+   "scheme": "equal",
+   "inner_macro": 0.2862887318549822,
+   "n_assays": 2
+  },
+  {
+   "fam": "aminoacylation Fam2 (in vitro)",
+   "subset": "bhatt,cm,lm_evo2,lm_RNAErnie",
+   "scheme": "equal",
+   "inner_macro": 0.2873672797316528,
+   "n_assays": 2
+  },
+  {
+   "fam": "aminoacylation Fam3 (in vitro)",
+   "subset": "bhatt,cm,lm_evo2,lm_RNAErnie",
+   "scheme": "equal",
+   "inner_macro": 0.2892192920295218,
+   "n_assays": 1
+  },
+  {
+   "fam": "class II ligase (in vitro)",
+   "subset": "bhatt,cm,lm_evo2,lm_RNAErnie",
+   "scheme": "equal",
+   "inner_macro": 0.2850710954194764,
+   "n_assays": 1
+  },
+  {
+   "fam": "glmS",
+   "subset": "bhatt,cm,lm_evo2,lm_RNAErnie",
+   "scheme": "equal",
+   "inner_macro": 0.27958930579617025,
+   "n_assays": 1
+  },
+  {
+   "fam": "group I intron",
+   "subset": "bhatt,cm,lm_evo2,lm_RNAErnie",
+   "scheme": "equal",
+   "inner_macro": 0.2805092888369863,
+   "n_assays": 2
+  },
+  {
+   "fam": "hairpin",
+   "subset": "bhatt,cm,lm_evo2,lm_RNAErnie",
+   "scheme": "equal",
+   "inner_macro": 0.28240133012563323,
+   "n_assays": 1
+  },
+  {
+   "fam": "hammerhead",
+   "subset": "bhatt,cm,lm_evo2,lm_RNAErnie",
+   "scheme": "equal",
+   "inner_macro": 0.27978626162638487,
+   "n_assays": 1
+  },
+  {
+   "fam": "pistol",
+   "subset": "bhatt,cm,lm_evo2,lm_RNAErnie",
+   "scheme": "equal",
+   "inner_macro": 0.2854103317587584,
+   "n_assays": 1
+  },
+  {
+   "fam": "tRNA",
+   "subset": "bhatt,cm,lm_evo2",
+   "scheme": "equal",
+   "inner_macro": 0.18781874118272684,
+   "n_assays": 3
+  },
+  {
+   "fam": "twister / twister-sister",
+   "subset": "bhatt,cm,lm_evo2,lm_RNAErnie",
+   "scheme": "equal",
+   "inner_macro": 0.2818060375436952,
+   "n_assays": 6
+  }
+ ],
+ "summary": [
+  {
+   "model": "PoE, nested out-of-fold selection",
+   "Ribozyme": 0.23210399104151816,
+   "tRNA": 0.4318742183287368,
+   "Aptamer": -0.06496484978909255,
+   "macro": 0.19967111986038746,
+   "macro_count_controlled": 0.12816330174645066,
+   "n_assays": 31
+  },
+  {
+   "model": "poe_equal (Amendment 4 trio)",
+   "Ribozyme": 0.25100799584822125,
+   "tRNA": 0.46588263334551056,
+   "Aptamer": 0.0781145802620326,
+   "macro": 0.2650017364852548,
+   "macro_count_controlled": 0.1708917209989834,
+   "n_assays": 31
+  },
+  {
+   "model": "poe_fa (Amendment 4 trio)",
+   "Ribozyme": 0.2611517065335097,
+   "tRNA": 0.4019507301661272,
+   "Aptamer": 0.07811443532614394,
+   "macro": 0.2470722906752603,
+   "macro_count_controlled": 0.16384985599268725,
+   "n_assays": 31
+  },
+  {
+   "model": "bhatt alone",
+   "Ribozyme": 0.17240362274832738,
+   "tRNA": 0.28146732399749935,
+   "Aptamer": 0.10854624398285141,
+   "macro": 0.18747239690955939,
+   "macro_count_controlled": 0.11815293300381667,
+   "n_assays": 31
+  },
+  {
+   "model": "cm alone",
+   "Ribozyme": 0.2905114217842705,
+   "tRNA": 0.37438579211796225,
+   "Aptamer": NaN,
+   "macro": 0.33244860695111633,
+   "macro_count_controlled": 0.21374303312860915,
+   "n_assays": 18
+  },
+  {
+   "model": "Evo 2 (7B) alone",
+   "Ribozyme": 0.06587490045758673,
+   "tRNA": 0.38673454886957576,
+   "Aptamer": 0.11920502912796216,
+   "macro": 0.19060482615170823,
+   "macro_count_controlled": 0.08973230249622399,
+   "n_assays": 31
+  },
+  {
+   "model": "RNA-ERNIE alone",
+   "Ribozyme": 0.1336238067094805,
+   "tRNA": 0.41611513873761696,
+   "Aptamer": 0.030641733377440288,
+   "macro": 0.1934602262748459,
+   "macro_count_controlled": 0.10687911784188266,
+   "n_assays": 31
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+Mon Nov 30 00:29:16 EST 2026  host=scc-wn4  task=8  assay=Pitt_2010_ribozyme  slots=8
+energy model: turner2004 at 25 C -> data/processed/scores_T25/
+Pitt_2010_ribozyme:   0%|          | 0/162 [00:00<?, ?it/s]Pitt_2010_ribozyme:   1%|          | 1/162 [00:13<35:39, 13.29s/it]                                                                   Pitt_2010_ribozyme: 162 variants, incompatible=88, LM coverage={'lm_evo2': 1.0, 'lm_evo1.5': 1.0, 'lm_evo1': 1.0, 'lm_RNAErnie': 1.0, 'lm_RNA-FM': 1.0, 'lm_NT': 1.0, 'lm_GenSLM': 1.0, 'lm_rinalmo': 1.0}
+Mon Nov 30 00:29:39 EST 2026  done

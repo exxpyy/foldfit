@@ -1,0 +1,11 @@
+9 assays with an Rfam family
+
+  Andreasson_2020_ribozyme         glmS             7342/7342 scored  range [-35.8, 2.6]
+  Beck_2022_ribozyme               CPEB3_ribozyme   21321/21321 scored  range [-16.6, 0.9]
+  Kobori_2015_ribozyme_j12         Purine           255/255 scored  range [-5.2, 5.5]
+  Kobori_2015_ribozyme_p4          drz-agam-2-2     255/255 scored  range [-1.4, 5.0]
+  Kobori_2018_ribozyme             Pistol           16383/16383 scored  range [0.0, 0.1]
+  Roberts_2023_cepeb3_ribozyme     CPEB3_ribozyme   21321/21321 scored  range [-16.6, 0.9]
+  Roberts_2023_HDV_ribozyme        HDV_ribozyme     33930/33930 scored  range [-16.3, 0.7]
+  Roberts_2023_hp_ribozyme         Hairpin          22578/22578 scored  range [-17.9, 6.2]
+  Zhang_2020_cpeb3_ribozyme        CPEB3_ribozyme   111417/111417 scored  range [-42.8, 3.1]

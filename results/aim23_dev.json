@@ -1,0 +1,1024 @@
+{
+ "split": "dev",
+ "score": "bhatt",
+ "per_assay": [
+  {
+   "assay": "Domingo_2018_tRNA",
+   "rna_type": "tRNA",
+   "family_group": "tRNA",
+   "n": 101,
+   "n_single": 14,
+   "n_double": 87,
+   "full": {
+    "b0": -0.5202864918441583,
+    "b1": 0.5571136631638525,
+    "c": 10.0,
+    "alpha": 3.0931584863832695,
+    "sigma": 0.9785535862073816,
+    "pi": 0.999999,
+    "tau": 0.01,
+    "eff_positions": 9.99999974933704
+   },
+   "gate": {
+    "pi_sim": 0.2,
+    "alpha_sim": 3.0931584863832695,
+    "tau_sim": 0.01,
+    "sigma_sim": 0.9785535862073816,
+    "pi_hat": 0.999999,
+    "alpha_hat": 3.2581454232486657,
+    "auroc_q": 0.38095238095238093,
+    "auroc_abs_qbeta": 0.38095238095238093,
+    "gate_pass": false
+   },
+   "anticodon": {
+    "n_site": 0,
+    "n_other": 10,
+    "p": NaN
+   }
+  },
+  {
+   "assay": "Guy_2014_tRNA",
+   "rna_type": "tRNA",
+   "family_group": "tRNA",
+   "n": 9562,
+   "n_single": 213,
+   "n_double": 9349,
+   "full": {
+    "b0": -2.6515796676459984,
+    "b1": 22.508531487800457,
+    "c": -1.546672954910784,
+    "alpha": 0.06044078607939336,
+    "sigma": 0.7852465802251526,
+    "pi": 0.999999,
+    "tau": 0.256743160809787,
+    "eff_positions": 70.99999915633659
+   },
+   "gate": {
+    "pi_sim": 0.2,
+    "alpha_sim": 0.06044078607939336,
+    "tau_sim": 0.256743160809787,
+    "sigma_sim": 0.7852465802251526,
+    "pi_hat": 0.999999,
+    "alpha_hat": 0.03640238583898517,
+    "auroc_q": 0.9596949891067538,
+    "auroc_abs_qbeta": 0.9564270152505446,
+    "gate_pass": true
+   },
+   "c2": {
+    "alpha_singles": 2.1963377981901586,
+    "n_singles": 213,
+    "n_doubles": 9349,
+    "n_doubles_both_scored": 9349,
+    "rho_model": 0.12852693019518038,
+    "rho_evo2": 0.08286115409993296,
+    "rho_model_all": 0.12852693019518038,
+    "n_eligible": 4154,
+    "n_rescue": 112,
+    "n_rescue_restoring": 8,
+    "rescue_auroc_model": 0.6004298614547254,
+    "rescue_auroc_evo2": 0.5549409768855588,
+    "rescue_auroc_model_restoring": 0.9069148936170213,
+    "rescue_auroc_model_distal": 0.5768540897499334
+   },
+   "anticodon": {
+    "n_site": 0,
+    "n_other": 71,
+    "p": NaN
+   }
+  },
+  {
+   "assay": "Janzen_2022_fam1a1_ribozyme",
+   "rna_type": "Ribozyme",
+   "family_group": "aminoacylation Fam1 (in vitro)",
+   "n": 1953,
+   "n_single": 63,
+   "n_double": 1890,
+   "full": {
+    "b0": -1.6515281405238378,
+    "b1": 20.484527941328924,
+    "c": -1.7254097826908268,
+    "alpha": 0.10999576322684837,
+    "sigma": 0.6590756398806509,
+    "pi": 0.999999,
+    "tau": 0.5132287789308297,
+    "eff_positions": 20.999998491216783
+   },
+   "gate": {
+    "pi_sim": 0.2,
+    "alpha_sim": 0.10999576322684837,
+    "tau_sim": 0.5132287789308297,
+    "sigma_sim": 0.6590756398806509,
+    "pi_hat": 0.999999,
+    "alpha_hat": 0.08804734947754886,
+    "auroc_q": 0.8970588235294118,
+    "auroc_abs_qbeta": 0.8970588235294118,
+    "gate_pass": true
+   },
+   "c2": {
+    "alpha_singles": -10.0,
+    "n_singles": 63,
+    "n_doubles": 1890,
+    "n_doubles_both_scored": 1890,
+    "rho_model": -0.2439109534802572,
+    "rho_evo2": -0.11774858003519889,
+    "rho_model_all": -0.2439109534802572,
+    "n_eligible": 848,
+    "n_rescue": 32,
+    "n_rescue_restoring": 0,
+    "rescue_auroc_model": 0.5442708333333334,
+    "rescue_auroc_evo2": 0.5405177696078431,
+    "rescue_auroc_model_restoring": NaN,
+    "rescue_auroc_model_distal": 0.5442708333333334
+   }
+  },
+  {
+   "assay": "Janzen_2022_fam1b1_ribozyme",
+   "rna_type": "Ribozyme",
+   "family_group": "aminoacylation Fam1 (in vitro)",
+   "n": 1953,
+   "n_single": 63,
+   "n_double": 1890,
+   "full": {
+    "b0": -1.68063707441262,
+    "b1": 20.484527941328924,
+    "c": -2.0664269703047204,
+    "alpha": 0.0024166992571099974,
+    "sigma": 0.7221805289444377,
+    "pi": 0.999999,
+    "tau": 0.4161365823761776,
+    "eff_positions": 20.999998411495014
+   },
+   "gate": {
+    "pi_sim": 0.2,
+    "alpha_sim": 0.0024166992571099974,
+    "tau_sim": 0.4161365823761776,
+    "sigma_sim": 0.7221805289444377,
+    "pi_hat": 0.999999,
+    "alpha_hat": 0.004688394299223746,
+    "auroc_q": 0.75,
+    "auroc_abs_qbeta": 0.75,
+    "gate_pass": false
+   },
+   "c2": {
+    "alpha_singles": 10.0,
+    "n_singles": 63,
+    "n_doubles": 1890,
+    "n_doubles_both_scored": 1890,
+    "rho_model": 0.11972285451463945,
+    "rho_evo2": -0.073442999785368,
+    "rho_model_all": 0.11972285451463945,
+    "n_eligible": 849,
+    "n_rescue": 22,
+    "n_rescue_restoring": 0,
+    "rescue_auroc_model": 0.5410025283060349,
+    "rescue_auroc_evo2": 0.5359733978234583,
+    "rescue_auroc_model_restoring": NaN,
+    "rescue_auroc_model_distal": 0.5410025283060349
+   }
+  },
+  {
+   "assay": "Janzen_2022_fam21_ribozyme",
+   "rna_type": "Ribozyme",
+   "family_group": "aminoacylation Fam2 (in vitro)",
+   "n": 1953,
+   "n_single": 63,
+   "n_double": 1890,
+   "full": {
+    "b0": -2.1770101251836,
+    "b1": 7.590076115072919,
+    "c": -0.22563036686287646,
+    "alpha": 0.14890126208286372,
+    "sigma": 0.6420807037275916,
+    "pi": 0.999999,
+    "tau": 0.4702442366750099,
+    "eff_positions": 20.999998341782096
+   },
+   "gate": {
+    "pi_sim": 0.2,
+    "alpha_sim": 0.14890126208286372,
+    "tau_sim": 0.4702442366750099,
+    "sigma_sim": 0.6420807037275916,
+    "pi_hat": 0.999999,
+    "alpha_hat": 0.0725445267463669,
+    "auroc_q": 0.8823529411764706,
+    "auroc_abs_qbeta": 0.8823529411764706,
+    "gate_pass": true
+   },
+   "c2": {
+    "alpha_singles": 5.149608314294332,
+    "n_singles": 63,
+    "n_doubles": 1890,
+    "n_doubles_both_scored": 1890,
+    "rho_model": 0.30830882560059164,
+    "rho_evo2": -0.024284356408915863,
+    "rho_model_all": 0.30830882560059164,
+    "n_eligible": 847,
+    "n_rescue": 24,
+    "n_rescue_restoring": 0,
+    "rescue_auroc_model": 0.7027136492507088,
+    "rescue_auroc_evo2": 0.35550830295666264,
+    "rescue_auroc_model_restoring": NaN,
+    "rescue_auroc_model_distal": 0.7027136492507088
+   }
+  },
+  {
+   "assay": "Janzen_2022_fam22_ribozyme",
+   "rna_type": "Ribozyme",
+   "family_group": "aminoacylation Fam2 (in vitro)",
+   "n": 1953,
+   "n_single": 63,
+   "n_double": 1890,
+   "full": {
+    "b0": -6.413180047159087,
+    "b1": 20.484527941328924,
+    "c": -0.5644375268338826,
+    "alpha": 0.039175947591899726,
+    "sigma": 0.7024245239278941,
+    "pi": 0.999999,
+    "tau": 0.14485267659017115,
+    "eff_positions": 20.999998738830833
+   },
+   "gate": {
+    "pi_sim": 0.2,
+    "alpha_sim": 0.039175947591899726,
+    "tau_sim": 0.14485267659017115,
+    "sigma_sim": 0.7024245239278941,
+    "pi_hat": 0.999999,
+    "alpha_hat": 0.056733607341542765,
+    "auroc_q": 0.8823529411764706,
+    "auroc_abs_qbeta": 0.8676470588235294,
+    "gate_pass": true
+   },
+   "c2": {
+    "alpha_singles": 7.849340587079162,
+    "n_singles": 63,
+    "n_doubles": 1890,
+    "n_doubles_both_scored": 1890,
+    "rho_model": 0.35281941407292366,
+    "rho_evo2": 0.07671699960857754,
+    "rho_model_all": 0.35281941407292366,
+    "n_eligible": 848,
+    "n_rescue": 8,
+    "n_rescue_restoring": 0,
+    "rescue_auroc_model": 0.8688988095238095,
+    "rescue_auroc_evo2": 0.5784970238095238,
+    "rescue_auroc_model_restoring": NaN,
+    "rescue_auroc_model_distal": 0.8688988095238095
+   }
+  },
+  {
+   "assay": "Janzen_2022_fam31_ribozyme",
+   "rna_type": "Ribozyme",
+   "family_group": "aminoacylation Fam3 (in vitro)",
+   "n": 1953,
+   "n_single": 63,
+   "n_double": 1890,
+   "full": {
+    "b0": -1.7666780508782092,
+    "b1": 3.0055353723571514,
+    "c": 0.5509307311819991,
+    "alpha": -0.34958643639537607,
+    "sigma": 0.7326356154310707,
+    "pi": 0.999999,
+    "tau": 0.7189625116392832,
+    "eff_positions": 20.999995198683138
+   },
+   "gate": {
+    "pi_sim": 0.2,
+    "alpha_sim": -0.34958643639537607,
+    "tau_sim": 0.7189625116392832,
+    "sigma_sim": 0.7326356154310707,
+    "pi_hat": 0.999999,
+    "alpha_hat": -0.06607096381428179,
+    "auroc_q": 0.9117647058823529,
+    "auroc_abs_qbeta": 0.9117647058823529,
+    "gate_pass": true
+   },
+   "c2": {
+    "alpha_singles": -10.0,
+    "n_singles": 63,
+    "n_doubles": 1890,
+    "n_doubles_both_scored": 1890,
+    "rho_model": 0.046156157788282214,
+    "rho_evo2": 0.08043409604658006,
+    "rho_model_all": 0.046156157788282214,
+    "n_eligible": 849,
+    "n_rescue": 62,
+    "n_rescue_restoring": 0,
+    "rescue_auroc_model": 0.6523138090748862,
+    "rescue_auroc_evo2": 0.5068655982292904,
+    "rescue_auroc_model_restoring": NaN,
+    "rescue_auroc_model_distal": 0.6523138090748862
+   }
+  },
+  {
+   "assay": "Kobori_2015_ribozyme_tw",
+   "rna_type": "Ribozyme",
+   "family_group": "twister / twister-sister",
+   "n": 105,
+   "n_single": 15,
+   "n_double": 90,
+   "full": {
+    "b0": -4.085923568776863,
+    "b1": 13.203433542403399,
+    "c": 0.17675005151331502,
+    "alpha": 0.10248066606670277,
+    "sigma": 0.6714540005726317,
+    "pi": 0.999999,
+    "tau": 0.47574377448071264,
+    "eff_positions": 5.0
+   },
+   "gate": {
+    "pi_sim": 0.2,
+    "alpha_sim": 0.10248066606670277,
+    "tau_sim": 0.47574377448071264,
+    "sigma_sim": 0.6714540005726317,
+    "pi_hat": 0.999999,
+    "alpha_hat": 0.05151156447555605,
+    "auroc_q": 1.0,
+    "auroc_abs_qbeta": 1.0,
+    "gate_pass": true
+   }
+  },
+  {
+   "assay": "Li_2016_tRNA",
+   "rna_type": "tRNA",
+   "family_group": "tRNA",
+   "n": 13192,
+   "n_single": 207,
+   "n_double": 12985,
+   "full": {
+    "b0": -4.665406825088452,
+    "b1": 17.91373990124186,
+    "c": -0.65695641031267,
+    "alpha": 0.08455652367951731,
+    "sigma": 0.744910543108432,
+    "pi": 0.999999,
+    "tau": 0.19189272990007764,
+    "eff_positions": 68.99999789706237
+   },
+   "gate": {
+    "pi_sim": 0.2,
+    "alpha_sim": 0.08455652367951731,
+    "tau_sim": 0.19189272990007764,
+    "sigma_sim": 0.744910543108432,
+    "pi_hat": 0.999999,
+    "alpha_hat": 0.0932488454019054,
+    "auroc_q": 0.9694570135746606,
+    "auroc_abs_qbeta": 0.9683257918552036,
+    "gate_pass": true
+   },
+   "c2": {
+    "alpha_singles": 3.8469134030006575,
+    "n_singles": 207,
+    "n_doubles": 12985,
+    "n_doubles_both_scored": 12985,
+    "rho_model": 0.05524038088028446,
+    "rho_evo2": 0.11388598473524278,
+    "rho_model_all": 0.05524038088028446,
+    "n_eligible": 5701,
+    "n_rescue": 17,
+    "n_rescue_restoring": 2,
+    "rescue_auroc_model": 0.7231651281202136,
+    "rescue_auroc_evo2": 0.7210021939810407,
+    "rescue_auroc_model_restoring": NaN,
+    "rescue_auroc_model_distal": 0.687192118226601
+   },
+   "anticodon": {
+    "n_site": 3,
+    "n_other": 66,
+    "p": 0.000591670802000229,
+    "auroc": 0.9646464646464646,
+    "median_site": 0.35592875504487775,
+    "median_other": 0.10793577631160729,
+    "p_signed": 0.000591670802000229,
+    "auroc_signed": 0.9646464646464646
+   }
+  },
+  {
+   "assay": "Peri_2022_ribozyme",
+   "rna_type": "Ribozyme",
+   "family_group": "group I intron",
+   "n": 210,
+   "n_single": 21,
+   "n_double": 189,
+   "full": {
+    "b0": -5.501565786524267,
+    "b1": 16.504697359572802,
+    "c": -0.19165520296238842,
+    "alpha": 0.011636139521659703,
+    "sigma": 0.5606954276725006,
+    "pi": 0.999999,
+    "tau": 0.3051773661105528,
+    "eff_positions": 6.999999241383669
+   },
+   "gate": {
+    "pi_sim": 0.2,
+    "alpha_sim": 0.011636139521659703,
+    "tau_sim": 0.3051773661105528,
+    "sigma_sim": 0.5606954276725006,
+    "pi_hat": 0.999999,
+    "alpha_hat": 1.035850029302559,
+    "auroc_q": NaN,
+    "auroc_abs_qbeta": NaN,
+    "gate_pass": false
+   }
+  },
+  {
+   "assay": "Pitt_2010_ribozyme",
+   "rna_type": "Ribozyme",
+   "family_group": "class II ligase (in vitro)",
+   "n": 162,
+   "n_single": 162,
+   "n_double": 0,
+   "full": {
+    "b0": -0.4863659005374391,
+    "b1": 0.6297898414895619,
+    "c": 9.654887419666814,
+    "alpha": 10.0,
+    "sigma": 0.9598469649954873,
+    "pi": 0.999999,
+    "tau": 0.01,
+    "eff_positions": 53.99999864641974
+   },
+   "gate": {
+    "pi_sim": 0.2,
+    "alpha_sim": 10.0,
+    "tau_sim": 0.01,
+    "sigma_sim": 0.9598469649954873,
+    "pi_hat": 0.999999,
+    "alpha_hat": 10.0,
+    "auroc_q": 0.4812382739212008,
+    "auroc_abs_qbeta": 0.50093808630394,
+    "gate_pass": false
+   }
+  },
+  {
+   "assay": "Roberts_2023_hh_ribozyme",
+   "rna_type": "Ribozyme",
+   "family_group": "hammerhead",
+   "n": 9045,
+   "n_single": 135,
+   "n_double": 8910,
+   "full": {
+    "b0": -1.0712425798094884,
+    "b1": 3.187734768760754,
+    "c": 0.4015814419529145,
+    "alpha": 0.38144666982949404,
+    "sigma": 0.631401345978652,
+    "pi": 0.999999,
+    "tau": 1.3025355982085713,
+    "eff_positions": 44.99999695497652
+   },
+   "gate": {
+    "pi_sim": 0.2,
+    "alpha_sim": 0.38144666982949404,
+    "tau_sim": 1.3025355982085713,
+    "sigma_sim": 0.631401345978652,
+    "pi_hat": 0.999999,
+    "alpha_hat": 0.16804315206905193,
+    "auroc_q": 0.9705882352941176,
+    "auroc_abs_qbeta": 0.9732620320855615,
+    "gate_pass": true
+   },
+   "c2": {
+    "alpha_singles": 10.0,
+    "n_singles": 135,
+    "n_doubles": 8910,
+    "n_doubles_both_scored": 8910,
+    "rho_model": 0.11244992248932147,
+    "rho_evo2": 0.03252155096027885,
+    "rho_model_all": 0.11244992248932147,
+    "n_eligible": 3949,
+    "n_rescue": 11,
+    "n_rescue_restoring": 4,
+    "rescue_auroc_model": 0.6626575557504963,
+    "rescue_auroc_evo2": 0.5575973036612956,
+    "rescue_auroc_model_restoring": 0.7115921787709497,
+    "rescue_auroc_model_distal": 0.6346949140245229
+   }
+  },
+  {
+   "assay": "Roberts_2023_tw_ribozyme",
+   "rna_type": "Ribozyme",
+   "family_group": "twister / twister-sister",
+   "n": 10296,
+   "n_single": 144,
+   "n_double": 10152,
+   "full": {
+    "b0": -1.2908146228242612,
+    "b1": 4.012090610341256,
+    "c": 1.145279664718418,
+    "alpha": 0.36550852116346094,
+    "sigma": 0.6470213449341093,
+    "pi": 0.999999,
+    "tau": 1.0302828348271218,
+    "eff_positions": 47.99999312596557
+   },
+   "gate": {
+    "pi_sim": 0.2,
+    "alpha_sim": 0.36550852116346094,
+    "tau_sim": 1.0302828348271218,
+    "sigma_sim": 0.6470213449341093,
+    "pi_hat": 0.999999,
+    "alpha_hat": 0.31905163416035487,
+    "auroc_q": 0.9930555555555556,
+    "auroc_abs_qbeta": 0.9930555555555556,
+    "gate_pass": true
+   },
+   "c2": {
+    "alpha_singles": 3.994970352719324,
+    "n_singles": 144,
+    "n_doubles": 10152,
+    "n_doubles_both_scored": 10152,
+    "rho_model": -0.0008067911513122863,
+    "rho_evo2": 0.06095825274098885,
+    "rho_model_all": -0.0008067911513122863,
+    "n_eligible": 4462,
+    "n_rescue": 8,
+    "n_rescue_restoring": 0,
+    "rescue_auroc_model": 0.33453075886843286,
+    "rescue_auroc_evo2": 0.6303042209250113,
+    "rescue_auroc_model_restoring": NaN,
+    "rescue_auroc_model_distal": 0.33453075886843286
+   }
+  },
+  {
+   "assay": "Soo_2021_ribozyme",
+   "rna_type": "Ribozyme",
+   "family_group": "group I intron",
+   "n": 276,
+   "n_single": 24,
+   "n_double": 252,
+   "full": {
+    "b0": -5.67808868064076,
+    "b1": 17.034266041922276,
+    "c": -0.5766646432249357,
+    "alpha": 0.09466730654844735,
+    "sigma": 0.7986561306718756,
+    "pi": 0.999999,
+    "tau": 0.08779682045353024,
+    "eff_positions": 7.99999963353023
+   },
+   "gate": {
+    "pi_sim": 0.2,
+    "alpha_sim": 0.09466730654844735,
+    "tau_sim": 0.08779682045353024,
+    "sigma_sim": 0.7986561306718756,
+    "pi_hat": 0.999999,
+    "alpha_hat": 0.12343282624248628,
+    "auroc_q": 1.0,
+    "auroc_abs_qbeta": 1.0,
+    "gate_pass": true
+   }
+  },
+  {
+   "assay": "Tome_2014_NELFE_aptamer",
+   "rna_type": "Aptamer",
+   "family_group": "NELF-E aptamer",
+   "n": 2652,
+   "n_single": 210,
+   "n_double": 2442,
+   "full": {
+    "b0": -3.5281785401221093,
+    "b1": 20.979361828763984,
+    "c": -1.3080000944027523,
+    "alpha": 0.05979237630891799,
+    "sigma": 0.6742921437921645,
+    "pi": 0.999999,
+    "tau": 0.29542814801528167,
+    "eff_positions": 69.99999156690022
+   },
+   "gate": {
+    "pi_sim": 0.2,
+    "alpha_sim": 0.05979237630891799,
+    "tau_sim": 0.29542814801528167,
+    "sigma_sim": 0.6742921437921645,
+    "pi_hat": 0.999999,
+    "alpha_hat": 0.04214384669463428,
+    "auroc_q": 0.8590455049944506,
+    "auroc_abs_qbeta": 0.8457269700332963,
+    "gate_pass": true
+   },
+   "c2": {
+    "alpha_singles": 4.497693320564943,
+    "n_singles": 210,
+    "n_doubles": 2442,
+    "n_doubles_both_scored": 2442,
+    "rho_model": 0.018043217069169372,
+    "rho_evo2": -0.05250088221563265,
+    "rho_model_all": 0.018043217069169372,
+    "n_eligible": 605,
+    "n_rescue": 6,
+    "n_rescue_restoring": 0,
+    "rescue_auroc_model": 0.726488592097941,
+    "rescue_auroc_evo2": 0.8016138007790763,
+    "rescue_auroc_model_restoring": NaN,
+    "rescue_auroc_model_distal": 0.726488592097941
+   }
+  },
+  {
+   "assay": "Zhang_2024_line1_mini_ribozyme",
+   "rna_type": "Ribozyme",
+   "family_group": "twister / twister-sister",
+   "n": 9431,
+   "n_single": 138,
+   "n_double": 9293,
+   "full": {
+    "b0": -1.3358543819307829,
+    "b1": 21.046006874753427,
+    "c": -2.063097514589782,
+    "alpha": 0.34251274345227,
+    "sigma": 0.6937244201795459,
+    "pi": 0.999999,
+    "tau": 0.4726664641962127,
+    "eff_positions": 45.99999763231602
+   },
+   "gate": {
+    "pi_sim": 0.2,
+    "alpha_sim": 0.34251274345227,
+    "tau_sim": 0.4726664641962127,
+    "sigma_sim": 0.6937244201795459,
+    "pi_hat": 0.999999,
+    "alpha_hat": 0.32282782528025944,
+    "auroc_q": 1.0,
+    "auroc_abs_qbeta": 0.9948051948051948,
+    "gate_pass": true
+   },
+   "c2": {
+    "alpha_singles": 0.2013835779475323,
+    "n_singles": 138,
+    "n_doubles": 9293,
+    "n_doubles_both_scored": 9293,
+    "rho_model": 0.2714474488266351,
+    "rho_evo2": 0.04642565855375577,
+    "rho_model_all": 0.2714474488266351,
+    "n_eligible": 4522,
+    "n_rescue": 41,
+    "n_rescue_restoring": 9,
+    "rescue_auroc_model": 0.7055535295366343,
+    "rescue_auroc_evo2": 0.5097593633825203,
+    "rescue_auroc_model_restoring": 0.9858662500929852,
+    "rescue_auroc_model_distal": 0.6267155768801607
+   }
+  },
+  {
+   "assay": "Zhang_2024_line1_full_ribozyme",
+   "rna_type": "Ribozyme",
+   "family_group": "twister / twister-sister",
+   "n": 18052,
+   "n_single": 430,
+   "n_double": 17622,
+   "full": {
+    "b0": -1.7493667995737738,
+    "b1": 18.90261149317583,
+    "c": -2.016442892626817,
+    "alpha": 0.08550153004875785,
+    "sigma": 0.5921709784059077,
+    "pi": 0.999999,
+    "tau": 0.6294904138706195,
+    "eff_positions": 145.99996599004243
+   },
+   "gate": {
+    "pi_sim": 0.2,
+    "alpha_sim": 0.08550153004875785,
+    "tau_sim": 0.6294904138706195,
+    "sigma_sim": 0.5921709784059077,
+    "pi_hat": 0.999999,
+    "alpha_hat": 0.0707089767997284,
+    "auroc_q": 0.9836417270045589,
+    "auroc_abs_qbeta": 0.9857870742826496,
+    "gate_pass": true
+   },
+   "c2": {
+    "alpha_singles": 0.06104315908412954,
+    "n_singles": 430,
+    "n_doubles": 17587,
+    "n_doubles_both_scored": 17587,
+    "rho_model": 0.027507605320195905,
+    "rho_evo2": 0.02109348944420538,
+    "rho_model_all": 0.027507605320195905,
+    "n_eligible": 6732,
+    "n_rescue": 60,
+    "n_rescue_restoring": 5,
+    "rescue_auroc_model": 0.555775379696243,
+    "rescue_auroc_evo2": 0.5095960731414868,
+    "rescue_auroc_model_restoring": 0.9848920863309353,
+    "rescue_auroc_model_distal": 0.5167647700021801
+   }
+  },
+  {
+   "assay": "Zhang_2024_OR4K15_ribozyme",
+   "rna_type": "Ribozyme",
+   "family_group": "twister / twister-sister",
+   "n": 14556,
+   "n_single": 410,
+   "n_double": 14146,
+   "full": {
+    "b0": -2.4187374512475626,
+    "b1": 19.49768426618741,
+    "c": -1.899653721891219,
+    "alpha": 0.05308283145025175,
+    "sigma": 0.6182452369001802,
+    "pi": 0.999999,
+    "tau": 0.4101747976193473,
+    "eff_positions": 139.99998982427542
+   },
+   "gate": {
+    "pi_sim": 0.2,
+    "alpha_sim": 0.05308283145025175,
+    "tau_sim": 0.4101747976193473,
+    "sigma_sim": 0.6182452369001802,
+    "pi_hat": 0.999999,
+    "alpha_hat": 0.04903430862498631,
+    "auroc_q": 0.9395254629629629,
+    "auroc_abs_qbeta": 0.9386574074074074,
+    "gate_pass": true
+   },
+   "c2": {
+    "alpha_singles": -0.0022254266163449386,
+    "n_singles": 410,
+    "n_doubles": 14122,
+    "n_doubles_both_scored": 14122,
+    "rho_model": 0.005207904005574522,
+    "rho_evo2": -0.0390515647346859,
+    "rho_model_all": 0.005207904005574522,
+    "n_eligible": 5269,
+    "n_rescue": 129,
+    "n_rescue_restoring": 7,
+    "rescue_auroc_model": 0.35218833891352214,
+    "rescue_auroc_evo2": 0.5478576599402769,
+    "rescue_auroc_model_restoring": 0.013229571984435798,
+    "rescue_auroc_model_distal": 0.37163679275371564
+   }
+  },
+  {
+   "assay": "McRae_2024_5tu_ribozyme",
+   "rna_type": "Ribozyme",
+   "family_group": "TPR polymerase (in vitro)",
+   "n": 10942,
+   "n_single": 449,
+   "n_double": 10493,
+   "full": {
+    "b0": -2.399930501829439,
+    "b1": 23.149059508232735,
+    "c": -1.5461231936267208,
+    "alpha": 0.08154576243969526,
+    "sigma": 0.622008167809155,
+    "pi": 0.999999,
+    "tau": 0.42563892914063167,
+    "eff_positions": 150.9999845701711
+   },
+   "gate": {
+    "pi_sim": 0.2,
+    "alpha_sim": 0.08154576243969526,
+    "tau_sim": 0.42563892914063167,
+    "sigma_sim": 0.622008167809155,
+    "pi_hat": 0.999999,
+    "alpha_hat": 0.06459074227869314,
+    "auroc_q": 0.9635336414997432,
+    "auroc_abs_qbeta": 0.9735490498202363,
+    "gate_pass": true
+   },
+   "c2": {
+    "alpha_singles": -1.7898876767517635,
+    "n_singles": 449,
+    "n_doubles": 10443,
+    "n_doubles_both_scored": 10443,
+    "rho_model": 0.05783478509617487,
+    "rho_evo2": 0.04960879177954269,
+    "rho_model_all": 0.05783478509617487,
+    "n_eligible": 4295,
+    "n_rescue": 4,
+    "n_rescue_restoring": 3,
+    "rescue_auroc_model": 0.06000932183640177,
+    "rescue_auroc_evo2": 0.4417385224889303,
+    "rescue_auroc_model_restoring": 0.05196923793987415,
+    "rescue_auroc_model_distal": NaN
+   }
+  },
+  {
+   "assay": "McRae_2024_t1_ribozyme",
+   "rna_type": "Ribozyme",
+   "family_group": "TPR polymerase (in vitro)",
+   "n": 17430,
+   "n_single": 403,
+   "n_double": 17027,
+   "full": {
+    "b0": -2.374858786694928,
+    "b1": 12.55346572298823,
+    "c": -1.068628667686371,
+    "alpha": 0.14018081828762058,
+    "sigma": 0.5863278722357307,
+    "pi": 0.999999,
+    "tau": 0.501152954681478,
+    "eff_positions": 134.99998171726128
+   },
+   "gate": {
+    "pi_sim": 0.2,
+    "alpha_sim": 0.14018081828762058,
+    "tau_sim": 0.501152954681478,
+    "sigma_sim": 0.5863278722357307,
+    "pi_hat": 0.999999,
+    "alpha_hat": 0.12251735828923929,
+    "auroc_q": 0.9851334951456311,
+    "auroc_abs_qbeta": 0.9881674757281553,
+    "gate_pass": true
+   },
+   "c2": {
+    "alpha_singles": 10.0,
+    "n_singles": 403,
+    "n_doubles": 17027,
+    "n_doubles_both_scored": 17027,
+    "rho_model": 0.03967244050178268,
+    "rho_evo2": 0.017530305916715887,
+    "rho_model_all": 0.03967244050178268,
+    "n_eligible": 5126,
+    "n_rescue": 5,
+    "n_rescue_restoring": 3,
+    "rescue_auroc_model": 0.732356961530951,
+    "rescue_auroc_evo2": 0.4955282171450888,
+    "rescue_auroc_model_restoring": 0.987111892208553,
+    "rescue_auroc_model_distal": NaN
+   }
+  },
+  {
+   "assay": "Kobori_2016_osa_ribozyme",
+   "rna_type": "Ribozyme",
+   "family_group": "twister / twister-sister",
+   "n": 10296,
+   "n_single": 144,
+   "n_double": 10152,
+   "full": {
+    "b0": -3.1974405297262716,
+    "b1": 16.868845005215398,
+    "c": -0.8872693709267292,
+    "alpha": 0.1395816472813783,
+    "sigma": 0.5516211768354213,
+    "pi": 0.999999,
+    "tau": 0.3195987026716023,
+    "eff_positions": 47.99999884925289
+   },
+   "gate": {
+    "pi_sim": 0.2,
+    "alpha_sim": 0.1395816472813783,
+    "tau_sim": 0.3195987026716023,
+    "sigma_sim": 0.5516211768354213,
+    "pi_hat": 0.999999,
+    "alpha_hat": 0.11521158993065392,
+    "auroc_q": 0.9157894736842105,
+    "auroc_abs_qbeta": 0.9184210526315789,
+    "gate_pass": true
+   },
+   "c2": {
+    "alpha_singles": 0.03452091967215407,
+    "n_singles": 144,
+    "n_doubles": 10152,
+    "n_doubles_both_scored": 10152,
+    "rho_model": 0.08661422823966172,
+    "rho_evo2": 0.07896463230669486,
+    "rho_model_all": 0.08661422823966172,
+    "n_eligible": 4672,
+    "n_rescue": 5,
+    "n_rescue_restoring": 0,
+    "rescue_auroc_model": 0.46745232483394045,
+    "rescue_auroc_evo2": 0.6726805228197986,
+    "rescue_auroc_model_restoring": NaN,
+    "rescue_auroc_model_distal": 0.46745232483394045
+   }
+  }
+ ],
+ "g1_integrate": {
+  "median": 0.05628452809536255,
+  "n": 21,
+  "wins": 16,
+  "ci_assay": [
+   0.00532912873023994,
+   0.075438539440154
+  ],
+  "ci_group": [
+   0.013510413828301093,
+   0.07759967318839156
+  ],
+  "wilcoxon_p": 0.02157115936279297,
+  "passes": true
+ },
+ "g1_plugin": {
+  "median": 0.05552718230695941,
+  "n": 21,
+  "wins": 15,
+  "ci_assay": [
+   0.0022174410786357512,
+   0.14585609340172323
+  ],
+  "ci_group": [
+   0.0022174410786357512,
+   0.17143942047501537
+  ],
+  "wilcoxon_p": 0.07013702392578125,
+  "passes": true
+ },
+ "c1_integrate": {
+  "median": -0.012627960994382015,
+  "n": 21,
+  "wins": 9,
+  "ci_assay": [
+   -0.018438603820444266,
+   0.00532912873023994
+  ],
+  "ci_group": [
+   -0.016293932716175963,
+   0.01259201065222293
+  ],
+  "wilcoxon_p": 0.37372493743896484,
+  "passes": false
+ },
+ "c1_plugin": {
+  "median": -0.1233237971538732,
+  "n": 21,
+  "wins": 2,
+  "ci_assay": [
+   -0.21707924434055625,
+   -0.09331178409552932
+  ],
+  "ci_group": [
+   -0.19077946119978662,
+   -0.06880190784981144
+  ],
+  "wilcoxon_p": 9.5367431640625e-06,
+  "passes": false
+ },
+ "vs_ens_integrate": {
+  "median": 0.0006060297687751071,
+  "n": 21,
+  "wins": 12,
+  "ci_assay": [
+   -0.014364426589801083,
+   0.02923384805845508
+  ],
+  "ci_group": [
+   -0.012627960994382015,
+   0.026090633976914024
+  ],
+  "wilcoxon_p": 0.6578273773193359,
+  "passes": false
+ },
+ "g1_variant": {
+  "median": 0.030508778412291604,
+  "n": 21,
+  "wins": 20,
+  "ci_assay": [
+   0.017077613040025197,
+   0.05322867242253815
+  ],
+  "ci_group": [
+   0.017077613040025197,
+   0.05322867242253815
+  ],
+  "wilcoxon_p": 1.9073486328125e-06,
+  "passes": true
+ },
+ "c1_variant": {
+  "median": 0.030508778412291604,
+  "n": 21,
+  "wins": 19,
+  "ci_assay": [
+   0.011380213431092301,
+   0.05322867242253815
+  ],
+  "ci_group": [
+   0.011380213431092301,
+   0.05322867242253815
+  ],
+  "wilcoxon_p": 4.76837158203125e-06,
+  "passes": true
+ },
+ "c2": {
+  "n_assays": 16,
+  "rho_positive": 14,
+  "beats_evo2": 12,
+  "median_rescue_auroc": 0.6263718352648058,
+  "needed": 11,
+  "passes": true
+ },
+ "anticodon_Domingo_2018_tRNA": {
+  "n_site": 0,
+  "n_other": 10,
+  "p": NaN
+ },
+ "anticodon_Guy_2014_tRNA": {
+  "n_site": 0,
+  "n_other": 71,
+  "p": NaN
+ },
+ "anticodon_Li_2016_tRNA": {
+  "n_site": 3,
+  "n_other": 66,
+  "p": 0.000591670802000229,
+  "auroc": 0.9646464646464646,
+  "median_site": 0.35592875504487775,
+  "median_other": 0.10793577631160729,
+  "p_signed": 0.000591670802000229,
+  "auroc_signed": 0.9646464646464646
+ }
+}

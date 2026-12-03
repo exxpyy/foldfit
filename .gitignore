@@ -1,0 +1,14 @@
+# Large or regenerable data: raw downloads and per-variant score tables
+data/raw/
+data/processed/*/
+# keep the small hand-checked tables at the top of data/processed (registry, references, glmS sites)
+
+# Environments and caches
+.venv/
+.infernal/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local editor and assistant settings are excluded via .git/info/exclude, not here
+*.egg-info/

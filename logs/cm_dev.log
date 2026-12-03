@@ -1,0 +1,11 @@
+9 assays with an Rfam family
+
+  Domingo_2018_tRNA                tRNA             4175/4175 scored  range [-27.8, 1.8]
+  Guy_2014_tRNA                    tRNA             25491/25491 scored  range [-27.9, 9.0]
+  Kobori_2015_ribozyme_tw          twister-P1       1023/1023 scored  range [-17.8, 3.4]
+  Li_2016_tRNA                     tRNA             65536/65536 scored  range [-57.7, 4.2]
+  Peri_2022_ribozyme               Intron_gpI       16383/16383 scored  range [-11.7, 2.8]
+  Roberts_2023_hh_ribozyme         Hammerhead_3     9045/9045 scored  range [-21.5, 7.9]
+  Roberts_2023_tw_ribozyme         twister-P1       10296/10296 scored  range [-17.6, 2.1]
+  Soo_2021_ribozyme                Intron_gpI       63430/63430 scored  range [-4.7, 7.7]
+  Kobori_2016_osa_ribozyme         twister-P1       10296/10296 scored  range [-20.1, 2.1]

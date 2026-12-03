@@ -1,0 +1,169 @@
+assay,rna_type,fam,model,rho,rho_p,split
+Domingo_2018_tRNA,tRNA,tRNA,poe_equal,0.5408883683321526,0.3258171103887099,dev
+Guy_2014_tRNA,tRNA,tRNA,poe_equal,0.3402383489448888,0.12835777578586063,dev
+Janzen_2022_fam1a1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),poe_equal,0.0383937507369945,0.020248381630370033,dev
+Janzen_2022_fam1b1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),poe_equal,0.03618204604006011,0.026501394530446656,dev
+Janzen_2022_fam21_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),poe_equal,0.2622823760277608,0.2502930173270987,dev
+Janzen_2022_fam22_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),poe_equal,0.1540470982041772,0.1405576010189484,dev
+Janzen_2022_fam31_ribozyme,Ribozyme,aminoacylation Fam3 (in vitro),poe_equal,-0.1701541703675999,-0.1772922595022322,dev
+Kobori_2015_ribozyme_tw,Ribozyme,twister / twister-sister,poe_equal,0.09628324642271581,-0.012428253395712699,dev
+Kobori_2016_osa_ribozyme,Ribozyme,twister / twister-sister,poe_equal,0.2734073182978608,0.2598500254931195,dev
+Li_2016_tRNA,tRNA,tRNA,poe_equal,0.5165211827594903,0.1145181519052262,dev
+McRae_2024_5tu_ribozyme,Ribozyme,TPR polymerase (in vitro),poe_equal,0.42119247323899495,0.05280856584264565,dev
+McRae_2024_t1_ribozyme,Ribozyme,TPR polymerase (in vitro),poe_equal,0.4123684022676661,0.2311695911832543,dev
+Peri_2022_ribozyme,Ribozyme,group I intron,poe_equal,0.44695625185128224,0.22453324459294588,dev
+Pitt_2010_ribozyme,Ribozyme,class II ligase (in vitro),poe_equal,0.051628264090401076,0.051628264090401076,dev
+Roberts_2023_hh_ribozyme,Ribozyme,hammerhead,poe_equal,0.3951770736312852,0.38643427495589683,dev
+Roberts_2023_tw_ribozyme,Ribozyme,twister / twister-sister,poe_equal,0.33975035465194675,0.3274843560701626,dev
+Soo_2021_ribozyme,Ribozyme,group I intron,poe_equal,0.15563224486933377,0.13813103438640034,dev
+Tome_2014_NELFE_aptamer,Aptamer,NELF-E aptamer,poe_equal,0.2090912871687018,0.1959478452184924,dev
+Zhang_2024_OR4K15_ribozyme,Ribozyme,twister / twister-sister,poe_equal,0.26589945352844035,0.1435694523016592,dev
+Zhang_2024_line1_full_ribozyme,Ribozyme,twister / twister-sister,poe_equal,0.2428108177982353,0.17327616691731462,dev
+Zhang_2024_line1_mini_ribozyme,Ribozyme,twister / twister-sister,poe_equal,0.202899837335928,0.053743235179002806,dev
+Domingo_2018_tRNA,tRNA,tRNA,poe_learned,0.5337827248531538,0.34448229097379157,dev
+Guy_2014_tRNA,tRNA,tRNA,poe_learned,0.35169628236350753,0.15756645788020282,dev
+Janzen_2022_fam1a1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),poe_learned,-0.005269504494615564,-0.02392097309074686,dev
+Janzen_2022_fam1b1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),poe_learned,0.10708490743008205,0.10139012425160733,dev
+Janzen_2022_fam21_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),poe_learned,0.09882547129726708,0.08509340624445602,dev
+Janzen_2022_fam22_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),poe_learned,0.09882945027568298,0.08493288587836267,dev
+Janzen_2022_fam31_ribozyme,Ribozyme,aminoacylation Fam3 (in vitro),poe_learned,-0.14938314590315235,-0.15637399672717267,dev
+Kobori_2015_ribozyme_tw,Ribozyme,twister / twister-sister,poe_learned,0.10742732320329464,0.010138703882406426,dev
+Kobori_2016_osa_ribozyme,Ribozyme,twister / twister-sister,poe_learned,0.24813073235903496,0.23377476387785925,dev
+Li_2016_tRNA,tRNA,tRNA,poe_learned,0.5092005291267009,0.1369942629410191,dev
+McRae_2024_5tu_ribozyme,Ribozyme,TPR polymerase (in vitro),poe_learned,0.43276117975696754,0.05974311899448719,dev
+McRae_2024_t1_ribozyme,Ribozyme,TPR polymerase (in vitro),poe_learned,0.39152702183526433,0.19178957036761685,dev
+Peri_2022_ribozyme,Ribozyme,group I intron,poe_learned,0.4653407752626015,0.24805657667121614,dev
+Pitt_2010_ribozyme,Ribozyme,class II ligase (in vitro),poe_learned,0.010034634309689502,0.010034634309689502,dev
+Roberts_2023_hh_ribozyme,Ribozyme,hammerhead,poe_learned,0.3520499333450044,0.3448902720695481,dev
+Roberts_2023_tw_ribozyme,Ribozyme,twister / twister-sister,poe_learned,0.20081644146315597,0.18732844927626388,dev
+Soo_2021_ribozyme,Ribozyme,group I intron,poe_learned,0.21824374035187946,0.19720689712821513,dev
+Tome_2014_NELFE_aptamer,Aptamer,NELF-E aptamer,poe_learned,0.13480616679559468,0.12181614219401056,dev
+Zhang_2024_OR4K15_ribozyme,Ribozyme,twister / twister-sister,poe_learned,0.29474605190211783,0.17936420573769413,dev
+Zhang_2024_line1_full_ribozyme,Ribozyme,twister / twister-sister,poe_learned,0.27416126821696885,0.2053026800864823,dev
+Zhang_2024_line1_mini_ribozyme,Ribozyme,twister / twister-sister,poe_learned,0.21342223521987766,0.0556249139028211,dev
+Domingo_2018_tRNA,tRNA,tRNA,soft_learned,0.2673580630158678,0.23723677885871933,dev
+Guy_2014_tRNA,tRNA,tRNA,soft_learned,0.2900903069814475,0.13794336446173036,dev
+Janzen_2022_fam1a1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),soft_learned,-0.14130388747435826,-0.15809953071948682,dev
+Janzen_2022_fam1b1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),soft_learned,0.19903338951199798,0.1952956837820603,dev
+Janzen_2022_fam21_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),soft_learned,0.03244815980721718,0.019772418479399024,dev
+Janzen_2022_fam22_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),soft_learned,0.023576426554940307,0.008831099344761811,dev
+Janzen_2022_fam31_ribozyme,Ribozyme,aminoacylation Fam3 (in vitro),soft_learned,-0.3432497223994022,-0.3488993578656974,dev
+Kobori_2015_ribozyme_tw,Ribozyme,twister / twister-sister,soft_learned,0.09723527053849634,0.03559892708605025,dev
+Kobori_2016_osa_ribozyme,Ribozyme,twister / twister-sister,soft_learned,0.027607474821664157,0.01997868103792046,dev
+Li_2016_tRNA,tRNA,tRNA,soft_learned,0.35983561268430486,0.1178781810617987,dev
+McRae_2024_5tu_ribozyme,Ribozyme,TPR polymerase (in vitro),soft_learned,0.3909513165482062,0.09429447685139104,dev
+McRae_2024_t1_ribozyme,Ribozyme,TPR polymerase (in vitro),soft_learned,0.37570503725334103,0.21363791833985576,dev
+Peri_2022_ribozyme,Ribozyme,group I intron,soft_learned,0.31596838433131624,0.09638802127277256,dev
+Pitt_2010_ribozyme,Ribozyme,class II ligase (in vitro),soft_learned,0.04013571455681436,0.04013571455681436,dev
+Roberts_2023_hh_ribozyme,Ribozyme,hammerhead,soft_learned,0.09479998668721842,0.09065728149366414,dev
+Roberts_2023_tw_ribozyme,Ribozyme,twister / twister-sister,soft_learned,0.02807379280618868,0.023114972802310597,dev
+Soo_2021_ribozyme,Ribozyme,group I intron,soft_learned,0.2906512014505971,0.27770350372078034,dev
+Tome_2014_NELFE_aptamer,Aptamer,NELF-E aptamer,soft_learned,0.17026647661347785,0.16049619783764638,dev
+Zhang_2024_OR4K15_ribozyme,Ribozyme,twister / twister-sister,soft_learned,0.27683504691986693,0.19273705546408823,dev
+Zhang_2024_line1_full_ribozyme,Ribozyme,twister / twister-sister,soft_learned,0.2776531783633115,0.21070855268227465,dev
+Zhang_2024_line1_mini_ribozyme,Ribozyme,twister / twister-sister,soft_learned,0.2468027250029645,0.14588123375391868,dev
+Domingo_2018_tRNA,tRNA,tRNA,soft_turner,0.27501589801577553,0.23559673343694784,dev
+Guy_2014_tRNA,tRNA,tRNA,soft_turner,0.2830099207623204,0.13078139715754555,dev
+Janzen_2022_fam1a1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),soft_turner,-0.013481326586635527,-0.028815297742154317,dev
+Janzen_2022_fam1b1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),soft_turner,0.3253545875475387,0.3220831182107513,dev
+Janzen_2022_fam21_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),soft_turner,0.09467041744825402,0.08145377830516372,dev
+Janzen_2022_fam22_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),soft_turner,0.0103217052054729,-0.0043527559158420106,dev
+Janzen_2022_fam31_ribozyme,Ribozyme,aminoacylation Fam3 (in vitro),soft_turner,-0.3303901087738646,-0.3360894718048237,dev
+Kobori_2015_ribozyme_tw,Ribozyme,twister / twister-sister,soft_turner,0.10199545278413127,0.0561287838614434,dev
+Kobori_2016_osa_ribozyme,Ribozyme,twister / twister-sister,soft_turner,0.03443012309247564,0.026438204799620474,dev
+Li_2016_tRNA,tRNA,tRNA,soft_turner,0.36497434603071066,0.11428381189423985,dev
+McRae_2024_5tu_ribozyme,Ribozyme,TPR polymerase (in vitro),soft_turner,0.3928084126963702,0.09281314095418508,dev
+McRae_2024_t1_ribozyme,Ribozyme,TPR polymerase (in vitro),soft_turner,0.40432129569134695,0.25250956775173655,dev
+Peri_2022_ribozyme,Ribozyme,group I intron,soft_turner,0.2874060000283321,0.059920569921431015,dev
+Pitt_2010_ribozyme,Ribozyme,class II ligase (in vitro),soft_turner,0.026847939307063768,0.026847939307063768,dev
+Roberts_2023_hh_ribozyme,Ribozyme,hammerhead,soft_turner,0.09492988453361664,0.0902950560003312,dev
+Roberts_2023_tw_ribozyme,Ribozyme,twister / twister-sister,soft_turner,0.06223502942232914,0.056792613739125496,dev
+Soo_2021_ribozyme,Ribozyme,group I intron,soft_turner,0.3001651433026277,0.28590131004059804,dev
+Tome_2014_NELFE_aptamer,Aptamer,NELF-E aptamer,soft_turner,0.18594554540261607,0.17703117068161225,dev
+Zhang_2024_OR4K15_ribozyme,Ribozyme,twister / twister-sister,soft_turner,0.23443143788798046,0.15132995641456948,dev
+Zhang_2024_line1_full_ribozyme,Ribozyme,twister / twister-sister,soft_turner,0.2333724232491498,0.15979121538841445,dev
+Zhang_2024_line1_mini_ribozyme,Ribozyme,twister / twister-sister,soft_turner,0.24057718665747305,0.14071788102933047,dev
+Domingo_2018_tRNA,tRNA,tRNA,soft_1.0,0.27249648853708147,0.22890496884063444,dev
+Guy_2014_tRNA,tRNA,tRNA,soft_1.0,0.2851948909550258,0.13246762593914052,dev
+Janzen_2022_fam1a1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),soft_1.0,-0.0018750267252032062,-0.01753282873056709,dev
+Janzen_2022_fam1b1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),soft_1.0,0.3241887951993584,0.32079387926541014,dev
+Janzen_2022_fam21_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),soft_1.0,0.09872843899528237,0.08553057354225632,dev
+Janzen_2022_fam22_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),soft_1.0,0.002925165314682762,-0.01197662676553555,dev
+Janzen_2022_fam31_ribozyme,Ribozyme,aminoacylation Fam3 (in vitro),soft_1.0,-0.35114923496520295,-0.3570643117867432,dev
+Kobori_2015_ribozyme_tw,Ribozyme,twister / twister-sister,soft_1.0,0.11519870901098285,0.08000181332099628,dev
+Kobori_2016_osa_ribozyme,Ribozyme,twister / twister-sister,soft_1.0,0.013715128437835393,0.0059028709311872,dev
+Li_2016_tRNA,tRNA,tRNA,soft_1.0,0.36785801324949124,0.1136024951586751,dev
+McRae_2024_5tu_ribozyme,Ribozyme,TPR polymerase (in vitro),soft_1.0,0.4082938933859953,0.10708349763113985,dev
+McRae_2024_t1_ribozyme,Ribozyme,TPR polymerase (in vitro),soft_1.0,0.39620754158890614,0.23726841717920516,dev
+Peri_2022_ribozyme,Ribozyme,group I intron,soft_1.0,0.2796261441753009,0.05053660487602508,dev
+Pitt_2010_ribozyme,Ribozyme,class II ligase (in vitro),soft_1.0,0.04086961186216436,0.04086961186216436,dev
+Roberts_2023_hh_ribozyme,Ribozyme,hammerhead,soft_1.0,0.12114300338978959,0.11627609805632022,dev
+Roberts_2023_tw_ribozyme,Ribozyme,twister / twister-sister,soft_1.0,0.08837899909675041,0.08276639516260934,dev
+Soo_2021_ribozyme,Ribozyme,group I intron,soft_1.0,0.27910780189110995,0.263235253335899,dev
+Tome_2014_NELFE_aptamer,Aptamer,NELF-E aptamer,soft_1.0,0.16803828537899052,0.15913731042793824,dev
+Zhang_2024_OR4K15_ribozyme,Ribozyme,twister / twister-sister,soft_1.0,0.247132050648486,0.167217272171337,dev
+Zhang_2024_line1_full_ribozyme,Ribozyme,twister / twister-sister,soft_1.0,0.22112791714191954,0.1466521617446177,dev
+Zhang_2024_line1_mini_ribozyme,Ribozyme,twister / twister-sister,soft_1.0,0.22105767803998563,0.11409381339542633,dev
+Domingo_2018_tRNA,tRNA,tRNA,bhatt,0.3058406002462303,0.15457003380018544,dev
+Guy_2014_tRNA,tRNA,tRNA,bhatt,0.20241049850465473,0.055276321527253626,dev
+Janzen_2022_fam1a1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),bhatt,-0.09722135823082262,-0.11437113377004539,dev
+Janzen_2022_fam1b1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),bhatt,0.08530831296289695,0.0775267521378294,dev
+Janzen_2022_fam21_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),bhatt,0.2762964787529512,0.2652824409686495,dev
+Janzen_2022_fam22_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),bhatt,0.11388174681057335,0.10117892909845796,dev
+Janzen_2022_fam31_ribozyme,Ribozyme,aminoacylation Fam3 (in vitro),bhatt,-0.4105205078545099,-0.4153700335873462,dev
+Kobori_2015_ribozyme_tw,Ribozyme,twister / twister-sister,bhatt,0.07730395021736103,-0.018689479471531295,dev
+Kobori_2016_osa_ribozyme,Ribozyme,twister / twister-sister,bhatt,0.09482415663781855,0.08641192666786798,dev
+Li_2016_tRNA,tRNA,tRNA,bhatt,0.3361508732416129,0.05538311360189399,dev
+McRae_2024_5tu_ribozyme,Ribozyme,TPR polymerase (in vitro),bhatt,0.36019872831873323,0.08197534833366743,dev
+McRae_2024_t1_ribozyme,Ribozyme,TPR polymerase (in vitro),bhatt,0.3819901649576083,0.24854878168105374,dev
+Peri_2022_ribozyme,Ribozyme,group I intron,bhatt,0.24670755820557672,0.07542702812331764,dev
+Pitt_2010_ribozyme,Ribozyme,class II ligase (in vitro),bhatt,0.06882545383211226,0.06882545383211226,dev
+Roberts_2023_hh_ribozyme,Ribozyme,hammerhead,bhatt,0.18769856364509666,0.1788271273242689,dev
+Roberts_2023_tw_ribozyme,Ribozyme,twister / twister-sister,bhatt,0.20101271747909183,0.1944991511278959,dev
+Soo_2021_ribozyme,Ribozyme,group I intron,bhatt,0.21230486503274407,0.20713121202023924,dev
+Tome_2014_NELFE_aptamer,Aptamer,NELF-E aptamer,bhatt,0.2744622084875556,0.26370590697020424,dev
+Zhang_2024_OR4K15_ribozyme,Ribozyme,twister / twister-sister,bhatt,0.25366143757186443,0.1581895750289553,dev
+Zhang_2024_line1_full_ribozyme,Ribozyme,twister / twister-sister,bhatt,0.22604413255538314,0.1562794938553716,dev
+Zhang_2024_line1_mini_ribozyme,Ribozyme,twister / twister-sister,bhatt,0.2168010951833052,0.13850515994116525,dev
+Domingo_2018_tRNA,tRNA,tRNA,lm_evo2,0.2638381011055892,0.1615377039652005,dev
+Guy_2014_tRNA,tRNA,tRNA,lm_evo2,0.3559659852590389,0.14917985919830923,dev
+Janzen_2022_fam1a1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),lm_evo2,0.18130905353323237,0.18185582932334848,dev
+Janzen_2022_fam1b1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),lm_evo2,0.08484027001280464,0.08192727079152759,dev
+Janzen_2022_fam21_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),lm_evo2,-0.38187552266261227,-0.38293433607723976,dev
+Janzen_2022_fam22_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),lm_evo2,0.008441293874860208,0.008570222033641122,dev
+Janzen_2022_fam31_ribozyme,Ribozyme,aminoacylation Fam3 (in vitro),lm_evo2,-0.22551557480656403,-0.22642504434295316,dev
+Kobori_2015_ribozyme_tw,Ribozyme,twister / twister-sister,lm_evo2,-0.0720131735822787,-0.04400627836359311,dev
+Kobori_2016_osa_ribozyme,Ribozyme,twister / twister-sister,lm_evo2,0.3835642820119196,0.37611603310741987,dev
+Li_2016_tRNA,tRNA,tRNA,lm_evo2,0.5403995602440992,0.19813653585730331,dev
+McRae_2024_5tu_ribozyme,Ribozyme,TPR polymerase (in vitro),lm_evo2,0.2434678642961721,0.03953314473676689,dev
+McRae_2024_t1_ribozyme,Ribozyme,TPR polymerase (in vitro),lm_evo2,0.10930632068101045,0.028402604177465117,dev
+Peri_2022_ribozyme,Ribozyme,group I intron,lm_evo2,0.43022970991446174,0.24053832768331407,dev
+Pitt_2010_ribozyme,Ribozyme,class II ligase (in vitro),lm_evo2,0.0022256847125710754,0.0022256847125710754,dev
+Roberts_2023_hh_ribozyme,Ribozyme,hammerhead,lm_evo2,0.40264929265255106,0.3973722451932067,dev
+Roberts_2023_tw_ribozyme,Ribozyme,twister / twister-sister,lm_evo2,0.34193704410733333,0.33302903400304473,dev
+Soo_2021_ribozyme,Ribozyme,group I intron,lm_evo2,-0.00011928559115707133,-0.011064995895600381,dev
+Tome_2014_NELFE_aptamer,Aptamer,NELF-E aptamer,lm_evo2,0.01893769572493703,0.010331126913619159,dev
+Zhang_2024_OR4K15_ribozyme,Ribozyme,twister / twister-sister,lm_evo2,0.022652944522857047,-0.07637620140901202,dev
+Zhang_2024_line1_full_ribozyme,Ribozyme,twister / twister-sister,lm_evo2,0.04486899809031849,0.028722087565920762,dev
+Zhang_2024_line1_mini_ribozyme,Ribozyme,twister / twister-sister,lm_evo2,-0.010676261976138093,-0.07258289084289997,dev
+Domingo_2018_tRNA,tRNA,tRNA,lm_RNAErnie,0.5702219497360055,0.3889619449203637,dev
+Guy_2014_tRNA,tRNA,tRNA,lm_RNAErnie,0.25453633979081874,0.08149682320843148,dev
+Janzen_2022_fam1a1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),lm_RNAErnie,0.13950789818516574,0.130985388753086,dev
+Janzen_2022_fam1b1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),lm_RNAErnie,-0.0577140525429287,-0.06626397826393957,dev
+Janzen_2022_fam21_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),lm_RNAErnie,0.12218634032110245,0.11484087230857068,dev
+Janzen_2022_fam22_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),lm_RNAErnie,0.11921016922399082,0.11170632498010541,dev
+Janzen_2022_fam31_ribozyme,Ribozyme,aminoacylation Fam3 (in vitro),lm_RNAErnie,0.13323854730159282,0.1300418537624202,dev
+Kobori_2015_ribozyme_tw,Ribozyme,twister / twister-sister,lm_RNAErnie,0.0044364725644077075,-0.028170703959125406,dev
+Kobori_2016_osa_ribozyme,Ribozyme,twister / twister-sister,lm_RNAErnie,0.046765251352261755,0.033107037322645805,dev
+Li_2016_tRNA,tRNA,tRNA,lm_RNAErnie,0.4235871266860268,0.0561177824440442,dev
+McRae_2024_5tu_ribozyme,Ribozyme,TPR polymerase (in vitro),lm_RNAErnie,0.3549199699469686,-0.00316255696189088,dev
+McRae_2024_t1_ribozyme,Ribozyme,TPR polymerase (in vitro),lm_RNAErnie,0.2952105038474688,0.0694247086696439,dev
+Peri_2022_ribozyme,Ribozyme,group I intron,lm_RNAErnie,0.42523102790601686,0.1888869192653229,dev
+Pitt_2010_ribozyme,Ribozyme,class II ligase (in vitro),lm_RNAErnie,-0.0230768362303422,-0.0230768362303422,dev
+Roberts_2023_hh_ribozyme,Ribozyme,hammerhead,lm_RNAErnie,0.17246626837802959,0.16493494234446496,dev
+Roberts_2023_tw_ribozyme,Ribozyme,twister / twister-sister,lm_RNAErnie,-0.03248697165281708,-0.05051741899113315,dev
+Soo_2021_ribozyme,Ribozyme,group I intron,lm_RNAErnie,0.14376940777579342,0.11209391127467075,dev
+Tome_2014_NELFE_aptamer,Aptamer,NELF-E aptamer,lm_RNAErnie,0.06813331082456506,0.05764500118500052,dev
+Zhang_2024_OR4K15_ribozyme,Ribozyme,twister / twister-sister,lm_RNAErnie,0.1360074597409147,0.033069193046993114,dev
+Zhang_2024_line1_full_ribozyme,Ribozyme,twister / twister-sister,lm_RNAErnie,0.11932064437665242,0.07923149243785704,dev
+Zhang_2024_line1_mini_ribozyme,Ribozyme,twister / twister-sister,lm_RNAErnie,0.10266684123349414,-0.07641399240280643,dev

@@ -1,0 +1,97 @@
+==========================================================================
+ONE-SHOT HELD-OUT EVALUATION (PREREG Amendment 1). Results are final.
+==========================================================================
+
+10 assays {'Ribozyme': 9, 'tRNA': 0, 'Aptamer': 1}, 5 family groups, 235,219 variants
+
+=== RNAGym metric: signed Spearman, mean within type, macro over type means ===
+      score  Ribozyme  tRNA  Aptamer   macro  macro_countctrl  n_assays
+         cm    0.2914   NaN      NaN  0.2914           0.2691         9
+   soft_2.0    0.3384   NaN   0.0620  0.2002           0.1761        10
+   soft_1.0    0.3535   NaN   0.0359  0.1947           0.1812        10
+   soft_0.5    0.2789   NaN  -0.0089  0.1350           0.1307        10
+    lm_evo2    0.0164   NaN   0.2195  0.1179           0.0594        10
+      bhatt    0.2208   NaN  -0.0574  0.0817           0.1029        10
+lm_RNAErnie    0.1414   NaN  -0.0068  0.0673           0.0870        10
+  lm_evo1.5    0.0078   NaN   0.0447  0.0262           0.0066        10
+  lm_GenSLM   -0.0895   NaN   0.1221  0.0163           0.0216        10
+         S3    0.1111   NaN  -0.1113 -0.0001           0.0156        10
+    overlap    0.1556   NaN  -0.1569 -0.0007           0.0046        10
+    lm_evo1   -0.1120   NaN   0.0403 -0.0358          -0.0517        10
+      lm_NT    0.0877   NaN  -0.2351 -0.0737           0.0339        10
+         S1   -0.1318   NaN  -0.0899 -0.1109          -0.1142        10
+         S4   -0.1399   NaN  -0.1053 -0.1226          -0.1243        10
+
+=== PRIMARY TEST: bhatt vs stability-only baselines ===
+  (two intervals per row: the pre-registered within-type bootstrap, then the family-group
+   cluster bootstrap of Amendment 2 H-bis, which is the one we interpret)
+  bhatt - S1: +0.1926  within-type [+0.1073,+0.2928] P=1.000 | cluster [+0.0411,+0.4132] P=0.988 | wilcoxon p=0.0059   [PASS]
+  bhatt - S4: +0.2043  within-type [+0.1117,+0.2994] P=1.000 | cluster [+0.0422,+0.4256] P=0.986 | wilcoxon p=0.0059   [PASS]
+
+  partial Spearman of bhatt given Evo 2: +0.1003  within-type [+0.0425,+0.1531] | cluster [-0.0160,+0.2588]  positive in 8/10 assays   [fail]
+
+=== bhatt vs each comparator (raw, then count-controlled) ===
+  vs cm           raw -0.2097 wi[-0.3546,-0.0340] cl[-0.3307,-0.0324] w=0.496 | ctrl -0.1662 wi[-0.2857,-0.0107] cl[-0.2788,-0.0608] w=0.496
+  vs lm_evo2      raw -0.0362 wi[-0.1160,+0.0456] cl[-0.2234,+0.2793] w=0.160 | ctrl +0.0435 wi[-0.0324,+0.1150] cl[-0.1410,+0.2432] w=0.131
+  vs lm_RNAErnie  raw +0.0145 wi[-0.0320,+0.0699] cl[-0.0657,+0.1271] w=0.322 | ctrl +0.0159 wi[-0.0509,+0.0963] cl[-0.0960,+0.1743] w=0.275
+  vs lm_NT        raw +0.1554 wi[+0.0889,+0.2148] cl[-0.0330,+0.2023] w=0.064 | ctrl +0.0690 wi[+0.0024,+0.1255] cl[-0.0731,+0.2157] w=0.084
+  vs lm_evo1.5    raw +0.0555 wi[-0.0100,+0.1149] cl[-0.0985,+0.2791] w=0.049 | ctrl +0.0964 wi[+0.0244,+0.1651] cl[-0.0757,+0.2514] w=0.037
+  vs lm_evo1      raw +0.1176 wi[+0.0479,+0.1800] cl[-0.0438,+0.3958] w=0.010 | ctrl +0.1546 wi[+0.0851,+0.2150] cl[+0.0036,+0.3496] w=0.010
+  vs lm_GenSLM    raw +0.0654 wi[-0.0375,+0.1854] cl[-0.0565,+0.3591] w=0.027 | ctrl +0.0813 wi[-0.0048,+0.1837] cl[-0.0653,+0.2310] w=0.131
+
+=== Ribozymes only (9 assays, 4 family groups): no type weighting, the largest and hardest category ===
+  PREREG Amendment 2 G-bis: this is the held-out readout we interpret, because the
+  split has no tRNA assay and so the macro above is a two-type average in which one
+  417-variant aptamer carries half the figure.
+      score  mean_rho  mean_rho_countctrl  n
+   soft_1.0    0.3535              0.2997  9
+   soft_2.0    0.3384              0.2816  9
+         cm    0.2914              0.2691  9
+   soft_0.5    0.2789              0.2196  9
+      bhatt    0.2208              0.1693  9
+    overlap    0.1556              0.1194  9
+lm_RNAErnie    0.1414              0.0398  9
+         S3    0.1111              0.1077  9
+      lm_NT    0.0877              0.0157  9
+    lm_evo2    0.0164             -0.0012  9
+  lm_evo1.5    0.0078             -0.0123  9
+  lm_GenSLM   -0.0895             -0.0082  9
+    lm_evo1   -0.1120             -0.1210  9
+         S1   -0.1318             -0.1137  9
+         S4   -0.1399             -0.1193  9
+  bhatt - S1          : mean +0.3526  cluster CI [+0.0684,+0.4230] P(>0)=0.996  wins 8/9  wilcoxon p=0.0078
+  bhatt - S4          : mean +0.3607  cluster CI [+0.0539,+0.4357] P(>0)=0.996  wins 8/9  wilcoxon p=0.0078
+  bhatt - cm          : mean -0.0706  cluster CI [-0.1908,-0.0245] P(>0)=0.000  wins 2/9  wilcoxon p=0.4961
+  bhatt - lm_evo2     : mean +0.2044  cluster CI [-0.1632,+0.3095] P(>0)=0.800  wins 7/9  wilcoxon p=0.0742
+  bhatt - lm_RNAErnie : mean +0.0794  cluster CI [-0.0541,+0.1621] P(>0)=0.922  wins 6/9  wilcoxon p=0.2500
+  bhatt - lm_NT       : mean +0.1331  cluster CI [-0.1242,+0.2195] P(>0)=0.867  wins 7/9  wilcoxon p=0.0977
+  bhatt - lm_evo1.5   : mean +0.2131  cluster CI [-0.0576,+0.3290] P(>0)=0.922  wins 8/9  wilcoxon p=0.0273
+  bhatt - lm_evo1     : mean +0.3328  cluster CI [+0.0100,+0.4036] P(>0)=0.979  wins 8/9  wilcoxon p=0.0078
+  bhatt - lm_GenSLM   : mean +0.3103  cluster CI [+0.0871,+0.3718] P(>0)=1.000  wins 8/9  wilcoxon p=0.0078
+
+=== per family group (secondary, PREREG F2) ===
+                   family_group  n_assays rna_type   bhatt  bhatt_ctrl    evo2      cm
+                    GFP aptamer         1  Aptamer -0.0574      0.0366  0.2195     NaN
+HDV-like (HDV, CPEB3, drz-agam)         6 Ribozyme  0.2645      0.2030 -0.0346  0.2803
+                           glmS         1 Ribozyme  0.2523      0.2188  0.3949  0.4347
+                        hairpin         1 Ribozyme  0.2595      0.2558 -0.1121  0.4185
+                         pistol         1 Ribozyme -0.1114     -0.1692  0.0723  0.0877
+
+=== per assay ===
+                    assay_id rna_type      n   bhatt  bhatt__p      cm  lm_evo2      S1      S4
+    Andreasson_2020_ribozyme Ribozyme   7342  0.2523    0.2188  0.4347   0.3949 -0.0236 -0.0312
+          Beck_2022_ribozyme Ribozyme  21321  0.1711    0.1671  0.4049  -0.1705 -0.0393 -0.0839
+    Kobori_2015_ribozyme_j12 Ribozyme    255  0.4512    0.4055  0.1202   0.3409 -0.3813 -0.3854
+     Kobori_2015_ribozyme_p4 Ribozyme    255  0.4755    0.3148 -0.1268  -0.1856 -0.3715 -0.3635
+        Kobori_2018_ribozyme Ribozyme  16383 -0.1114   -0.1692  0.0877   0.0723 -0.0479 -0.0244
+Roberts_2023_cepeb3_ribozyme Ribozyme  21321  0.1774    0.1733  0.4105  -0.1686 -0.0303 -0.0753
+   Roberts_2023_HDV_ribozyme Ribozyme  33930  0.0815    0.0776  0.2779  -0.0466 -0.1895 -0.1782
+    Roberts_2023_hp_ribozyme Ribozyme  22578  0.2595    0.2558  0.4185  -0.1121 -0.2047 -0.2170
+       Tome_2014_GFP_aptamer  Aptamer    417 -0.0574    0.0366     NaN   0.2195 -0.0899 -0.1053
+   Zhang_2020_cpeb3_ribozyme Ribozyme 111417  0.2302    0.0799  0.5950   0.0227  0.1021  0.0997
+
+-> results/final_eval_held-out.csv
+
+Caveat required by PREREG F3, as corrected by Amendment 2 G-bis: held-out has NO tRNA
+assay, so the macro is a mean of two type means and the single 417-variant aptamer assay
+carries HALF of it. The nine-ribozyme section is the readout we interpret.

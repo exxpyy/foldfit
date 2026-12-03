@@ -1,0 +1,11 @@
+results/hier_oof_all.csv: 31 assays, 15 family groups, 20000 cluster resamples, seed 562
+
+macro (signed Spearman), groups pooled    : 0.2444  95% CI [0.0437, 0.3691]
+    published evo2_40b = 0.2120: inside the interval; 53.5% of resamples exceed it
+macro (signed Spearman), groups within type: 0.2444  95% CI [0.1727, 0.3108]
+    published evo2_40b = 0.2120: inside the interval; 74.5% of resamples exceed it
+macro (count-controlled), groups pooled    : 0.1573  95% CI [0.1067, 0.1920]
+macro (count-controlled), groups within type: 0.1573  95% CI [0.1276, 0.1821]
+
+ribozymes only (26 assays, 12 groups): 0.2452  95% CI [0.1423, 0.3156]
+  published evo2_40b ribozyme = 0.1081: BELOW the interval; 99.3% of resamples exceed it

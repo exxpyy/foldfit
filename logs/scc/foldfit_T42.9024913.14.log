@@ -1,0 +1,4 @@
+Mon Nov 30 00:30:04 EST 2026  host=scc-ke3  task=14  assay=Janzen_2022_fam21_ribozyme  slots=8
+energy model: turner2004 at 42 C -> data/processed/scores_T42/
+Janzen_2022_fam21_ribozyme:   0%|          | 0/1953 [00:00<?, ?it/s]Janzen_2022_fam21_ribozyme:   0%|          | 1/1953 [00:01<58:26,  1.80s/it]Janzen_2022_fam21_ribozyme:  26%|██▋       | 513/1953 [00:03<00:08, 166.59it/s]Janzen_2022_fam21_ribozyme:  52%|█████▏    | 1025/1953 [00:05<00:04, 219.23it/s]Janzen_2022_fam21_ribozyme:  75%|███████▌  | 1473/1953 [00:05<00:01, 360.41it/s]Janzen_2022_fam21_ribozyme:  82%|████████▏ | 1602/1953 [00:07<00:01, 232.48it/s]                                                                                Janzen_2022_fam21_ribozyme: 1953 variants, incompatible=1539, LM coverage={'lm_evo2': 1.0, 'lm_evo1.5': 1.0, 'lm_evo1': 1.0, 'lm_RNAErnie': 1.0, 'lm_RNA-FM': 1.0, 'lm_NT': 1.0, 'lm_GenSLM': 1.0, 'lm_rinalmo': 1.0}
+Mon Nov 30 00:30:12 EST 2026  done

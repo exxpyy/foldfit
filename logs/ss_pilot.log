@@ -1,0 +1,45 @@
+4 assays, score = bhatt, schemes = ['variant', 'position']
+
+
+=== held-out log predictive density per variant, variant CV ===
+                     assay  lpd_variant_full  lpd_variant_ensemble_only  lpd_variant_site_only  lpd_variant_additive
+  Roberts_2023_hh_ribozyme           -0.9678                    -1.3904                -0.9953               -0.9671
+  Roberts_2023_tw_ribozyme           -0.9928                    -1.3958                -1.0416               -0.9919
+         Domingo_2018_tRNA           -1.4377                    -1.4215                -1.4169               -1.4354
+Janzen_2022_fam31_ribozyme           -1.1220                    -1.3030                -1.1397               -1.1219
+
+median:
+lpd_variant_full            -1.0574
+lpd_variant_ensemble_only   -1.3931
+lpd_variant_site_only       -1.0906
+lpd_variant_additive        -1.0569
+  full - ensemble_only : median  0.2920  wins 3/4
+  full - site_only     : median  0.0226  wins 3/4
+  full - additive      : median -0.0008  wins 0/4
+
+=== held-out log predictive density per variant, position CV ===
+                     assay  lpd_position_full  lpd_position_ensemble_only  lpd_position_site_only  lpd_position_additive
+  Roberts_2023_hh_ribozyme            -1.4953                     -1.4003                 -1.6078                -1.5145
+  Roberts_2023_tw_ribozyme            -1.6341                     -1.4096                 -1.4873                -1.6222
+         Domingo_2018_tRNA            -1.5553                     -1.5560                 -1.4925                -1.5464
+Janzen_2022_fam31_ribozyme            -1.3642                     -1.3300                 -1.4283                -1.3597
+
+median:
+lpd_position_full            -1.5253
+lpd_position_ensemble_only   -1.4050
+lpd_position_site_only       -1.4899
+lpd_position_additive        -1.5304
+  full - ensemble_only : median -0.0646  wins 1/4
+  full - site_only     : median  0.0006  wins 2/4
+  full - additive      : median -0.0067  wins 1/4
+
+=== how much of the latent fitness acts through the folding ensemble ===
+                     assay  additive_alpha  additive_fold_share  additive_var_fold  additive_var_site  full_pi  L
+  Roberts_2023_hh_ribozyme          0.3833               0.0517             0.1470             2.6978   1.0000 45
+  Roberts_2023_tw_ribozyme          0.3611               0.1138             0.1304             1.0154   1.0000 48
+         Domingo_2018_tRNA          3.0933               1.0000             9.5683             0.0000   1.0000 72
+Janzen_2022_fam31_ribozyme         -0.3509               0.1243             0.1231             0.8670   1.0000 71
+
+median fold share of explained latent variance: 0.1191
+
+-> results/spikeslab_summary.csv  and  results/spikeslab/<assay>.json

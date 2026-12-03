@@ -1,0 +1,50 @@
+{
+ "assay": "Soo_2021_ribozyme",
+ "score": "soft_2.0",
+ "n": 276,
+ "n_single": 24,
+ "n_double": 252,
+ "full_fit": {
+  "b0": -0.7129135045924795,
+  "b1": 1.096417345450662,
+  "k": 71.71329241574504,
+  "c": 86.37098179859548,
+  "delta": -0.163633880435097,
+  "sigma": 0.8460053639500564,
+  "pi": 0.5259544662245917
+ },
+ "full_fit_elbo_monotone": true,
+ "identifiability": {
+  "pi_sim": 0.5259544662245917,
+  "delta_sim": -0.163633880435097,
+  "pi_hat": 0.3730928712885042,
+  "auroc_z": 0.5,
+  "n_pos": 8
+ },
+ "t1": {
+  "mixture": {
+   "mean_lpd": -1.2869442063980754,
+   "spearman": 0.41466408015677264
+  },
+  "ensemble_only": {
+   "mean_lpd": -1.2929042277186622,
+   "spearman": 0.34689230752230304
+  },
+  "site_only": {
+   "mean_lpd": -1.292256066677684,
+   "spearman": 0.38372630996585244
+  },
+  "additive_ge": {
+   "mean_lpd": -1.2071902954862477,
+   "spearman": 0.6366787003610109
+  }
+ },
+ "t3": {
+  "frac_site_positions": 0.625,
+  "n_positions": 8,
+  "frac_deleterious_singles_at_site": 0.5,
+  "spearman_q_vs_conservation": NaN,
+  "frac_site_paired": 0.5,
+  "frac_site_unpaired": 0.6666666666666666
+ }
+}

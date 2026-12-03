@@ -1,0 +1,28 @@
+Mon Nov 30 21:56:12 EST 2026 few-shot, development assays
+Mon Nov 30 22:00:54 EST 2026 dev done (exit 0); few-shot, all 31 assays
+Mon Nov 30 22:08:37 EST 2026 all done (exit 0)
+                               model  Ribozyme    tRNA  Aptamer   macro  macro_cc
+      few-shot (10%), nu out of fold    0.3896  0.5312   0.2343  0.3850    0.2579
+zero-shot (same 90% evaluation sets)    0.2463  0.4746   0.0063  0.2424    0.1559
+                         bhatt alone    0.1724  0.2831   0.1039  0.1865    0.1178
+                            cm alone    0.2928  0.3776      NaN  0.3352    0.1171
+                       lm_evo2 alone    0.0675  0.3898   0.1134  0.1902    0.0862
+                   lm_RNAErnie alone    0.1343  0.4180   0.0172  0.1898    0.1048
+                         lm_NT alone    0.1332  0.3163  -0.0979  0.1172    0.0209
+                     lm_evo1.5 alone    0.0270  0.3863  -0.0045  0.1363    0.0565
+                       lm_evo1 alone   -0.0215  0.0961   0.0104  0.0283   -0.0218
+                     lm_GenSLM alone   -0.0058 -0.0951  -0.0099 -0.0370    0.0307
+
+=== PRIMARY (Amendment 7 AI.1): few-shot minus zero-shot ===
+  all 31 assays          +0.1404  [+0.0923, +0.2294]  wins 31/31  Wilcoxon p 0.0000  excludes 0
+  ribozymes              +0.1433  [+0.0888, +0.2137]  wins 26/26  Wilcoxon p 0.0000  excludes 0
+
+=== AI.3: adapted weights on the five assays the zero-shot model fails (log 19) ===
+                      assay  nu    rho  w_bhatt   w_cm  w_lm_evo2  w_lm_RNAErnie  w_lm_NT  w_lm_evo1.5  w_lm_evo1  w_lm_GenSLM  rho_zero_shot
+      Tome_2014_GFP_aptamer 1.0  0.150    0.013  0.224      0.179          0.101   -0.016        0.033     -0.097        0.080         -0.153
+Janzen_2022_fam1a1_ribozyme 1.0  0.302   -0.001  0.223      0.077          0.096    0.090        0.120      0.054        0.120         -0.022
+Janzen_2022_fam1b1_ribozyme 1.0  0.324    0.097  0.223     -0.061          0.016    0.034        0.107      0.055        0.035         -0.002
+ Janzen_2022_fam31_ribozyme 1.0  0.390   -0.068  0.222     -0.035          0.085    0.091       -0.045     -0.060        0.041         -0.188
+         Pitt_2010_ribozyme 1.0 -0.034    0.257  0.224     -0.117          0.069   -0.013       -0.107     -0.163        0.019         -0.054
+
+-> results/fewshot_oof_all.csv, fewshot_table_all.csv

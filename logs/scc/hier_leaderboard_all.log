@@ -1,0 +1,79 @@
+31 assays, 15 family groups, 856,604 variants; pool ['bhatt', 'cm', 'lm_evo2', 'lm_RNAErnie', 'lm_NT', 'lm_evo1.5', 'lm_evo1', 'lm_GenSLM']
+  GFP aptamer                        lambda 0.01  inner macro  0.3204
+  HDV-like (HDV, CPEB3, drz-agam)    lambda 0.01  inner macro  0.2425
+  NELF-E aptamer                     lambda 0.3   inner macro  0.1975
+  TPR polymerase (in vitro)          lambda 0.01  inner macro  0.2462
+  aminoacylation Fam1 (in vitro)     lambda 0.01  inner macro  0.2662
+  aminoacylation Fam2 (in vitro)     lambda 0.01  inner macro  0.2583
+  aminoacylation Fam3 (in vitro)     lambda 0.01  inner macro  0.2632
+  class II ligase (in vitro)         lambda 0.01  inner macro  0.2601
+  glmS                               lambda 0.01  inner macro  0.2520
+  group I intron                     lambda 0.01  inner macro  0.2524
+  hairpin                            lambda 0.01  inner macro  0.2532
+  hammerhead                         lambda 0.01  inner macro  0.2526
+  pistol                             lambda 0.01  inner macro  0.2580
+  tRNA                               lambda 0.01  inner macro  0.1486
+  twister / twister-sister           lambda 0.01  inner macro  0.2516
+
+=== OUT-OF-FOLD per assay ===
+                         assay rna_type                             fam    split    rho  rho_p
+      Andreasson_2020_ribozyme Ribozyme                            glmS held-out  0.448  0.432
+            Beck_2022_ribozyme Ribozyme HDV-like (HDV, CPEB3, drz-agam) held-out  0.348  0.342
+             Domingo_2018_tRNA     tRNA                            tRNA      dev  0.502  0.294
+                 Guy_2014_tRNA     tRNA                            tRNA      dev  0.363  0.137
+   Janzen_2022_fam1a1_ribozyme Ribozyme  aminoacylation Fam1 (in vitro)      dev -0.026 -0.052
+   Janzen_2022_fam1b1_ribozyme Ribozyme  aminoacylation Fam1 (in vitro)      dev -0.012 -0.027
+    Janzen_2022_fam21_ribozyme Ribozyme  aminoacylation Fam2 (in vitro)      dev  0.292  0.279
+    Janzen_2022_fam22_ribozyme Ribozyme  aminoacylation Fam2 (in vitro)      dev  0.121  0.101
+    Janzen_2022_fam31_ribozyme Ribozyme  aminoacylation Fam3 (in vitro)      dev -0.193 -0.208
+      Kobori_2015_ribozyme_j12 Ribozyme HDV-like (HDV, CPEB3, drz-agam) held-out  0.336  0.239
+       Kobori_2015_ribozyme_p4 Ribozyme HDV-like (HDV, CPEB3, drz-agam) held-out  0.148 -0.084
+       Kobori_2015_ribozyme_tw Ribozyme        twister / twister-sister      dev  0.105 -0.015
+      Kobori_2016_osa_ribozyme Ribozyme        twister / twister-sister      dev  0.323  0.309
+          Kobori_2018_ribozyme Ribozyme                          pistol held-out  0.065  0.049
+                  Li_2016_tRNA     tRNA                            tRNA      dev  0.553  0.145
+       McRae_2024_5tu_ribozyme Ribozyme       TPR polymerase (in vitro)      dev  0.465  0.065
+        McRae_2024_t1_ribozyme Ribozyme       TPR polymerase (in vitro)      dev  0.414  0.213
+            Peri_2022_ribozyme Ribozyme                  group I intron      dev  0.434  0.216
+            Pitt_2010_ribozyme Ribozyme      class II ligase (in vitro)      dev -0.034 -0.034
+     Roberts_2023_HDV_ribozyme Ribozyme HDV-like (HDV, CPEB3, drz-agam) held-out  0.233  0.228
+  Roberts_2023_cepeb3_ribozyme Ribozyme HDV-like (HDV, CPEB3, drz-agam) held-out  0.355  0.349
+      Roberts_2023_hh_ribozyme Ribozyme                      hammerhead      dev  0.429  0.419
+      Roberts_2023_hp_ribozyme Ribozyme                         hairpin held-out  0.375  0.371
+      Roberts_2023_tw_ribozyme Ribozyme        twister / twister-sister      dev  0.405  0.393
+             Soo_2021_ribozyme Ribozyme                  group I intron      dev  0.096  0.084
+         Tome_2014_GFP_aptamer  Aptamer                     GFP aptamer held-out -0.137  0.084
+       Tome_2014_NELFE_aptamer  Aptamer                  NELF-E aptamer      dev  0.168  0.147
+     Zhang_2020_cpeb3_ribozyme Ribozyme HDV-like (HDV, CPEB3, drz-agam) held-out  0.531  0.308
+    Zhang_2024_OR4K15_ribozyme Ribozyme        twister / twister-sister      dev  0.285  0.133
+Zhang_2024_line1_full_ribozyme Ribozyme        twister / twister-sister      dev  0.261  0.160
+Zhang_2024_line1_mini_ribozyme Ribozyme        twister / twister-sister      dev  0.172  0.001
+
+=== macro over type means ===
+                               model  Ribozyme    tRNA  Aptamer   macro  macro_count_controlled  n_assays
+hierarchical PoE, nested out-of-fold    0.2452  0.4725   0.0155  0.2444                  0.1573        31
+
+=== difference from each comparator: family-group cluster bootstrap (5000 resamples, seed 562) ===
+  poe_equal (Amendment 4 trio)   -0.0206  [-0.0475, +0.0045]  wins 18/31  Wilcoxon p 0.8848  
+  full pool, equal               +0.0100  [-0.0731, +0.1067]  wins 21/31  Wilcoxon p 0.0456  
+  bhatt alone                    +0.0570  [-0.0238, +0.1365]  wins 23/31  Wilcoxon p 0.0062  
+  Evo 2 (7B) alone               +0.0538  [-0.1059, +0.1911]  wins 24/31  Wilcoxon p 0.0006  
+  RNA-ERNIE alone                +0.0510  [-0.0228, +0.1219]  wins 24/31  Wilcoxon p 0.0039  
+
+=== all 31 assays beside the published RNAGym leaderboard (v0.1.1) ===
+                                  model  Ribozyme    tRNA  Aptamer  macro_3ncRNA
+FOLD-FIT hierarchical PoE (out-of-fold)    0.2452  0.4725   0.0155        0.2444
+                               evo2_40b    0.1081  0.4310   0.0970        0.2120
+                               RNAErnie    0.1343  0.4161   0.0306        0.1937
+                                   evo2    0.0651  0.3867   0.1192        0.1904
+                               aido_rna    0.0740  0.3885   0.0847        0.1824
+                             rnagenesis    0.0465  0.3735   0.0292        0.1498
+                                rinalmo   -0.0092  0.3910   0.0356        0.1391
+                                 evo1.5    0.0278  0.3850   0.0007        0.1378
+                                     NT    0.1329  0.3166  -0.0886        0.1203
+                                 RNA-FM   -0.0303  0.3342   0.0004        0.1014
+                                orthrus   -0.0276 -0.0068   0.1495        0.0384
+                                   evo1   -0.0216  0.0948   0.0058        0.0263
+                                 GenSLM   -0.0045 -0.0934  -0.0036       -0.0338
+
+-> results/hier_oof_all.csv, hier_picks_all.json

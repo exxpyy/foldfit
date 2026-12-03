@@ -1,0 +1,22 @@
+assay,rna_type,fam,split,subset,scheme,rho,rho_p
+Tome_2014_NELFE_aptamer,Aptamer,NELF-E aptamer,dev,"bhatt,cm,lm_evo2,lm_RNAErnie,lm_NT",equal,0.1794737714436986,0.15560836012701496
+McRae_2024_5tu_ribozyme,Ribozyme,TPR polymerase (in vitro),dev,"bhatt,cm,lm_RNAErnie,lm_NT",equal,0.4705061752492562,0.04496709806426405
+McRae_2024_t1_ribozyme,Ribozyme,TPR polymerase (in vitro),dev,"bhatt,cm,lm_RNAErnie,lm_NT",equal,0.40661969445008694,0.18810408758447403
+Janzen_2022_fam1a1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),dev,"bhatt,cm,lm_RNAErnie,lm_NT",equal,0.08742964328481057,0.06484229571963476
+Janzen_2022_fam1b1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),dev,"bhatt,cm,lm_RNAErnie,lm_NT",equal,0.07705729712165277,0.06674761100847174
+Janzen_2022_fam21_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),dev,"bhatt,cm,lm_RNAErnie,lm_NT",equal,0.35751023928074815,0.3465690812383545
+Janzen_2022_fam22_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),dev,"bhatt,cm,lm_RNAErnie,lm_NT",equal,0.18032587130863895,0.16196332086840215
+Janzen_2022_fam31_ribozyme,Ribozyme,aminoacylation Fam3 (in vitro),dev,"bhatt,cm,lm_RNAErnie,lm_NT",equal,-0.023001704201288293,-0.03280153658545324
+Pitt_2010_ribozyme,Ribozyme,class II ligase (in vitro),dev,"bhatt,cm,lm_RNAErnie,lm_NT",equal,-0.028950837355085902,-0.028950837355085902
+Peri_2022_ribozyme,Ribozyme,group I intron,dev,"bhatt,cm,lm_RNAErnie,lm_NT",equal,0.475584200083576,0.25442234844631845
+Soo_2021_ribozyme,Ribozyme,group I intron,dev,"bhatt,cm,lm_RNAErnie,lm_NT",equal,0.13313585776125994,0.11295037837903227
+Roberts_2023_hh_ribozyme,Ribozyme,hammerhead,dev,"bhatt,cm,lm_RNAErnie,lm_NT",equal,0.3880404416313518,0.37740504245088835
+Domingo_2018_tRNA,tRNA,tRNA,dev,"bhatt,cm,lm_NT",equal,0.43380617595996157,0.2118380221530734
+Guy_2014_tRNA,tRNA,tRNA,dev,"bhatt,cm,lm_NT",equal,0.34559970235108095,0.09638665749165325
+Li_2016_tRNA,tRNA,tRNA,dev,"bhatt,cm,lm_NT",equal,0.5243324501310236,0.10261431631274019
+Kobori_2015_ribozyme_tw,Ribozyme,twister / twister-sister,dev,"bhatt,cm,lm_RNAErnie,lm_NT",equal,0.07689773470330064,-0.02670647145497582
+Roberts_2023_tw_ribozyme,Ribozyme,twister / twister-sister,dev,"bhatt,cm,lm_RNAErnie,lm_NT",equal,0.3405563865619799,0.32725520970264144
+Zhang_2024_line1_mini_ribozyme,Ribozyme,twister / twister-sister,dev,"bhatt,cm,lm_RNAErnie,lm_NT",equal,0.18582648707244984,0.015019914674272975
+Zhang_2024_line1_full_ribozyme,Ribozyme,twister / twister-sister,dev,"bhatt,cm,lm_RNAErnie,lm_NT",equal,0.2754586586598505,0.18093788270724767
+Zhang_2024_OR4K15_ribozyme,Ribozyme,twister / twister-sister,dev,"bhatt,cm,lm_RNAErnie,lm_NT",equal,0.296411370218059,0.1509537553960434
+Kobori_2016_osa_ribozyme,Ribozyme,twister / twister-sister,dev,"bhatt,cm,lm_RNAErnie,lm_NT",equal,0.2363509047286209,0.22016386559319387

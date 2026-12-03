@@ -1,0 +1,108 @@
+{
+ "assay": "McRae_2024_t1_ribozyme",
+ "score": "soft_2.0",
+ "n": 17430,
+ "n_single": 403,
+ "n_double": 17027,
+ "full_fit": {
+  "b0": -1.2986367912985368,
+  "b1": 3.3919922407518333,
+  "k": 0.40173307757687426,
+  "c": 0.7920786093662334,
+  "delta": -3.9683014127991525,
+  "sigma": 0.7869905004784782,
+  "pi": 0.3102044241937846
+ },
+ "full_fit_elbo_monotone": true,
+ "identifiability": {
+  "pi_sim": 0.3102044241937846,
+  "delta_sim": -3.9683014127991525,
+  "pi_hat": 0.3929563758843354,
+  "auroc_z": 1.0,
+  "n_pos": 135
+ },
+ "t1": {
+  "mixture": {
+   "mean_lpd": -1.1772396400666563,
+   "spearman": 0.6274189158767521
+  },
+  "ensemble_only": {
+   "mean_lpd": -1.4019325306136712,
+   "spearman": 0.1765789278399574
+  },
+  "site_only": {
+   "mean_lpd": -1.200870182746883,
+   "spearman": 0.5758963992669119
+  },
+  "additive_ge": {
+   "mean_lpd": -0.49106329921467723,
+   "spearman": 0.9199985252061912
+  }
+ },
+ "t2": {
+  "n_singles": 403,
+  "n_doubles": 17027,
+  "spearman_doubles": {
+   "mechmix": 0.15236917232551908,
+   "ensemble_only": 0.17258200830172785,
+   "mfe_only": 0.02441512992049609,
+   "additive": 0.788517976946213,
+   "additive+ensemble_epistasis": 0.7710007563643794,
+   "additive+gated_epistasis": 0.775785714547076,
+   "evo2": 0.020118371981453134
+  },
+  "partial_spearman_doubles_given_additive": {
+   "mechmix": 0.12592662855805403,
+   "ensemble_only": 0.14190037152489396,
+   "mfe_only": 0.1923705293190739,
+   "additive+ensemble_epistasis": 0.1987396323468587,
+   "additive+gated_epistasis": 0.15428509107662416,
+   "evo2": 0.053706168435766685
+  },
+  "spearman_epistasis": {
+   "ensemble_dS": 0.06571663438732872,
+   "gated_dS": 0.06571663438732872,
+   "mfe_dS4": -0.06375394480946257,
+   "evo2_ds": -0.017391869143936662
+  },
+  "n_rescue_eligible": 5126,
+  "n_rescue": 257,
+  "n_rescue_pair_restoring": 6,
+  "rescue_auroc": {
+   "ensemble_dS": 0.5653730861409393,
+   "gated_dS": 0.5653730861409393,
+   "mfe_dS4": 0.4793564143197694,
+   "evo2_ds": 0.47398893819630744
+  },
+  "rescue_auroc_by_class": {
+   "pair_restoring": {
+    "ensemble_dS": 0.9998288491818991,
+    "gated_dS": 0.9998288491818991,
+    "mfe_dS4": 0.8384165126309304,
+    "evo2_ds": 0.510149243513384
+   },
+   "distal": {
+    "ensemble_dS": 0.5549876894148605,
+    "gated_dS": 0.5549876894148605,
+    "mfe_dS4": 0.47077330439998066,
+    "evo2_ds": 0.47312454842777174
+   }
+  },
+  "single_fit_params": {
+   "b0": -0.060578961233847914,
+   "b1": 0.4118143656717705,
+   "k": 1029.971596575734,
+   "c": 1821.7913105155258,
+   "delta": -0.0,
+   "sigma": 0.9859705005172149,
+   "pi": 0.496570189056176
+  }
+ },
+ "t3": {
+  "frac_site_positions": 0.3111111111111111,
+  "n_positions": 135,
+  "frac_deleterious_singles_at_site": 0.8415841584158416,
+  "frac_site_paired": 0.2073170731707317,
+  "frac_site_unpaired": 0.4716981132075472
+ }
+}
