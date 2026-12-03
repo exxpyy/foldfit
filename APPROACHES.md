@@ -76,7 +76,7 @@ Run the Foundation step (existing methods only).
 
 ---
 
-## Approach 3: Learned functional-ensemble energetics ✅ CORE
+## Approach 3: Learned functional-ensemble energetics (CORE)
 
 **Part of the hypothesis tested:** if mutations act through the ensemble, a *better* ensemble model should explain more. Is the explanation limited by inaccurate energy rules, and which rules?
 
@@ -115,7 +115,7 @@ Laplace approximation) in docs/derivations.md.
 
 ---
 
-## Approach 4: EM mixture of mechanisms ✅ CORE
+## Approach 4: EM mixture of mechanisms (CORE)
 
 **Part of the hypothesis tested:** *how much* of the mutational effect acts through the ensemble, and how much through functional sites (catalytic, ligand-contact, protein-binding nucleotides)?
 
@@ -151,7 +151,7 @@ Write results/approach4.md; derive the EM updates and the monotonicity argument 
 
 ---
 
-## Approach 1: Hierarchical Bayesian mixture of experts ⚠️ BENCHMARK RESULT
+## Approach 1: Hierarchical Bayesian mixture of experts (BENCHMARK RESULT)
 
 **Part of the hypothesis tested:** how much the folding ensemble matters **relative to** evolutionary constraint and broader sequence context, and how this differs between RNA classes (ribozymes, aptamers, tRNAs, riboswitches).
 
@@ -187,7 +187,7 @@ priors and zero-shot predictive distribution in docs/derivations.md.
 
 ---
 
-## Approach 5: Ensemble-based rescue prediction ✅ EXTENSION
+## Approach 5: Ensemble-based rescue prediction (EXTENSION)
 
 **Part of the hypothesis tested:** if mutations act through the ensemble, then **compensatory** mutations should also act through it. Does the same mechanism explain rescue, and how often does rescue work at a distance (a second mutation destabilizing a competing misfold) rather than by restoring the broken pair?
 
@@ -214,7 +214,7 @@ Write results/approach5.md; derive the epistasis decomposition and the sampling 
 
 ---
 
-## Approach 2: Ensemble-gated Potts model ✅ EXTENSION
+## Approach 2: Ensemble-gated Potts model (EXTENSION)
 
 **Part of the hypothesis tested:** are interactions between mutations (epistasis) explained by base pairing **in the mutant's current folding ensemble**, or by interactions that folding cannot explain (tertiary contacts, alternative folds)?
 
