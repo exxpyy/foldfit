@@ -51,7 +51,7 @@ Mon Nov 30 16:46:33 EST 2026 group: aminoacylation Fam2 (in vitro) -> configs/en
 MAP: theta {'unp_A': 0.0, 'unp_C': 0.29, 'unp_G': 0.0, 'unp_U': -0.25, 'pair_AU': -0.0, 'pair_CG': -0.29, 'pair_GU': 0.42}  gamma 0.90  converged True
 -log posterior: Turner(gamma0) -311.28 -> MAP -327.26
 -> configs/energetics_logo/aminoacylation_Fam2__in_vitro_.json
-theta {'unp_A': np.float64(0.0), 'unp_C': np.float64(0.29), 'unp_G': np.float64(0.0), 'unp_U': np.float64(-0.25), 'pair_AU': np.float64(-0.0), 'pair_CG': np.float64(-0.29), 'pair_GU': np.float64(0.42)}  gamma 0.90  -> /usr4/ugrad/etopkoc/final_project/data/processed/scores_energetics/logo_aminoacylation_Fam2__in_vitro_
+theta {'unp_A': np.float64(0.0), 'unp_C': np.float64(0.29), 'unp_G': np.float64(0.0), 'unp_U': np.float64(-0.25), 'pair_AU': np.float64(-0.0), 'pair_CG': np.float64(-0.29), 'pair_GU': np.float64(0.42)}  gamma 0.90  -> $PROJECT_ROOT/data/processed/scores_energetics/logo_aminoacylation_Fam2__in_vitro_
 Janzen_2022_fam21_ribozyme:   0%|          | 0/1953 [00:00<?, ?it/s]                                                                    Janzen_2022_fam21_ribozyme: 1953 variants
 Janzen_2022_fam22_ribozyme:   0%|          | 0/1953 [00:00<?, ?it/s]                                                                    Janzen_2022_fam22_ribozyme: 1953 variants
 Mon Nov 30 17:41:45 EST 2026 done

@@ -33,4 +33,4 @@ Roberts_2023_cepeb3_ribozyme         10.000      21114     -0.056    -0.048     
 
 === c3 on Andreasson_2020_ribozyme ===  n_site 7  n_other 57  p 0.002606  auroc 0.8145  median_site 0.9274  median_other 0.1636  p_signed 0.002606  auroc_signed 0.8145
 
--> /usr4/ugrad/etopkoc/final_project/results/aim23_held-out.json
+-> $PROJECT_ROOT/results/aim23_held-out.json

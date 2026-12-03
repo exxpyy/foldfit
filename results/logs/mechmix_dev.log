@@ -1,43 +1,43 @@
-/Users/etopkoc.24/Desktop/be562/final_project/src/foldfit/models/mechmix.py:32: RuntimeWarning: overflow encountered in exp
+$PROJECT_ROOT/src/foldfit/models/mechmix.py:32: RuntimeWarning: overflow encountered in exp
   return b0, np.exp(lb1), np.exp(lk), c, -np.logaddexp(0.0, u)  # delta = -softplus(u) <= 0
-/Users/etopkoc.24/Desktop/be562/final_project/src/foldfit/models/mechmix.py:27: RuntimeWarning: invalid value encountered in multiply
+$PROJECT_ROOT/src/foldfit/models/mechmix.py:27: RuntimeWarning: invalid value encountered in multiply
   return b0 + b1 * expit(k * phi + c)
-/Users/etopkoc.24/Desktop/be562/final_project/src/foldfit/models/mechmix.py:32: RuntimeWarning: overflow encountered in exp
+$PROJECT_ROOT/src/foldfit/models/mechmix.py:32: RuntimeWarning: overflow encountered in exp
   return b0, np.exp(lb1), np.exp(lk), c, -np.logaddexp(0.0, u)  # delta = -softplus(u) <= 0
-/Users/etopkoc.24/Desktop/be562/final_project/src/foldfit/models/mechmix.py:27: RuntimeWarning: invalid value encountered in multiply
+$PROJECT_ROOT/src/foldfit/models/mechmix.py:27: RuntimeWarning: invalid value encountered in multiply
   return b0 + b1 * expit(k * phi + c)
-/Users/etopkoc.24/Desktop/be562/final_project/src/foldfit/models/mechmix.py:131: RuntimeWarning: invalid value encountered in multiply
+$PROJECT_ROOT/src/foldfit/models/mechmix.py:131: RuntimeWarning: invalid value encountered in multiply
   tot += (w[:, za, zb] * (d.y - mu) ** 2).sum()
 done Peri_2022_ribozyme
-/Users/etopkoc.24/Desktop/be562/final_project/src/foldfit/models/mechmix.py:32: RuntimeWarning: overflow encountered in exp
+$PROJECT_ROOT/src/foldfit/models/mechmix.py:32: RuntimeWarning: overflow encountered in exp
   return b0, np.exp(lb1), np.exp(lk), c, -np.logaddexp(0.0, u)  # delta = -softplus(u) <= 0
-/Users/etopkoc.24/Desktop/be562/final_project/src/foldfit/models/mechmix.py:32: RuntimeWarning: overflow encountered in exp
+$PROJECT_ROOT/src/foldfit/models/mechmix.py:32: RuntimeWarning: overflow encountered in exp
   return b0, np.exp(lb1), np.exp(lk), c, -np.logaddexp(0.0, u)  # delta = -softplus(u) <= 0
-/Users/etopkoc.24/Desktop/be562/final_project/src/foldfit/models/mechmix.py:27: RuntimeWarning: invalid value encountered in multiply
+$PROJECT_ROOT/src/foldfit/models/mechmix.py:27: RuntimeWarning: invalid value encountered in multiply
   return b0 + b1 * expit(k * phi + c)
-/Users/etopkoc.24/Desktop/be562/final_project/src/foldfit/models/mechmix.py:32: RuntimeWarning: overflow encountered in exp
+$PROJECT_ROOT/src/foldfit/models/mechmix.py:32: RuntimeWarning: overflow encountered in exp
   return b0, np.exp(lb1), np.exp(lk), c, -np.logaddexp(0.0, u)  # delta = -softplus(u) <= 0
-/Users/etopkoc.24/Desktop/be562/final_project/src/foldfit/models/mechmix.py:32: RuntimeWarning: overflow encountered in exp
+$PROJECT_ROOT/src/foldfit/models/mechmix.py:32: RuntimeWarning: overflow encountered in exp
   return b0, np.exp(lb1), np.exp(lk), c, -np.logaddexp(0.0, u)  # delta = -softplus(u) <= 0
-/Users/etopkoc.24/Desktop/be562/final_project/src/foldfit/models/mechmix.py:27: RuntimeWarning: invalid value encountered in multiply
+$PROJECT_ROOT/src/foldfit/models/mechmix.py:27: RuntimeWarning: invalid value encountered in multiply
   return b0 + b1 * expit(k * phi + c)
-/Users/etopkoc.24/Desktop/be562/final_project/src/foldfit/models/mechmix.py:131: RuntimeWarning: invalid value encountered in multiply
+$PROJECT_ROOT/src/foldfit/models/mechmix.py:131: RuntimeWarning: invalid value encountered in multiply
   tot += (w[:, za, zb] * (d.y - mu) ** 2).sum()
 done Janzen_2022_fam31_ribozyme
 done Domingo_2018_tRNA
-/Users/etopkoc.24/Desktop/be562/final_project/scripts/run_mechmix.py:184: RuntimeWarning: Mean of empty slice
+$PROJECT_ROOT/scripts/run_mechmix.py:184: RuntimeWarning: Mean of empty slice
   out["frac_site_paired"] = float((q[obs & pos_df.paired_in_ref.to_numpy()] > 0.5).mean())
-/Users/etopkoc.24/Desktop/be562/final_project/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+$PROJECT_ROOT/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
   ret = ret.dtype.type(ret / rcount)
 done Kobori_2015_ribozyme_tw
-/Users/etopkoc.24/Desktop/be562/final_project/src/foldfit/models/mechmix.py:27: RuntimeWarning: invalid value encountered in multiply
+$PROJECT_ROOT/src/foldfit/models/mechmix.py:27: RuntimeWarning: invalid value encountered in multiply
   return b0 + b1 * expit(k * phi + c)
 done Janzen_2022_fam1b1_ribozyme
-/Users/etopkoc.24/Desktop/be562/final_project/src/foldfit/evaluate.py:14: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+$PROJECT_ROOT/src/foldfit/evaluate.py:14: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
   return float(spearmanr(x[ok], y[ok]).statistic)
-/Users/etopkoc.24/Desktop/be562/final_project/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+$PROJECT_ROOT/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
   c /= stddev[:, None]
-/Users/etopkoc.24/Desktop/be562/final_project/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3038: RuntimeWarning: invalid value encountered in divide
+$PROJECT_ROOT/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3038: RuntimeWarning: invalid value encountered in divide
   c /= stddev[None, :]
 done Janzen_2022_fam22_ribozyme
 done Janzen_2022_fam1a1_ribozyme
@@ -48,26 +48,26 @@ done Roberts_2023_hh_ribozyme
 done Tome_2014_NELFE_aptamer
 done Guy_2014_tRNA
 done Zhang_2024_line1_mini_ribozyme
-/Users/etopkoc.24/Desktop/be562/final_project/src/foldfit/models/mechmix.py:32: RuntimeWarning: overflow encountered in exp
+$PROJECT_ROOT/src/foldfit/models/mechmix.py:32: RuntimeWarning: overflow encountered in exp
   return b0, np.exp(lb1), np.exp(lk), c, -np.logaddexp(0.0, u)  # delta = -softplus(u) <= 0
-/Users/etopkoc.24/Desktop/be562/final_project/src/foldfit/models/mechmix.py:27: RuntimeWarning: invalid value encountered in multiply
+$PROJECT_ROOT/src/foldfit/models/mechmix.py:27: RuntimeWarning: invalid value encountered in multiply
   return b0 + b1 * expit(k * phi + c)
 done Roberts_2023_tw_ribozyme
 done Kobori_2016_osa_ribozyme
-/Users/etopkoc.24/Desktop/be562/final_project/src/foldfit/models/mechmix.py:32: RuntimeWarning: overflow encountered in exp
+$PROJECT_ROOT/src/foldfit/models/mechmix.py:32: RuntimeWarning: overflow encountered in exp
   return b0, np.exp(lb1), np.exp(lk), c, -np.logaddexp(0.0, u)  # delta = -softplus(u) <= 0
-/Users/etopkoc.24/Desktop/be562/final_project/src/foldfit/models/mechmix.py:27: RuntimeWarning: invalid value encountered in multiply
+$PROJECT_ROOT/src/foldfit/models/mechmix.py:27: RuntimeWarning: invalid value encountered in multiply
   return b0 + b1 * expit(k * phi + c)
-/Users/etopkoc.24/Desktop/be562/final_project/src/foldfit/models/mechmix.py:131: RuntimeWarning: overflow encountered in square
+$PROJECT_ROOT/src/foldfit/models/mechmix.py:131: RuntimeWarning: overflow encountered in square
   tot += (w[:, za, zb] * (d.y - mu) ** 2).sum()
-/Users/etopkoc.24/Desktop/be562/final_project/.venv/lib/python3.12/site-packages/scipy/optimize/_numdiff.py:710: RuntimeWarning: invalid value encountered in subtract
+$PROJECT_ROOT/.venv/lib/python3.12/site-packages/scipy/optimize/_numdiff.py:710: RuntimeWarning: invalid value encountered in subtract
   df = [f_eval - f0 for f_eval in f_evals]
-/Users/etopkoc.24/Desktop/be562/final_project/src/foldfit/models/mechmix.py:32: RuntimeWarning: overflow encountered in exp
+$PROJECT_ROOT/src/foldfit/models/mechmix.py:32: RuntimeWarning: overflow encountered in exp
   return b0, np.exp(lb1), np.exp(lk), c, -np.logaddexp(0.0, u)  # delta = -softplus(u) <= 0
-/Users/etopkoc.24/Desktop/be562/final_project/src/foldfit/evaluate.py:14: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+$PROJECT_ROOT/src/foldfit/evaluate.py:14: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
   return float(spearmanr(x[ok], y[ok]).statistic)
 done Li_2016_tRNA
-/Users/etopkoc.24/Desktop/be562/final_project/src/foldfit/evaluate.py:14: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+$PROJECT_ROOT/src/foldfit/evaluate.py:14: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
   return float(spearmanr(x[ok], y[ok]).statistic)
 done Zhang_2024_OR4K15_ribozyme
 done McRae_2024_5tu_ribozyme

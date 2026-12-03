@@ -66,4 +66,4 @@ Zhang_2024_line1_mini_ribozyme         0.247        0.241     0.221  0.217      
     soft_learned - lm_RNAErnie  +0.0070  [-0.1071, +0.0706]  wins 12/20  Wilcoxon p 0.6215  
     poe_learned  - poe_equal    -0.0169  [-0.0479, +0.0050]  wins 11/20  Wilcoxon p 0.2943  
 
--> /usr4/ugrad/etopkoc/final_project/results/energetics_dev.csv
+-> $PROJECT_ROOT/results/energetics_dev.csv

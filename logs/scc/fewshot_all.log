@@ -15,9 +15,9 @@
   mu[pistol                            ] lambda 0.01
   mu[tRNA                              ] lambda 0.01
   mu[twister / twister-sister          ] lambda 0.01
-/usr4/ugrad/etopkoc/final_project/scripts/combine_experts.py:169: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+$PROJECT_ROOT/scripts/combine_experts.py:169: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
   return float(stats.spearmanr(r(X), r(Y)).correlation)
-/usr4/ugrad/etopkoc/final_project/scripts/combine_experts.py:166: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+$PROJECT_ROOT/scripts/combine_experts.py:166: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
   return float(stats.spearmanr(X, Y).correlation)
 
 === nu chosen out of fold ===

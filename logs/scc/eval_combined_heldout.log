@@ -38,4 +38,4 @@ Zhang_2020_cpeb3_ribozyme         0.477     0.542   0.596  0.230  0.595        0
     poe_equal - bhatt        +0.0698  [+0.0482, +0.1444]  wins 7/9  Wilcoxon p 0.3008  excludes 0
     poe_equal - cm           -0.0300  [-0.1344, -0.0020]  wins 2/9  Wilcoxon p 0.4961  excludes 0
 
--> /usr4/ugrad/etopkoc/final_project/results/combined_held-out.csv
+-> $PROJECT_ROOT/results/combined_held-out.csv

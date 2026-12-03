@@ -58,4 +58,4 @@ Zhang_2024_line1_full_ribozyme          0.061      17587      0.028     0.021   
 
 === anticodon on Li_2016_tRNA ===  n_site 3  n_other 66  p 0.0005917  auroc 0.9646  median_site 0.3559  median_other 0.1079  p_signed 0.0005917  auroc_signed 0.9646
 
--> /usr4/ugrad/etopkoc/final_project/results/aim23_dev.json
+-> $PROJECT_ROOT/results/aim23_dev.json

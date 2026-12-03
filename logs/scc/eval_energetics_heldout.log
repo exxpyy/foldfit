@@ -55,4 +55,4 @@ Zhang_2020_cpeb3_ribozyme            0.363        0.341     0.361  0.230        
     soft_learned - lm_RNAErnie  +0.1432  [-0.0384, +0.2061]  wins 8/10  Wilcoxon p 0.0371  
     poe_learned  - poe_equal    -0.0013  [-0.0313, +0.0555]  wins 6/10  Wilcoxon p 0.6250  
 
--> /usr4/ugrad/etopkoc/final_project/results/energetics_held-out.csv
+-> $PROJECT_ROOT/results/energetics_held-out.csv

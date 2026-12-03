@@ -64,4 +64,4 @@ FOLD-FIT poe_equal (ours)    0.2510  0.4659   0.0781        0.2650
                      evo1   -0.0216  0.0948   0.0058        0.0263
                    GenSLM   -0.0045 -0.0934  -0.0036       -0.0338
 
--> /usr4/ugrad/etopkoc/final_project/results/combined_all.csv
+-> $PROJECT_ROOT/results/combined_all.csv

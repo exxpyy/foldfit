@@ -30,6 +30,6 @@ Mon Nov 30 16:44:53 EST 2026 group: NELF-E aptamer -> configs/energetics_logo/NE
 MAP: theta {'unp_A': -0.19, 'unp_C': 0.18, 'unp_G': 0.05, 'unp_U': -0.31, 'pair_AU': 0.19, 'pair_CG': -0.18, 'pair_GU': 0.34}  gamma 0.68  converged True
 -log posterior: Turner(gamma0) -292.31 -> MAP -309.46
 -> configs/energetics_logo/NELF_E_aptamer.json
-theta {'unp_A': np.float64(-0.19), 'unp_C': np.float64(0.18), 'unp_G': np.float64(0.05), 'unp_U': np.float64(-0.31), 'pair_AU': np.float64(0.19), 'pair_CG': np.float64(-0.18), 'pair_GU': np.float64(0.34)}  gamma 0.68  -> /usr4/ugrad/etopkoc/final_project/data/processed/scores_energetics/logo_NELF_E_aptamer
+theta {'unp_A': np.float64(-0.19), 'unp_C': np.float64(0.18), 'unp_G': np.float64(0.05), 'unp_U': np.float64(-0.31), 'pair_AU': np.float64(0.19), 'pair_CG': np.float64(-0.18), 'pair_GU': np.float64(0.34)}  gamma 0.68  -> $PROJECT_ROOT/data/processed/scores_energetics/logo_NELF_E_aptamer
 Tome_2014_NELFE_aptamer:   0%|          | 0/2652 [00:00<?, ?it/s]                                                                 Tome_2014_NELFE_aptamer: 2652 variants
 Mon Nov 30 17:15:58 EST 2026 done
