@@ -1,0 +1,72 @@
+[
+ {
+  "fam": "NELF-E aptamer",
+  "cov": "log_depth",
+  "lam": 0.01,
+  "beta": -0.004084242301228949,
+  "inner_macro": 0.337959134804906
+ },
+ {
+  "fam": "TPR polymerase (in vitro)",
+  "cov": "log_depth",
+  "lam": 0.01,
+  "beta": 0.003181701443008511,
+  "inner_macro": 0.2622150697580344
+ },
+ {
+  "fam": "aminoacylation Fam1 (in vitro)",
+  "cov": "has_rfam",
+  "lam": 0.01,
+  "beta": -0.032087199962884165,
+  "inner_macro": 0.3081444643150069
+ },
+ {
+  "fam": "aminoacylation Fam2 (in vitro)",
+  "cov": "log_depth",
+  "lam": 0.01,
+  "beta": -0.004194406387528766,
+  "inner_macro": 0.2859812645208902
+ },
+ {
+  "fam": "aminoacylation Fam3 (in vitro)",
+  "cov": "has_rfam",
+  "lam": 0.01,
+  "beta": -0.03895550312713623,
+  "inner_macro": 0.30290479524518665
+ },
+ {
+  "fam": "class II ligase (in vitro)",
+  "cov": "has_rfam",
+  "lam": 0.01,
+  "beta": -0.021437826356385654,
+  "inner_macro": 0.2947361757844337
+ },
+ {
+  "fam": "group I intron",
+  "cov": "has_rfam",
+  "lam": 0.01,
+  "beta": -0.030209066114867657,
+  "inner_macro": 0.28475121197252096
+ },
+ {
+  "fam": "hammerhead",
+  "cov": "log_depth",
+  "lam": 0.01,
+  "beta": -0.0037833258188961524,
+  "inner_macro": 0.28464184618347027
+ },
+ {
+  "fam": "tRNA",
+  "cov": "has_rfam",
+  "lam": 1.0,
+  "beta": -0.023509296789899724,
+  "inner_macro": 0.19738466721105424
+ },
+ {
+  "fam": "twister / twister-sister",
+  "cov": "log_depth",
+  "lam": 0.01,
+  "beta": -0.005836457738632937,
+  "inner_macro": 0.2781934044188946
+ }
+]

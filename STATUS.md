@@ -373,11 +373,65 @@ an assay has was tested and rejected on development. Using these assays' own fit
 be the test-set tuning the protocol forbids. So the failure is reported with its mechanism and left
 in the headline numbers: 0.2444, 0.2331 and 0.2452 all include all five.
 
-### 6.5 Four refinements tested on development and declined
+### 6.5 Six refinements tested on development and declined
 
-Pattern-conditional weights (0.2820 against 0.2853), τ tuning (0.2834), a Potts expert (alignment
-depth unavailable outside tRNA), and full-pool unsupervised factor analysis (0.1968). Each was
-rejected on development evidence and not run against the benchmark set.
+Each was pre-registered before implementation, evaluated out of fold on the 21 development assays
+against the combined model's 0.2853, and **not** run against the benchmark set once it lost.
+
+| refinement | development macro |
+|---|---|
+| pattern-conditional weight blocks | 0.2820 |
+| τ tuning | 0.2834 |
+| amortized covariate gate on the folding expert (`scripts/refinements.py --option gate`) | 0.2836 |
+| Student-t measurement model (`scripts/refinements.py --option tdist`) | 0.2751 |
+| a Potts expert | alignment depth unavailable outside tRNA |
+| full-pool unsupervised factor analysis | 0.1968 |
+
+Two are worth more than their numbers. The **covariate gate** fitted one shared scalar linking the
+folding expert's weight to a label-free assay covariate; its coefficient came out with the opposite
+sign to the registered prediction, because the model learned *expert substitution* — where a
+covariance model exists, folding is needed less — rather than reliability. It lost most on the one
+assay it was designed to rescue. The **Student-t** model targeted the quantized readouts, and with
+ν chosen out of fold, ν = ∞ won in 9 of 10 folds: the evidence prefers the Gaussian, and 20 of 21
+assays reproduced the baseline exactly. The whole −0.0102 came from a single assay, which also
+quantifies how fragile the macro is when one of three categories holds a single molecule.
+
+### 6.6 One refinement accepted: the zero-shot latent-mechanism model
+
+The latent-mechanism model of §3.4 could only score its own assay, and only variants with at most
+two substitutions — 29.7% of the data. Both limits were removed: the indicator is amortized onto
+label-free position covariates (`logit q_p = w′f_p`, a logistic model), and the monotone readout is
+dropped because Spearman cannot see it, which makes the mean-field expectation exact at any
+mutation count. The ranking score is
+
+    b1 · S_ai  +  b2 · Σ_{p ∈ M_ai} q_p
+
+the ensemble score adjusted by how much of a variant's mutational load falls on positions the model
+expects to matter beyond the fold. Two nested switch-offs were registered in advance:
+
+| model | macro | vs MechMix-ZS |
+|---|---|---|
+| **MechMix-ZS** | **0.2959** | — |
+| `w = 0`: ensemble + mutation count | 0.2795 | +0.0114/assay, **18 of 21** |
+| `b2 = 0`: ensemble alone | 0.2342 | +0.0473/assay, 17 of 21 |
+
+The first comparison is the one that matters: mutation count alone scores 0.18 on the published
+leaderboard, so a mechanism term that merely counted substitutions would be worthless. As a ninth
+expert in the combined model it raises the development macro from **0.2853 to 0.2991**, with 16 of
+21 assays improving, and it is accepted on that basis.
+
+The fitted weights say why. `bhatt` falls from +0.116 to −0.011 while MechMix-ZS takes +0.160: the
+mechanism model *contains* the ensemble score, so the raw score becomes redundant. The covariance
+model is untouched at +0.200, so the mechanism term is complementary to evolutionary constraint
+rather than competing with it. **The folding ensemble matters through where the mutations land, not
+as a bulk score** — which is the project's hypothesis stated as a fitted model.
+
+One implementation note, because it is load-bearing: the variational bound as first specified left
+the Bernoulli prior free, and at its optimum the KL term is minimized by a *constant* q, pushing the
+posteriors to saturation where the sigmoid gradient vanishes. The first fit returned q = 1 at every
+position with all feature weights at zero — the model had silently collapsed into its own
+mutation-count switch-off while still reporting a plausible macro. Penalizing the intercept keeps q
+in the responsive range. The pre-registered switch-off is what made the collapse detectable.
 
 ---
 
