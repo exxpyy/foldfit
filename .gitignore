@@ -12,3 +12,6 @@ __pycache__/
 
 # Local editor and assistant settings are excluded via .git/info/exclude, not here
 *.egg-info/
+
+# large per-variant prediction dumps (regenerate with scripts/mechmix_expert.py --split all)
+results/pervariant_*.parquet

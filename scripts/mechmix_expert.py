@@ -80,7 +80,7 @@ def main():
     rows = {}
     for pool, tag in [(hl.POOL, "8 experts (Amendment 6 AA)"), (POOL9, "9 experts (+ MechMix-ZS)")]:
         G = hl.grams(A, pool)
-        out = []
+        out, pv = [], []
         for g in sorted(meta.fam.unique()):
             tr = [x for x in meta.index if G[x]["fam"] != g]
             best = None
@@ -105,8 +105,16 @@ def main():
                                 rho=ce.spearman(pr, d.y.to_numpy(float)),
                                 rho_p=ce.partial(pr, d.y.to_numpy(float),
                                                  -d.n_mut.to_numpy(float))))
+                # per-VARIANT predictions, so the pre-registered within-mutation-count form
+                # (Amendment 10 AP) is computable from these same frozen predictions with no
+                # refitting and no second selection
+                pv.append(pd.DataFrame(dict(assay=x, rna_type=G[x]["rna_type"],
+                                            n_mut=d.n_mut.to_numpy(float),
+                                            y=d.y.to_numpy(float), pred=pr)))
         O = pd.DataFrame(out)
         rows[tag] = O
+        pd.concat(pv, ignore_index=True).to_parquet(
+            ROOT / f"results/pervariant_{len(pool)}exp_{sp}.parquet", index=False)
         w = hl.weights_for(hl.fit(G, list(meta.index), 0.01, pool),
                            dict(rna_type="Ribozyme", pattern="cm"), pool)
         print(f"\n{tag}: macro {lb.macro_of(O, 'rho'):+.4f}  "

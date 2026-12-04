@@ -251,7 +251,56 @@ degenerate and the gain is a **lower bound**; widening the grid against the benc
 selection informed by the set being scored, so it was not done. And this number may not be placed
 beside a published zero-shot column — only against the 0.2424 on the same subsets.
 
-### 4.5 Fitted weights, and a negative result about the model's own novelty
+### 4.5 Few-shot against a *labelled* baseline, and the only resolved head-to-head
+
+A single published score cannot benefit from few-shot labels at all: the only thing fittable to one
+column is a monotone transform, and Spearman is invariant to it. To remove that objection rather
+than rely on it, the strongest published model was given the advantage it structurally lacks —
+**Evo 2 plus a mutation-count feature, with weights fitted per assay on the same 10%**. That
+treatment raises it from 0.1891 to 0.3270, so the objection was substantive, and it has now been
+granted in full. 30 assays (one is excluded for having 16 adaptation variants), all models fitted on
+the same 10% and scored on the same 90%:
+
+| model | macro | Ribozyme | tRNA | Aptamer |
+|---|---|---|---|---|
+| `bhatt` alone — labels unusable | 0.1917 | 0.1777 | 0.2812 | 0.1162 |
+| Evo 2 alone — labels unusable | 0.1891 | 0.0686 | 0.3891 | 0.1098 |
+| **Evo 2 + mutation count, per assay** | **0.3270** | 0.2814 | 0.5004 | 0.1991 |
+| 8 experts, per assay | 0.4254 | 0.4258 | 0.5573 | 0.2930 |
+| latent-mechanism model, per assay | 0.4439 | 0.4512 | 0.5095 | 0.3709 |
+| **latent-mechanism model + 8 experts** | **0.4897** | **0.5124** | 0.5652 | 0.3915 |
+
+**These are the only statistically resolved head-to-head comparisons in this work.** Every zero-shot
+comparison is unpaired and therefore conservative, because the benchmark publishes category
+aggregates and never per-assay values — so our interval can only be checked against a fixed
+constant. Here both models were computed on identical splits, so assay difficulty cancels and a
+paired cluster bootstrap over family groups is available:
+
+| comparison | difference | 95% CI | assays favouring | p |
+|---|---|---|---|---|
+| **ours vs labelled Evo 2** | **+0.2118** | **[+0.0738, +0.3350]** | 27/30 | 8e-07 |
+| mechanism model vs 8 experts | +0.0795 | [+0.0358, +0.1303] | 28/30 | 1e-07 |
+| 8 experts vs labelled Evo 2 | +0.1323 | [+0.0294, +0.2067] | 24/30 | 4e-05 |
+| ours vs folding alone | +0.3257 | [+0.2557, +0.3654] | **30/30** | 2e-09 |
+| ribozymes only, vs labelled Evo 2 | +0.2310 | [+0.1620, +0.2983] | 23/25 | — |
+
+Every interval excludes zero. The mechanism model also clears its own bar independently of the
+expert pool, improving 28 of 30 assays with the interval clear of zero.
+
+Two further points. **Few-shot repairs the category zero-shot cannot**: aptamers go from 0.0155 to
+0.3915 and ribozymes from 0.2386 to 0.5124, which is the §6.4 diagnosis confirmed — the zero-shot
+limitation is unresolved *direction*, not absent signal, and a few labels resolve it. And **the
+contrast between settings is methodological**: the same underlying advantage is unresolvable
+zero-shot and decisively resolved few-shot, purely because one setting permits a paired test.
+Several of this benchmark's open questions are currently unanswerable for that reason alone.
+
+**Scope, stated plainly.** The few-shot setting has no published leaderboard, so none of these
+numbers is a ranking claim. The comparator is our own implementation of a published model; no
+fitness-fine-tuned language model has been published for this benchmark, and one might do better
+than the comparator used here. These figures must never be placed beside the zero-shot leaderboard
+numbers of §4.1.
+
+### 4.6 Fitted weights, and a negative result about the model's own novelty
 
 Global out-of-fold weights: `cm` 0.224, `bhatt` 0.126, RNA-ERNIE 0.091, Nucleotide Transformer 0.089,
 Evo 2 0.030, Evo 1.5 0.006, GenSLM −0.015, Evo 1 −0.038. Folding earns roughly four times Evo 2's
