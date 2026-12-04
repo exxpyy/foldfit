@@ -101,6 +101,10 @@ def load(split: str):
             continue
         d = pd.read_parquet(ROOT / f"data/processed/scores/{a}.parquet",
                             columns=["mutant", "n_mut", "y", "bhatt"])
+        cmf = ROOT / f"data/processed/cm_scores/{a}.parquet"
+        d = (d.merge(pd.read_parquet(cmf), on="mutant", how="left") if cmf.exists()
+             else d.assign(cm=np.nan))
+        d = d.replace([np.inf, -np.inf], np.nan)
         d = d[np.isfinite(d.y) & np.isfinite(d.bhatt)].reset_index(drop=True)
         vi, pi_ = [], []
         bad = 0
@@ -118,11 +122,28 @@ def load(split: str):
         if bad > 0.02 * max(len(d), 1):
             print(f"  skip {a}: {bad} mutation tokens did not match the wild type")
             continue
+        # Per-position conservation (Amendment 12 AU), derived from the covariance-model score and
+        # therefore label-free: how much the CM penalizes mutating position p, averaged over the
+        # variants that touch it. Per-assay alignments are not stored, so this is the available
+        # form of "conservation where an alignment exists"; 0 and flagged where no CM exists.
+        cons = np.zeros(len(wt)); has_cm = 0.0
+        if d.cm.notna().mean() > 0.5:
+            has_cm = 1.0
+            cmv = -d.cm.to_numpy(float)
+            cnt = np.bincount(np.asarray(pi_, int), minlength=len(wt))
+            tot = np.bincount(np.asarray(pi_, int), weights=cmv[np.asarray(vi, int)],
+                              minlength=len(wt))
+            with np.errstate(invalid="ignore", divide="ignore"):
+                cons = np.where(cnt > 0, tot / np.maximum(cnt, 1), np.nan)
+            m = np.nanmean(cons) if np.isfinite(cons).any() else 0.0
+            sd = np.nanstd(cons) if np.isfinite(cons).any() else 1.0
+            cons = np.nan_to_num((cons - m) / (sd if sd > 1e-9 else 1.0))
         packs[a] = dict(
             mutant=d.mutant.astype(str).to_numpy(),
             y=ce.rint(d.y.to_numpy(float)), S=d.bhatt.to_numpy(float),
             k=d.n_mut.to_numpy(float), n=len(d), L=len(wt),
-            vi=np.asarray(vi, int), pi=np.asarray(pi_, int), F=position_features(wt, db),
+            vi=np.asarray(vi, int), pi=np.asarray(pi_, int),
+            F=np.column_stack([position_features(wt, db), cons, np.full(len(wt), has_cm)]),
             rna_type=r.rna_type, fam=str(r.family_group))
     return packs
 

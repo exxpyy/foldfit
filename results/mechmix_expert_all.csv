@@ -1,0 +1,32 @@
+assay,rna_type,fam,rho,rho_p
+Tome_2014_GFP_aptamer,Aptamer,GFP aptamer,-0.21214798521839573,0.08936932320655223
+Beck_2022_ribozyme,Ribozyme,"HDV-like (HDV, CPEB3, drz-agam)",0.34028072868788706,0.33334512655955945
+Kobori_2015_ribozyme_j12,Ribozyme,"HDV-like (HDV, CPEB3, drz-agam)",0.3173438223714683,0.1820243747105141
+Kobori_2015_ribozyme_p4,Ribozyme,"HDV-like (HDV, CPEB3, drz-agam)",0.30187152616952295,-0.0647775301065308
+Roberts_2023_HDV_ribozyme,Ribozyme,"HDV-like (HDV, CPEB3, drz-agam)",0.23714786487552209,0.23122536114092188
+Roberts_2023_cepeb3_ribozyme,Ribozyme,"HDV-like (HDV, CPEB3, drz-agam)",0.34735873011028034,0.34047089336790765
+Zhang_2020_cpeb3_ribozyme,Ribozyme,"HDV-like (HDV, CPEB3, drz-agam)",0.5439449927201279,0.3255210454472505
+Tome_2014_NELFE_aptamer,Aptamer,NELF-E aptamer,0.16406607657880393,0.13569511937067064
+McRae_2024_5tu_ribozyme,Ribozyme,TPR polymerase (in vitro),0.4975133865553759,0.046548153445440214
+McRae_2024_t1_ribozyme,Ribozyme,TPR polymerase (in vitro),0.4035896131012258,0.17421233089544264
+Janzen_2022_fam1a1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),-0.04016881004407304,-0.07174543181703778
+Janzen_2022_fam1b1_ribozyme,Ribozyme,aminoacylation Fam1 (in vitro),0.016808835082189392,0.0014689937253153525
+Janzen_2022_fam21_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),0.30408664506123273,0.29160140014418917
+Janzen_2022_fam22_ribozyme,Ribozyme,aminoacylation Fam2 (in vitro),0.13428182577670242,0.11240405732595073
+Janzen_2022_fam31_ribozyme,Ribozyme,aminoacylation Fam3 (in vitro),-0.3192137335029622,-0.3347380448097793
+Pitt_2010_ribozyme,Ribozyme,class II ligase (in vitro),0.016353207840558687,0.016353207840558687
+Andreasson_2020_ribozyme,Ribozyme,glmS,0.46921586442626423,0.46551375884963087
+Peri_2022_ribozyme,Ribozyme,group I intron,0.4534117882384904,0.22080656143891608
+Soo_2021_ribozyme,Ribozyme,group I intron,0.04280824437858219,-0.016485429095209825
+Roberts_2023_hp_ribozyme,Ribozyme,hairpin,0.38810903322915224,0.3839119996173282
+Roberts_2023_hh_ribozyme,Ribozyme,hammerhead,0.43122216436504296,0.42138657401752255
+Kobori_2018_ribozyme,Ribozyme,pistol,0.14015668897570677,0.07287583355556315
+Domingo_2018_tRNA,tRNA,tRNA,0.5334120173973882,0.30462208012968
+Guy_2014_tRNA,tRNA,tRNA,0.3743702815984846,0.1350620092609706
+Li_2016_tRNA,tRNA,tRNA,0.5650113343716701,0.14539120778956335
+Kobori_2015_ribozyme_tw,Ribozyme,twister / twister-sister,0.12336970297501762,-0.014949607763786088
+Kobori_2016_osa_ribozyme,Ribozyme,twister / twister-sister,0.34399067950690837,0.32988263539055174
+Roberts_2023_tw_ribozyme,Ribozyme,twister / twister-sister,0.4335263337578319,0.42219987990847724
+Zhang_2024_OR4K15_ribozyme,Ribozyme,twister / twister-sister,0.29926826416840496,0.14655558356667417
+Zhang_2024_line1_full_ribozyme,Ribozyme,twister / twister-sister,0.26710185315409596,0.16384692625875474
+Zhang_2024_line1_mini_ribozyme,Ribozyme,twister / twister-sister,0.2005138230610613,0.011115294572118722

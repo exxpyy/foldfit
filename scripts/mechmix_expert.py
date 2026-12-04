@@ -14,6 +14,7 @@ happens twice.
 """
 from __future__ import annotations
 
+import argparse
 import importlib.util
 import json
 from pathlib import Path
@@ -35,6 +36,7 @@ ce = _mod("ce", "scripts/combine_experts.py")
 lb = _mod("lb", "scripts/leaderboard.py")
 hl = _mod("hl", "scripts/hier_leaderboard.py")
 mz = _mod("mz", "scripts/mechmix_zs.py")
+ag = _mod("ag", "scripts/aggregate_v02.py")
 
 POOL9 = hl.POOL + ["mechmix_zs"]
 TYPES = ce.TYPES
@@ -56,12 +58,16 @@ def oof_expert(packs, picks):
 
 
 def main():
-    packs = mz.load("dev")
-    picks = json.loads((ROOT / "results/mechmix_zs_picks_dev.json").read_text())
-    print(f"{len(packs)} development assays; building the out-of-fold expert column", flush=True)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--split", default="dev", choices=["dev", "all"])
+    a = ap.parse_args()
+    sp = a.split
+    packs = mz.load(sp)
+    picks = json.loads((ROOT / f"results/mechmix_zs_picks_{sp}.json").read_text())
+    print(f"{len(packs)} assays ({sp}); building the out-of-fold expert column", flush=True)
     E = oof_expert(packs, picks)
 
-    A = ce.load("dev", hl.POOL)
+    A = ce.load(sp, hl.POOL)
     A["fam"] = A["fam"].astype(str)
     n0 = len(A)
     A = A.merge(E, on=["assay", "mutant"], how="left")
@@ -108,7 +114,8 @@ def main():
         print("   weights " + "  ".join(f"{e} {v:+.3f}" for e, v in zip(pool, w)))
 
     base, nine = rows["8 experts (Amendment 6 AA)"], rows["9 experts (+ MechMix-ZS)"]
-    nine.to_csv(ROOT / "results/mechmix_expert_dev.csv", index=False)
+    nine.to_csv(ROOT / f"results/mechmix_expert_{sp}.csv", index=False)
+    base.to_csv(ROOT / f"results/mechmix_expert_base_{sp}.csv", index=False)
     d = nine.set_index("assay").rho - base.set_index("assay").rho
     m8, m9 = lb.macro_of(base, "rho"), lb.macro_of(nine, "rho")
     print(f"\n=== ACCEPT TEST (PREREG Amendment 12 AW) ===")
@@ -116,7 +123,43 @@ def main():
     print(f"  per assay: mean {d.mean():+.4f}, improves {int((d > 0).sum())}/{len(d)}")
     print(f"  -> {'ACCEPTED' if m9 > 0.2853 else 'DECLINED'} "
           f"(threshold 0.2853; no tolerance, and a gap under 0.01 is unresolved)")
-    print("-> results/mechmix_expert_dev.csv")
+    print(f"-> results/mechmix_expert_{sp}.csv")
+    if sp == "all":
+        aggregate(base, nine)
+
+
+def aggregate(base, nine):
+    """Both registered aggregations with cluster intervals (PREREG Amendment 10 AP / 12 AW)."""
+    ref = pd.read_csv(ag.V02 / "reference_sheet_final.csv")
+    ref = ref[ref.RNA_TYPE.isin(TYPES)]
+    mol = dict(zip(ref.DMS_ID, ref.MOLECULE_ID))
+    print("\n" + "=" * 78)
+    print("BENCHMARK AGGREGATIONS (PREREG Amendment 12 AW: this is the single permitted run)")
+    print("=" * 78)
+    for tag, O in [("8 experts (Amendment 6 AA)", base), ("9 experts (+ MechMix-ZS)", nine)]:
+        print(f"\n--- {tag} ---")
+        for col, lab in [("rho", "signed Spearman "), ("rho_p", "count-controlled")]:
+            lo, hi = ag.boot(O, ag.macro_v011, col, np.random.default_rng(ag.SEED))
+            print(f"  v0.1.1 (31 assays)  {lab} {ag.macro_v011(O, col):+.4f}  "
+                  f"95% CI [{lo:+.4f}, {hi:+.4f}]")
+        A29 = O[~O.assay.isin(ag.DROPPED)].copy()
+        A29["molecule"] = A29.assay.map(mol)
+        assert A29.molecule.notna().all()
+        for col, lab in [("rho", "signed Spearman "), ("rho_p", "count-controlled")]:
+            lo, hi = ag.boot(A29, ag.macro_v02, col, np.random.default_rng(ag.SEED))
+            print(f"  v0.2   (29 assays)  {lab} {ag.macro_v02(A29, col):+.4f}  "
+                  f"95% CI [{lo:+.4f}, {hi:+.4f}]")
+        mo = A29.groupby(["molecule", "rna_type"], as_index=False).rho.mean()
+        print("    per category: " + "  ".join(
+            f"{t} {mo[mo.rna_type == t].rho.mean():+.4f}" for t in TYPES))
+    b29 = base[~base.assay.isin(ag.DROPPED)].copy(); b29["molecule"] = b29.assay.map(mol)
+    n29 = nine[~nine.assay.isin(ag.DROPPED)].copy(); n29["molecule"] = n29.assay.map(mol)
+    m8, m9 = ag.macro_v02(b29), ag.macro_v02(n29)
+    pub = pd.read_csv(ag.V02 / "leaderboard_signed_3ncRNA.csv")
+    above = pub[pub.macro_3ncRNA > m9].model.tolist()
+    print(f"\n  v0.2 macro: 8 experts {m8:+.4f} -> 9 experts {m9:+.4f}  ({m9 - m8:+.4f})")
+    print(f"  published models above the 9-expert model: {above if above else 'none'}")
+    print(f"  rank among the {len(pub) + 1} entries: {len(above) + 1}")
 
 
 if __name__ == "__main__":

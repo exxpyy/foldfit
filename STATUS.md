@@ -396,7 +396,7 @@ assay it was designed to rescue. The **Student-t** model targeted the quantized 
 assays reproduced the baseline exactly. The whole −0.0102 came from a single assay, which also
 quantifies how fragile the macro is when one of three categories holds a single molecule.
 
-### 6.6 One refinement accepted: the zero-shot latent-mechanism model
+### 6.6 One refinement accepted on development, then not confirmed on the benchmark
 
 The latent-mechanism model of §3.4 could only score its own assay, and only variants with at most
 two substitutions — 29.7% of the data. Both limits were removed: the indicator is amortized onto
@@ -411,20 +411,53 @@ expects to matter beyond the fold. Two nested switch-offs were registered in adv
 
 | model | macro | vs MechMix-ZS |
 |---|---|---|
-| **MechMix-ZS** | **0.2959** | — |
-| `w = 0`: ensemble + mutation count | 0.2795 | +0.0114/assay, **18 of 21** |
-| `b2 = 0`: ensemble alone | 0.2342 | +0.0473/assay, 17 of 21 |
+| **MechMix-ZS** | **0.3004** | — |
+| `w = 0`: ensemble + mutation count | 0.2795 | +0.0169/assay, **18 of 21** |
+| `b2 = 0`: ensemble alone | 0.2342 | +0.0527/assay, 19 of 21 |
 
 The first comparison is the one that matters: mutation count alone scores 0.18 on the published
 leaderboard, so a mechanism term that merely counted substitutions would be worthless. As a ninth
 expert in the combined model it raises the development macro from **0.2853 to 0.2991**, with 16 of
-21 assays improving, and it is accepted on that basis.
+21 assays improving, and it was accepted on that basis.
 
 The fitted weights say why. `bhatt` falls from +0.116 to −0.011 while MechMix-ZS takes +0.160: the
 mechanism model *contains* the ensemble score, so the raw score becomes redundant. The covariance
 model is untouched at +0.200, so the mechanism term is complementary to evolutionary constraint
 rather than competing with it. **The folding ensemble matters through where the mutations land, not
 as a bulk score** — which is the project's hypothesis stated as a fitted model.
+
+A per-position conservation covariate, derived from the covariance-model scores and so still
+label-free, improves the standalone model (0.2959 to 0.3004) but changes nothing as a ninth expert:
+the covariance expert already carries that signal.
+
+#### The development gain does not transfer to the benchmark
+
+The acceptance above was a development decision, and the pre-registration permitted exactly one
+benchmark run to follow it. That run was made, and it is reported as it came out:
+
+| | 31 assays | 29 assays (v0.2) |
+|---|---|---|
+| 8 experts (primary) | **0.2444** | **0.2331** |
+| 9 experts (+ MechMix-ZS) | 0.2414 | 0.2296 |
+| difference | **−0.0030** | **−0.0035** |
+
+**The +0.0137 measured on development becomes −0.0030 on the benchmark**, and the rank is 2nd of 30
+either way. The reversal is not noise and not a failure of the model: per assay the refinement is
+*positive*, mean +0.0095, improving **22 of 31 assays**, and both well-populated categories improve
+— Ribozyme 0.2386 → 0.2511 and tRNA 0.4453 → 0.4618. It is sunk by the two-molecule aptamer
+category, which falls 0.0155 → −0.0240, and `(0.0125 + 0.0165 − 0.0395)/3 = −0.0035` reproduces the
+macro difference exactly.
+
+So a model that improves 22 of 31 assays and both large categories scores worse, because one third
+of the metric rests on two molecules. That is the sharpest illustration in this work of the
+fragility described in §7.2.
+
+**The eight-expert model therefore remains the primary result.** Adopting the nine-expert version
+because it improves ribozymes, after seeing that it loses the macro, would be selection on the
+benchmark set — the precise failure the pre-registration exists to prevent. Two findings survive
+the reversal: the folding expert's weight collapses to −0.016 while MechMix-ZS takes +0.180 at
+benchmark scale, so the mechanism interpretation replicates on all 31 assays; and ribozymes improve
+by +0.0125, consistent with every switch-off comparison above.
 
 One implementation note, because it is load-bearing: the variational bound as first specified left
 the Bernoulli prior free, and at its optimum the KL term is minimized by a *constant* q, pushing the
