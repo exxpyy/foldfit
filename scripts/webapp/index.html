@@ -132,6 +132,21 @@
     </div>
 
     <div class="panel" style="margin-top:20px">
+      <h2>What the model predicts</h2>
+      <div id="model"></div>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <h2>Which positions matter beyond the fold</h2>
+      <p class="hint" style="margin:0 0 8px">
+        The latent-mechanism model's posterior <i>q<sub>p</sub></i> that position <i>p</i> affects
+        function through something other than the folding ensemble — a catalytic or contact role.
+        Fitted on other RNA families, never on this one.</p>
+      <canvas id="qtrack" width="430" height="92"></canvas>
+      <div class="legend" id="qleg"></div>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
       <h2>Fold your own sequence</h2>
       <p class="hint" style="margin:0 0 8px">
         No reference structure, so only ensemble quantities — this is the free-fold path.</p>
@@ -272,6 +287,77 @@ function drawArcs(d) {
   d.mutations.forEach(m => g.fillRect(x(m.pos)-1.5, mid-4, 3, 8));
 }
 
+// ---------------------------------------------------------------- mechanism track
+function drawQ(d) {
+  const c = $("#qtrack"), g = c.getContext("2d"), n = d.n;
+  g.clearRect(0,0,c.width,c.height);
+  if (!d.q || !d.q.length) {
+    g.fillStyle = "#93a1b1"; g.font = "12px sans-serif";
+    g.fillText("no reference structure of matching length for this assay", 10, 48); return;
+  }
+  const pad = 14, W = c.width - 2*pad, base = c.height - 20, H = base - 10;
+  const x = i => pad + i * (W/n), bw = Math.max(W/n - 0.6, 1);
+  // axis
+  g.strokeStyle = "#2a3340"; g.beginPath();
+  g.moveTo(pad, base); g.lineTo(c.width-pad, base); g.stroke();
+  g.strokeStyle = "#2a3340"; g.setLineDash([2,3]); g.beginPath();
+  g.moveTo(pad, base - H*0.5); g.lineTo(c.width-pad, base - H*0.5); g.stroke(); g.setLineDash([]);
+  d.q.forEach((q,i) => {
+    const mutated = d.mutations.some(m => m.pos === i);
+    g.fillStyle = mutated ? "#e0a33e" : "rgba(106,76,226,.75)";
+    g.fillRect(x(i), base - q*H, bw, q*H);
+  });
+  g.fillStyle = "#93a1b1"; g.font = "9px sans-serif";
+  g.fillText("1.0", 1, base - H + 4); g.fillText("0.5", 1, base - H*0.5 + 3); g.fillText("0", 4, base + 3);
+  const hi = d.q.map((q,i)=>[q,i]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(([q,i])=>`${i+1} (${q.toFixed(2)})`);
+  $("#qleg").innerHTML =
+    `<span><i class="sw" style="background:#6a4ce2"></i>q<sub>p</sub></span>`
+  + `<span><i class="sw" style="background:var(--amber)"></i>mutated here</span>`
+  + `<span>highest: ${hi.join(", ")}</span>`
+  + (d.mech && d.mech.mech_term !== null
+      ? `<span>mechanism term for this variant: <b style="color:var(--ink)">${
+          d.mech.mech_term>=0?"+":""}${d.mech.mech_term.toFixed(3)}</b></span>` : "");
+}
+
+// ---------------------------------------------------------------- the combined model
+function drawModel(d) {
+  const el = $("#model");
+  if (!d.model || !d.model.available) {
+    el.innerHTML = `<p class="hint" style="margin:0">${
+      d.model ? d.model.why : ""}</p>
+      <p class="hint" style="margin:8px 0 0">Click <b>Random measured variant</b>, or revert to a
+      sequence that was assayed, to see the full eight-expert prediction.</p>`;
+    return;
+  }
+  const m = d.model, f = v => Math.max(0, Math.min(1, v));
+  const agree = (m.pred_pct > 0.5) === (m.measured_pct > 0.5);
+  const maxAbs = Math.max(...m.contributions.map(c => Math.abs(c.contribution)), 1e-6);
+  const bars = m.contributions.map(c => {
+    const w = Math.abs(c.contribution)/maxAbs*100, pos = c.contribution >= 0;
+    return `<tr><td style="width:120px">${c.expert}${c.missing
+        ? ' <span class="hint">(absent)</span>' : ''}</td>
+      <td style="width:150px"><div style="position:relative;height:9px">
+        <div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:#2a3340"></div>
+        <div style="position:absolute;${pos?'left:50%':'right:50%'};top:0;bottom:0;width:${w/2}%;
+             background:${pos?'var(--teal)':'var(--red)'};border-radius:2px"></div></div></td>
+      <td class="${pos?'pos':'neg'}">${c.contribution>=0?'+':''}${c.contribution.toFixed(4)}</td></tr>`;
+  }).join("");
+  el.innerHTML = `
+    <div class="meta">combined model score <b>${m.score>=0?'+':''}${m.score.toFixed(4)}</b></div>
+    <div class="legend" style="margin:8px 0 2px"><span>predicted percentile</span></div>
+    <div class="bar"><b style="left:${f(m.pred_pct)*100}%"></b></div>
+    <div class="legend" style="margin:8px 0 2px"><span>measured percentile</span></div>
+    <div class="bar"><i style="left:${f(m.measured_pct)*100}%;background:var(--teal);width:3px"></i></div>
+    <p class="hint" style="margin:8px 0 10px">
+      model puts it at the <b>${(m.pred_pct*100).toFixed(0)}th</b> percentile, the measurement at the
+      <b>${(m.measured_pct*100).toFixed(0)}th</b> —
+      <b class="${agree?'pos':'neg'}">${agree?'same half':'opposite halves'}</b>.</p>
+    <h2 style="margin-top:14px">Each expert's contribution</h2>
+    <table>${bars}</table>
+    <p class="hint" style="margin:10px 0 0">Contribution = the expert's within-assay normalized
+    score times its fitted weight. Weights come from the out-of-fold fit on other RNA families.</p>`;
+}
+
 // ---------------------------------------------------------------- score panel
 const LABELS = {
   bhatt: ["bhatt — ensemble overlap with WT", "primary zero-shot score (PREREG Amendment 1 F)"],
@@ -349,6 +435,7 @@ async function score() {
     const d = await api("/api/score", {assay: A.id, seq});
     last = d;
     drawSeq(d.unpaired); drawMatrix(d); drawArcs(d); drawScores(d); drawMeasured(d);
+    drawQ(d); drawModel(d);
   } catch (e) { $("#err").textContent = e.message; }
 }
 
@@ -375,6 +462,7 @@ $("#rand").onclick = async () => {
     if (d.measured_available) {
       seq = s; last = d;
       drawSeq(d.unpaired); drawMatrix(d); drawArcs(d); drawScores(d); drawMeasured(d);
+    drawQ(d); drawModel(d);
       return;
     }
   }

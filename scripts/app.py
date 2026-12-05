@@ -38,6 +38,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from foldfit.evaluate import rint  # noqa: E402
 from foldfit.physics import pair_marginals, raw_scores, relative_scores, rt
 
 import RNA  # noqa: E402  (after foldfit, which sets ViennaRNA's defaults)
@@ -49,6 +50,31 @@ BPP_FLOOR = 0.001                  # matrix entries below this are not sent
 DEMOS = ["Roberts_2023_hh_ribozyme", "Roberts_2023_tw_ribozyme",
          "Janzen_2022_fam31_ribozyme", "Roberts_2023_cepeb3_ribozyme"]
 ASSAYS: dict[str, dict] = {}
+MODEL: dict = {}        # fitted weights of the combined model and of MechMix-ZS
+
+
+def load_model():
+    """The fitted parameters of the published model, read from the committed result files.
+
+    Nothing is refitted here. The expert weights are the out-of-fold values of the hierarchical
+    product of experts averaged over the 15 family-group folds, and the MechMix-ZS position weights
+    are the same average over its own folds. Both are reported in the log; the demo only applies
+    them.
+    """
+    J = json.loads((ROOT / "results/hier_picks_all.json").read_text())
+    pool = J["pool"]
+    w = {t: np.array([np.mean([f["weights"][t][e] for f in J["picks"]]) for e in pool])
+         for t in ("Ribozyme", "tRNA", "Aptamer")}
+    M = json.loads((ROOT / "results/mechmix_zs_picks_all.json").read_text())
+    MODEL.update(pool=pool, weights=w,
+                 mech_w=np.array([x["w"] for x in M]).mean(0),
+                 mech_b1=float(np.mean([x["b1"] for x in M])),
+                 mech_b2=float(np.mean([x["b2"] for x in M])),
+                 mech_features=["intercept", "paired", "is A", "is C", "is G",
+                                "dist to opposite state", "position", "conservation", "has CM"])
+    print(f"  model: {len(pool)} experts; ribozyme weights "
+          + ", ".join(f"{e} {v:+.3f}" for e, v in zip(pool, w["Ribozyme"])))
+    print(f"  MechMix-ZS: b1 {MODEL['mech_b1']:+.3f}  b2 {MODEL['mech_b2']:+.3f}")
 
 
 # ----------------------------------------------------------------------------- data
@@ -70,11 +96,27 @@ def load_assays(ids=DEMOS) -> None:
         wt = ref.loc[a, "raw_construct_seq"].upper().replace("T", "U")
         # the processed table, not the raw one: it is already T->U converted and numeric, and two
         # of the raw assay parquets carry duplicate unnamed columns that pyarrow refuses to scan
-        src = pd.read_parquet(ROOT / f"data/processed/scores/{a}.parquet",
-                              columns=["sequence", "y"])
-        src = src[np.isfinite(src.y)]
+        pool = MODEL["pool"]
+        src = pd.read_parquet(ROOT / f"data/processed/scores/{a}.parquet")
+        cmf = ROOT / f"data/processed/cm_scores/{a}.parquet"
+        src = (src.merge(pd.read_parquet(cmf), on="mutant", how="left") if cmf.exists()
+               else src.assign(cm=np.nan))
+        src = src.replace([np.inf, -np.inf], np.nan)
+        src = src[np.isfinite(src.y)].reset_index(drop=True)
         seqs = src.sequence.str.upper().str.replace("T", "U", regex=False)
         fit = dict(zip(seqs, src.y.astype(float)))
+        # the experts, rank-inverse-normal transformed within the assay exactly as the model does,
+        # and the model's own prediction for every measured variant
+        Z = np.column_stack([rint(src[e].to_numpy(float)) if e in src.columns
+                             else np.full(len(src), np.nan) for e in pool])
+        wv = MODEL["weights"][r.rna_type]
+        pred = np.nan_to_num(Z) @ wv
+        expert_by_seq = {sq: z for sq, z in zip(seqs, Z)}
+        pred_by_seq = dict(zip(seqs, pred))
+        pred_rank = pd.Series(pred).rank(pct=True).to_numpy()
+        y_rank = src.y.rank(pct=True).to_numpy()
+        predpct_by_seq = dict(zip(seqs, pred_rank))
+        ypct_by_seq = dict(zip(seqs, y_rank))
         lo, hi = float(src.y.quantile(0.02)), float(src.y.quantile(0.98))
         # The wild type is not always among the measured variants (it is absent from
         # Roberts_2023_hh_ribozyme). Where it is missing there is no measured baseline, so the page
@@ -85,9 +127,62 @@ def load_assays(ids=DEMOS) -> None:
                          ref_source=str(r.ref_structure_source), fitness=fit,
                          y_lo=lo, y_hi=hi, y_wt=fit.get(wt),
                          y_med=float(src.y.median()),
+                         experts=expert_by_seq, pred=pred_by_seq,
+                         predpct=predpct_by_seq, ypct=ypct_by_seq, weights=wv,
+                         q=mech_q(wt, str(r.ref_structure), src, pool),
                          our_rho=oof.get(a), n_measured=len(fit))
         print(f"  {a:32s} {len(wt):3d} nt  {len(fit):7,d} measured variants"
               f"  our rho {oof.get(a, float('nan')):+.3f}")
+
+
+def mech_q(wt: str, db: str, src: pd.DataFrame, pool) -> list:
+    """MechMix-ZS's per-position posterior that a position matters beyond the folding ensemble.
+
+    Same features as scripts/mechmix_zs.py, including the conservation covariate derived from the
+    covariance-model score, and the same fitted weights averaged over folds. Returns [] when the
+    reference structure and construct disagree in length, so the page can simply omit the track.
+    """
+    if len(db) != len(wt):
+        return []
+    import re
+    L = len(wt)
+    paired = np.array([c != "." for c in db], float)
+    d = np.zeros(L)
+    for i in range(L):
+        k = 1
+        while i - k >= 0 or i + k < L:
+            if (i - k >= 0 and paired[i - k] != paired[i]) or \
+               (i + k < L and paired[i + k] != paired[i]):
+                break
+            k += 1
+        d[i] = min(k, L) / L
+    seq = np.array(list(wt))
+    # conservation from the CM score, label-free, as in mechmix_zs.load
+    cons = np.zeros(L); has_cm = 0.0
+    if "cm" in src.columns and src.cm.notna().mean() > 0.5:
+        has_cm = 1.0
+        MUT = re.compile(r"^([ACGU])(\d+)([ACGU])$")
+        tot = np.zeros(L); cnt = np.zeros(L)
+        cmv = -src.cm.to_numpy(float)
+        for i, m in enumerate(src.mutant.astype(str).to_numpy()):
+            if not np.isfinite(cmv[i]):
+                continue
+            for tok in m.split(","):
+                g = MUT.match(tok.strip())
+                if g:
+                    j = int(g.group(2)) - 1
+                    if 0 <= j < L:
+                        tot[j] += cmv[i]; cnt[j] += 1
+        with np.errstate(invalid="ignore"):
+            cons = np.where(cnt > 0, tot / np.maximum(cnt, 1), np.nan)
+        mu = np.nanmean(cons) if np.isfinite(cons).any() else 0.0
+        sd = np.nanstd(cons) if np.isfinite(cons).any() else 1.0
+        cons = np.nan_to_num((cons - mu) / (sd if sd > 1e-9 else 1.0))
+    F = np.column_stack([np.ones(L), paired, (seq == "A").astype(float),
+                         (seq == "C").astype(float), (seq == "G").astype(float),
+                         d, np.arange(L) / max(L - 1, 1), cons, np.full(L, has_cm)])
+    q = 1.0 / (1.0 + np.exp(-(F @ MODEL["mech_w"])))
+    return [round(float(v), 4) for v in q]
 
 
 @lru_cache(maxsize=4096)
@@ -127,8 +222,19 @@ def clean(seq: str) -> str:
 
 # ----------------------------------------------------------------------------- handlers
 
+# per-assay fields that are internal lookup tables, not payload
+_HEAVY = {"fitness", "experts", "pred", "predpct", "ypct", "q"}
+
+
 def api_assays() -> dict:
-    return {"assays": [{k: v for k, v in a.items() if k != "fitness"} for a in ASSAYS.values()]}
+    out = []
+    for a in ASSAYS.values():
+        d = {k: v for k, v in a.items() if k not in _HEAVY}
+        d["weights"] = {e: round(float(w), 4) for e, w in zip(MODEL["pool"], a["weights"])}
+        out.append(d)
+    return {"assays": out, "pool": MODEL["pool"],
+            "mech_features": MODEL["mech_features"],
+            "mech_w": [round(float(v), 3) for v in MODEL["mech_w"]]}
 
 
 def api_fold(body: dict) -> dict:
@@ -169,6 +275,32 @@ def api_score(body: dict) -> dict:
     # the headline score of the project's primary zero-shot comparison, named explicitly
     out["primary"] = dict(name="bhatt (reference-free ensemble overlap with WT)",
                           value=rel.get("bhatt"))
+
+    # --- what the actual published model says about this variant ---------------------
+    # The language-model experts are precomputed per variant and cannot be evaluated on a sequence
+    # that was never assayed, so the combined model is only available for library variants. That
+    # limit is reported to the page rather than hidden behind a plausible-looking number.
+    out["q"] = a["q"]
+    out["mech"] = dict(b1=MODEL["mech_b1"], b2=MODEL["mech_b2"],
+                       mech_term=(MODEL["mech_b2"] * sum(a["q"][m["pos"]] for m in muts)
+                                  if a["q"] else None))
+    z = a["experts"].get(seq)
+    if z is None:
+        out["model"] = dict(available=False,
+                            why="This variant is not in the measured library, so the language-model "
+                                "and covariance-model experts have no precomputed value for it. "
+                                "Folding is computed live; the combined model is not.")
+    else:
+        pool, w = MODEL["pool"], a["weights"]
+        contrib = [dict(expert=e, z=(None if not np.isfinite(zi) else round(float(zi), 3)),
+                        weight=round(float(wi), 3),
+                        contribution=(0.0 if not np.isfinite(zi) else round(float(wi * zi), 4)),
+                        missing=not np.isfinite(zi))
+                   for e, zi, wi in zip(pool, z, w)]
+        out["model"] = dict(available=True, contributions=contrib,
+                            score=round(float(a["pred"][seq]), 4),
+                            pred_pct=round(float(a["predpct"][seq]), 4),
+                            measured_pct=round(float(a["ypct"][seq]), 4))
     return out
 
 
@@ -182,7 +314,9 @@ class Handler(BaseHTTPRequestHandler):
         print(f"  {self.command} {self.path} -> {args[1] if len(args) > 1 else ''}", flush=True)
 
     def _send(self, code, payload, ctype="application/json"):
-        data = payload if isinstance(payload, bytes) else json.dumps(payload).encode()
+        # default=float so numpy scalars (float64 from pandas) serialize rather than 500
+        data = (payload if isinstance(payload, bytes)
+                else json.dumps(payload, default=float).encode())
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
@@ -233,6 +367,8 @@ def main():
                     help="loopback by default; the server has no authentication")
     ap.add_argument("--assays", nargs="*", default=DEMOS)
     a = ap.parse_args()
+    print("loading the fitted model:")
+    load_model()
     print("loading demo assays:")
     load_assays(a.assays)
     if not ASSAYS:
