@@ -261,14 +261,20 @@ treatment raises it from 0.1891 to 0.3270, so the objection was substantive, and
 granted in full. 30 assays (one is excluded for having 16 adaptation variants), all models fitted on
 the same 10% and scored on the same 90%:
 
-| model | macro | Ribozyme | tRNA | Aptamer |
-|---|---|---|---|---|
-| `bhatt` alone — labels unusable | 0.1917 | 0.1777 | 0.2812 | 0.1162 |
-| Evo 2 alone — labels unusable | 0.1891 | 0.0686 | 0.3891 | 0.1098 |
-| **Evo 2 + mutation count, per assay** | **0.3270** | 0.2814 | 0.5004 | 0.1991 |
-| 8 experts, per assay | 0.4254 | 0.4258 | 0.5573 | 0.2930 |
-| latent-mechanism model, per assay | 0.4439 | 0.4512 | 0.5095 | 0.3709 |
-| **latent-mechanism model + 8 experts** | **0.4897** | **0.5124** | 0.5652 | 0.3915 |
+| model | macro (mean of 3 splits) | min | max |
+|---|---|---|---|
+| mutation count alone — labels unusable | 0.1883 | 0.1793 | 0.1942 |
+| `bhatt` alone — labels unusable | 0.1900 | 0.1898 | 0.1901 |
+| Evo 2 alone — labels unusable | 0.1922 | 0.1895 | 0.1936 |
+| **Evo 2 + mutation count, per assay** | **0.2974** | 0.2711 | 0.3249 |
+| folding + mutation count, per assay | 0.3199 | 0.2692 | 0.3468 |
+| 8 experts, per assay | 0.4110 | 0.3925 | 0.4229 |
+| **latent-mechanism model + 8 experts** | **0.4716** | 0.4474 | 0.4951 |
+
+These replace an earlier single-split version of this table. The split was seeded from Python's
+`hash()`, which is randomised per process, so the "pre-declared" split differed on every run; it is
+now a stable digest and the comparison is repeated over independent splits. The conclusions did not
+change, but none of the earlier numbers were reproducible and they should not be cited.
 
 **These are the only statistically resolved head-to-head comparisons in this work.** Every zero-shot
 comparison is unpaired and therefore conservative, because the benchmark publishes category
@@ -278,11 +284,15 @@ paired cluster bootstrap over family groups is available:
 
 | comparison | difference | 95% CI | assays favouring | p |
 |---|---|---|---|---|
-| **ours vs labelled Evo 2** | **+0.2118** | **[+0.0738, +0.3350]** | 27/30 | 8e-07 |
-| mechanism model vs 8 experts | +0.0795 | [+0.0358, +0.1303] | 28/30 | 1e-07 |
-| 8 experts vs labelled Evo 2 | +0.1323 | [+0.0294, +0.2067] | 24/30 | 4e-05 |
-| ours vs folding alone | +0.3257 | [+0.2557, +0.3654] | **30/30** | 2e-09 |
-| ribozymes only, vs labelled Evo 2 | +0.2310 | [+0.1620, +0.2983] | 23/25 | — |
+| **ours vs labelled Evo 2** | **+0.2152** | **[+0.1145, +0.2987]** | 27/30 | 1e-06 |
+| **mechanism model vs 8 experts** | **+0.0745** | **[+0.0408, +0.1230]** | 27/30 | 3e-07 |
+| folding adds over count alone | +0.0853 | [+0.0335, +0.3342] | 27/30 | 4e-06 |
+| Evo 2 adds over count alone | +0.0816 | [+0.0030, +0.3702] | 20/30 | 5e-03 |
+| folding+count vs Evo 2+count | +0.0037 | [−0.0435, +0.1131] | 17/30 | 0.64 |
+
+The last row matters: **folding and Evo 2 add statistically indistinguishable amounts over the
+mutation-count baseline.** A development-set version of this comparison suggested a ninefold
+advantage for folding; it did not replicate on the benchmark and is withdrawn.
 
 Every interval excludes zero. The mechanism model also clears its own bar independently of the
 expert pool, improving 28 of 30 assays with the interval clear of zero.
@@ -516,6 +526,67 @@ mutation-count switch-off while still reporting a plausible macro. Penalizing th
 in the responsive range. The pre-registered switch-off is what made the collapse detectable.
 
 ---
+
+## 6.7 External replication on assays outside this benchmark
+
+Every result above lives on RNAGym. NABench (arXiv 2511.02888) releases nine ribozyme mutational
+scans absent from our 31 — `Rachapun_2022_L1`–`L8`, 35 nt, 40,824 variants. **Nothing is fitted:**
+`bhatt` has no free parameters, so this is the frozen Foundation score applied to new data.
+
+| comparison | mean | 95% CI | wins |
+|---|---|---|---|
+| **`bhatt` − ΔG stability** | **+0.2239** | [+0.1741, +0.2722] | **9/9** |
+| **`bhatt` − ΔMFE** | **+0.2395** | [+0.1918, +0.2865] | **9/9** |
+| `bhatt` − mutation count | −0.1101 | [−0.1473, −0.0640] | 1/9 |
+
+`bhatt` averages **0.2474** on the nine, *above* the 26-assay in-benchmark ribozyme mean of 0.1724,
+and **0.1366** after controlling for mutation count, again above the in-benchmark 0.1178. The
+central claim is not an artifact of one benchmark. Mutation count alone still beats it on raw
+Spearman, as in-benchmark, which is why the count-controlled figure is the one to read.
+
+Five further NABench aptamer assays were **excluded in advance**: their variants are randomised
+50-nt windows with no wild type, and every score here is wild-type-relative. That cost the aptamer
+category, which is the one this work most needs.
+
+## 6.8 The six language models contribute +0.0005
+
+Identical nested out-of-fold fit over nested expert pools, development assays:
+
+| expert pool | macro | count-controlled |
+|---|---|---|
+| folding only | 0.2342 | 0.1466 |
+| **folding + covariance model — no language model** | **0.2849** | **0.1840** |
+| the six language models only | 0.2147 | 0.0532 |
+| all eight (the model reported above) | 0.2853 | 0.1542 |
+
+The six pretrained language models add **+0.0005**, and on the count-controlled metric they make
+things *worse* (0.1840 without, 0.1542 with). The work is therefore not a pipeline over pretrained
+networks: its performance is carried by a Boltzmann folding ensemble and a stochastic context-free
+grammar, both classical and both derivable. The best configurations here — the latent-mechanism
+model at 0.2959–0.3004 standalone, and the external replication above — contain no language model
+at all. The reported model is left unchanged, because swapping it after seeing this would be
+selection on results.
+
+## 6.9 One bit per assay: how cheap is the sign?
+
+The failures of §6.4 are assays where the folding signal is *inverted*, not absent. An oracle
+supplying only the **sign** of our prediction per assay is worth +0.0524 macro — four times any of
+nine modelling refinements. A third setting, **label-light**: `n` random measured variants used
+only to pick a sign, with nothing refitted.
+
+| n | no flip | sign from n | oracle | % of gap recovered |
+|---|---|---|---|---|
+| 5 | 0.2446 | **0.1622** | 0.2967 | **−158%** |
+| 20 | 0.2448 | 0.2528 | 0.2967 | 16% |
+| 100 | 0.2455 | 0.2815 | 0.2964 | 71% |
+| **200** | 0.2497 | **0.2982** | 0.2994 | **98%** |
+
+**200 measurements recover 98% of what an oracle sign gives** — 0.13% of the largest library, and
+one to two per cent of what a 10% few-shot protocol consumes. **Below about 20, estimating the sign
+and acting on it is worse than ignoring it**, because a wrong flip costs that assay's whole
+correlation. A confidence-gated rule and a threshold tuned out of fold were both pre-registered and
+both failed their criteria; tuning lost to not tuning, because the quantity being selected on is
+driven by only four inverted assays.
 
 ## 7. Honest limits
 

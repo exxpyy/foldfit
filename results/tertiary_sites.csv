@@ -1,0 +1,4 @@
+assay,pdb,status,rate
+Guy_2014_tRNA,1EHZ,dropped: no sequence match,
+McRae_2024_5tu_ribozyme,8T2P,uninformative: 67% labelled,0.6688741721854304
+McRae_2024_t1_ribozyme,8T2P,uninformative: 82% labelled,0.8222222222222222

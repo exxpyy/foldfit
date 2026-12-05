@@ -223,6 +223,130 @@ def fig3():
     save(fig, "fig3_leaderboard", d.drop(columns="ours"))
 
 
+
+
+# --------------------------------------------------------------------------- figure 4
+def fig4():
+    """What each signal adds over counting substitutions: the controlled contrast."""
+    import glob
+    # BENCHMARK replicates, not development: the development version of this panel implied a
+    # nine-fold folding-over-Evo-2 contrast that does not replicate here (log 35.2).
+    fs = sorted(glob.glob(str(ROOT / "results/fewshot_mechmix_all_seed*.csv")))
+    TYPES = ["Ribozyme", "tRNA", "Aptamer"]
+    mac = lambda d, c: float(np.mean([d[d.rna_type == t][c].mean() for t in TYPES
+                                      if (d.rna_type == t).any()]))
+    cols = ["count", "ernie_plus_count", "evo2_plus_count", "bhatt_plus_count",
+            "experts8", "mechmix_fs_plus_8"]
+    LAB = {"count": "mutation count alone", "ernie_plus_count": "+ RNA-ERNIE",
+           "evo2_plus_count": "+ Evo 2 (40B)", "bhatt_plus_count": "+ folding ensemble",
+           "experts8": "+ all eight experts", "mechmix_fs_plus_8": "+ latent-mechanism model"}
+    V = {c: np.array([mac(pd.read_csv(f), c) for f in fs]) for c in cols}
+    base = V["count"].mean()
+
+    fig, ax = plt.subplots(figsize=(6.6, 3.9))
+    y = np.arange(len(cols))[::-1]
+    for yi, c in zip(y, cols):
+        v = V[c]
+        first = c == "count"
+        ax.barh(yi, v.mean(), height=0.6, zorder=3,
+                color="#c9d4e0" if first else (C["blue"] if c == "mechmix_fs_plus_8" else "#9fb6cf"))
+        ax.plot([v.min(), v.max()], [yi, yi], color=INK, lw=1.3, zorder=5,
+                solid_capstyle="butt")
+        lab = f"{v.mean():.4f}" + ("" if first else f"   ({v.mean()-base:+.4f})")
+        ax.text(v.max() + 0.006, yi, lab, va="center", fontsize=7.5, color=INK,
+                fontweight="bold" if c == "mechmix_fs_plus_8" else "normal")
+    ax.axvline(base, color=INK2, lw=0.9, ls="--", zorder=4)
+    ax.set_yticks(y); ax.set_yticklabels([LAB[c] for c in cols], fontsize=8)
+    ax.set_xlim(0, 0.62)
+    ax.grid(axis="x", color=GRID, lw=0.6, zorder=0); ax.set_axisbelow(True)
+    tidy(ax, xlabel="macro Spearman, few-shot (10% of each assay)",
+         title="Counting substitutions is a strong baseline; the combined model clears it",
+         sub=f"Dashed line is the mutation-count baseline, over 30 benchmark assays and "
+             f"{len(fs)} independent 10%/90% splits; the black line spans the splits. Folding and "
+             "Evo 2 add statistically indistinguishable amounts over it (paired +0.004, "
+             "95% CI [-0.044, +0.113]); the gain comes from combining experts.")
+    out = pd.DataFrame({"model": cols, "mean": [V[c].mean() for c in cols],
+                        "min": [V[c].min() for c in cols], "max": [V[c].max() for c in cols],
+                        "gain_over_count": [V[c].mean() - base for c in cols]})
+    save(fig, "fig4_what_each_signal_adds", out)
+
+
+# --------------------------------------------------------------------------- figure 5
+def fig5():
+    """The failures are inverted signal, and labels are worth most exactly there."""
+    M = pd.read_csv(ROOT / "results/inverted_signal.csv")
+    inv = M.bhatt_true < 0
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.6), gridspec_kw=dict(wspace=0.32))
+
+    ax = axes[0]
+    ax.axhline(0, color=INK2, lw=0.8); ax.axvline(0, color=INK2, lw=0.8)
+    ax.scatter(M[~inv].bhatt_true, M[~inv].w_bhatt, s=34, color=C["blue"],
+               edgecolor=SURFACE, linewidth=0.7, zorder=3, label="folding informative")
+    ax.scatter(M[inv].bhatt_true, M[inv].w_bhatt, s=52, color=C["red"], marker="D",
+               edgecolor=SURFACE, linewidth=0.7, zorder=4, label="folding inverted")
+    r = M.w_bhatt.corr(M.bhatt_true, method="spearman")
+    ax.grid(color=GRID, lw=0.6, zorder=0); ax.set_axisbelow(True)
+    tidy(ax, xlabel="true correlation of the folding score with fitness",
+         ylabel="weight the few-shot model gives folding",
+         title="The model recovers the sign", sub=f"Spearman {r:+.3f}", wrap=46)
+    ax.legend(loc="upper left", fontsize=7)
+
+    ax = axes[1]
+    g = [M[inv].gain.to_numpy(), M[~inv].gain.to_numpy()]
+    for i, (vals, col, lab) in enumerate([(g[0], C["red"], f"inverted\n(n={inv.sum()})"),
+                                          (g[1], C["blue"], f"the rest\n(n={(~inv).sum()})")]):
+        ax.bar(i, vals.mean(), width=0.52, color=col, zorder=3)
+        ax.scatter(np.full(len(vals), i) + np.random.default_rng(1).uniform(-.11, .11, len(vals)),
+                   vals, s=18, color=INK, alpha=.5, zorder=5, edgecolor="none")
+        ax.text(i, vals.mean() + 0.018, f"{vals.mean():+.3f}", ha="center", fontsize=9,
+                fontweight="bold", color=INK)
+    ax.set_xticks([0, 1]); ax.set_xticklabels([f"inverted\n(n={inv.sum()})",
+                                               f"the rest\n(n={(~inv).sum()})"], fontsize=8)
+    ax.axhline(0, color=INK2, lw=0.8)
+    ax.grid(axis="y", color=GRID, lw=0.6, zorder=0); ax.set_axisbelow(True)
+    tidy(ax, ylabel="gain from 10% of labels",
+         title="Labels are worth 3x more there", wrap=46)
+    save(fig, "fig5_inverted_signal", M)
+
+
+
+
+# --------------------------------------------------------------------------- figure 6
+def fig6():
+    """What limits zero-shot prediction: an oracle ladder, measured not argued."""
+    O = pd.read_csv(ROOT / "results/hier_oof_all.csv")
+    T = pd.read_csv(ROOT / "results/fewshot_table_all.csv")
+    F = pd.read_csv(ROOT / "results/fewshot_oof_all.csv")
+    TYPES = ["Ribozyme", "tRNA", "Aptamer"]
+    mac = lambda d, c: float(np.mean([d[d.rna_type == t][c].mean() for t in TYPES
+                                      if (d.rna_type == t).any()]))
+    Z = T[T.nu == "zero_shot"]
+    steps = [
+        ("our zero-shot model", mac(O, "rho"), "#c9d4e0"),
+        ("+ an oracle gives each assay's sign", mac(O.assign(rho=O.rho.abs()), "rho"), C["orange"]),
+        ("+ 10% of that assay's labels", mac(F, "rho"), C["blue"]),
+    ]
+    fig, ax = plt.subplots(figsize=(6.6, 3.2))
+    y = np.arange(len(steps))[::-1]
+    prev = None
+    for yi, (lab, v, col) in zip(y, steps):
+        ax.barh(yi, v, height=0.56, color=col, zorder=3)
+        txt = f"{v:.4f}" + (f"   (+{v - prev:.4f})" if prev is not None else "")
+        ax.text(v + 0.006, yi, txt, va="center", fontsize=8, color=INK,
+                fontweight="bold" if prev is not None else "normal")
+        prev = v
+    ax.set_yticks(y); ax.set_yticklabels([s[0] for s in steps], fontsize=8)
+    ax.set_xlim(0, 0.52)
+    ax.grid(axis="x", color=GRID, lw=0.6, zorder=0); ax.set_axisbelow(True)
+    tidy(ax, xlabel="macro Spearman",
+         title="What limits zero-shot prediction is information, not modelling",
+         sub="Knowing only the DIRECTION of our own prediction on each assay is worth +0.05 — four "
+             "times what any of eight pre-registered modelling refinements achieved. Both steps "
+             "need target-assay labels, which the zero-shot setting forbids by definition.")
+    save(fig, "fig6_oracle_ladder",
+         pd.DataFrame({"step": [s[0] for s in steps], "macro": [s[1] for s in steps]}))
+
+
 if __name__ == "__main__":
     print("building figures")
-    fig1(); fig2(); fig3()
+    fig1(); fig2(); fig3(); fig4(); fig5(); fig6()

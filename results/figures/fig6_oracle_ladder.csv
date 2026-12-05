@@ -1,0 +1,4 @@
+step,macro
+our zero-shot model,0.244427857369258
++ an oracle gives each assay's sign,0.2968126183688999
++ 10% of that assay's labels,0.38503633702913137
