@@ -49,6 +49,7 @@ MAX_LEN = 500                      # refuse longer input: folding is O(n^3) and 
 BPP_FLOOR = 0.001                  # matrix entries below this are not sent
 DEMOS = ["Roberts_2023_hh_ribozyme", "Roberts_2023_tw_ribozyme",
          "Janzen_2022_fam31_ribozyme", "Roberts_2023_cepeb3_ribozyme"]
+BUILD = "2026-12-04b model+mechanism panels"
 ASSAYS: dict[str, dict] = {}
 MODEL: dict = {}        # fitted weights of the combined model and of MechMix-ZS
 
@@ -232,7 +233,7 @@ def api_assays() -> dict:
         d = {k: v for k, v in a.items() if k not in _HEAVY}
         d["weights"] = {e: round(float(w), 4) for e, w in zip(MODEL["pool"], a["weights"])}
         out.append(d)
-    return {"assays": out, "pool": MODEL["pool"],
+    return {"build": BUILD, "assays": out, "pool": MODEL["pool"],
             "mech_features": MODEL["mech_features"],
             "mech_w": [round(float(v), 3) for v in MODEL["mech_w"]]}
 

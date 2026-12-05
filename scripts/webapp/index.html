@@ -74,8 +74,9 @@
   <h1>FOLD-FIT <span>— click a nucleotide, watch the ensemble move</span></h1>
   <div class="row">
     <select id="assay"></select>
-    <button id="rand">Random measured variant</button>
-    <button id="reset">Reset to wild type</button>
+    <button id="rand" disabled>Random measured variant</button>
+    <button id="reset" disabled>Reset to wild type</button>
+    <span id="build" class="hint"></span>
   </div>
 </header>
 
@@ -430,6 +431,7 @@ function drawMeasured(d) {
 
 // ---------------------------------------------------------------- drive
 async function score() {
+  if (!A) { $("#err").textContent = "still loading the assay list…"; return; }
   $("#err").textContent = "";
   try {
     const d = await api("/api/score", {assay: A.id, seq});
@@ -448,8 +450,9 @@ function setAssay(a) {
   score();
 }
 
-$("#reset").onclick = () => { seq = wt; score(); };
+$("#reset").onclick = () => { if (!A) return; seq = wt; score(); };
 $("#rand").onclick = async () => {
+  if (!A) return;
   // walk to a random measured variant by sampling single/double mutants until one is measured
   for (let tries = 0; tries < 400; tries++) {
     let s = wt, k = 1 + Math.floor(Math.random()*3);
@@ -483,7 +486,11 @@ $("#foldown").onclick = async () => {
   } catch (e) { $("#ownout").innerHTML = `<span class="neg">${e.message}</span>`; }
 };
 
-api("/api/assays").then(({assays}) => {
+$("#meta").innerHTML = '<span class="hint">loading assays…</span>';
+api("/api/assays").then(({assays, build}) => {
+  if (!assays || !assays.length) throw new Error("the server returned no assays");
+  $("#build").textContent = "server build " + (build || "unknown");
+  $("#rand").disabled = false; $("#reset").disabled = false;
   const sel = $("#assay");
   assays.forEach((a,i) => {
     const o = document.createElement("option");
@@ -493,7 +500,12 @@ api("/api/assays").then(({assays}) => {
   });
   sel.onchange = () => setAssay(assays[sel.value]);
   setAssay(assays[0]);
-}).catch(e => $("#err").textContent = e.message);
+}).catch(e => {
+  $("#meta").innerHTML = "";
+  $("#err").innerHTML = `could not load /api/assays from <b>${location.host}</b>: ${e.message}.`
+    + ` If this page looks older than expected you may be tunnelled to a stale server on another`
+    + ` node — check <code>hostname</code> where the server runs, and hard-reload (Ctrl-Shift-R).`;
+});
 </script>
 </body>
 </html>
