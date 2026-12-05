@@ -166,8 +166,12 @@ const $ = s => document.querySelector(s);
 const BASES = ["A","C","G","U"];
 let A = null, wt = "", seq = "", last = null, mode = "split";
 
+// Resolve API calls RELATIVE to the directory this page was served from. Under a reverse proxy
+// such as SCC OnDemand the app lives at a prefix like /rnode/<host>/<port>/, and an absolute
+// "/api/..." escapes that prefix and hits the portal instead of this server.
+const BASE = location.pathname.replace(/[^/]*$/, "");
 const api = async (path, body) => {
-  const r = await fetch(path, body ? {method:"POST", headers:{"Content-Type":"application/json"},
+  const r = await fetch(BASE + path, body ? {method:"POST", headers:{"Content-Type":"application/json"},
                                      body: JSON.stringify(body)} : {});
   const j = await r.json();
   if (!r.ok) throw new Error(j.error || r.statusText);
@@ -434,7 +438,7 @@ async function score() {
   if (!A) { $("#err").textContent = "still loading the assay list…"; return; }
   $("#err").textContent = "";
   try {
-    const d = await api("/api/score", {assay: A.id, seq});
+    const d = await api("api/score", {assay: A.id, seq});
     last = d;
     drawSeq(d.unpaired); drawMatrix(d); drawArcs(d); drawScores(d); drawMeasured(d);
     drawQ(d); drawModel(d);
@@ -461,7 +465,7 @@ $("#rand").onclick = async () => {
       const alt = BASES.filter(b => b !== s[i]);
       s = s.slice(0,i) + alt[Math.floor(Math.random()*3)] + s.slice(i+1);
     }
-    const d = await api("/api/score", {assay: A.id, seq: s});
+    const d = await api("api/score", {assay: A.id, seq: s});
     if (d.measured_available) {
       seq = s; last = d;
       drawSeq(d.unpaired); drawMatrix(d); drawArcs(d); drawScores(d); drawMeasured(d);
@@ -479,7 +483,7 @@ document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
 $("#foldown").onclick = async () => {
   $("#ownout").textContent = "folding…";
   try {
-    const d = await api("/api/fold", {seq: $("#own").value});
+    const d = await api("api/fold", {seq: $("#own").value});
     $("#ownout").innerHTML = `<b>${d.n} nt</b> · ΔG<sub>ens</sub> ${d.g_ens.toFixed(2)} kcal/mol ·
       MFE ${d.mfe_energy.toFixed(2)} · expected paired bases ${d.paired_expect.toFixed(1)}
       <br><span style="font-family:ui-monospace">${d.mfe}</span>`;
@@ -487,7 +491,7 @@ $("#foldown").onclick = async () => {
 };
 
 $("#meta").innerHTML = '<span class="hint">loading assays…</span>';
-api("/api/assays").then(({assays, build}) => {
+api("api/assays").then(({assays, build}) => {
   if (!assays || !assays.length) throw new Error("the server returned no assays");
   $("#build").textContent = "server build " + (build || "unknown");
   $("#rand").disabled = false; $("#reset").disabled = false;
@@ -502,7 +506,7 @@ api("/api/assays").then(({assays, build}) => {
   setAssay(assays[0]);
 }).catch(e => {
   $("#meta").innerHTML = "";
-  $("#err").innerHTML = `could not load /api/assays from <b>${location.host}</b>: ${e.message}.`
+  $("#err").innerHTML = `could not load api/assays from <b>${location.host}</b>: ${e.message}.`
     + ` If this page looks older than expected you may be tunnelled to a stale server on another`
     + ` node — check <code>hostname</code> where the server runs, and hard-reload (Ctrl-Shift-R).`;
 });

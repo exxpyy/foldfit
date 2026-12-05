@@ -49,7 +49,7 @@ MAX_LEN = 500                      # refuse longer input: folding is O(n^3) and 
 BPP_FLOOR = 0.001                  # matrix entries below this are not sent
 DEMOS = ["Roberts_2023_hh_ribozyme", "Roberts_2023_tw_ribozyme",
          "Janzen_2022_fam31_ribozyme", "Roberts_2023_cepeb3_ribozyme"]
-BUILD = "2026-12-04b model+mechanism panels"
+BUILD = "2026-12-04c proxy-safe paths"
 ASSAYS: dict[str, dict] = {}
 MODEL: dict = {}        # fitted weights of the combined model and of MechMix-ZS
 
@@ -325,11 +325,21 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    @staticmethod
+    def _route(path: str):
+        """Match API routes by suffix, so a reverse-proxy prefix does not break routing."""
+        for r in ROUTES:
+            if path == r or path.endswith(r):
+                return r
+        return None
+
     def do_GET(self):
         path = self.path.split("?")[0]
-        if path in ROUTES:
-            return self._handle(path, {})
-        name = "index.html" if path in ("/", "/index.html") else path.lstrip("/")
+        r = self._route(path)
+        if r:
+            return self._handle(r, {})
+        name = ("index.html" if path.endswith("/") or path.endswith("/index.html")
+                else path.rsplit("/", 1)[-1])
         f = (WEB / name).resolve()
         if not str(f).startswith(str(WEB.resolve())) or not f.is_file():
             return self._send(404, {"error": "not found"})
@@ -338,7 +348,7 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, f.read_bytes(), ctype + "; charset=utf-8")
 
     def do_POST(self):
-        path = self.path.split("?")[0]
+        path = self._route(self.path.split("?")[0]) or self.path.split("?")[0]
         n = int(self.headers.get("Content-Length") or 0)
         if n > 1 << 20:
             return self._send(413, {"error": "payload too large"})
