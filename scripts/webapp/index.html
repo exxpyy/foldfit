@@ -277,12 +277,16 @@ function drawArcs(d) {
   g.strokeStyle = "#2a3340"; g.beginPath();
   g.moveTo(pad, mid); g.lineTo(c.width-pad, mid); g.stroke();
   const x = i => pad + (i + .5) * (W/n);
-  const arcs = (list, up, col) => list.forEach(([i,j,p]) => {
+  const arcs = (list, up, col) => list.forEach(([i0,j0,p]) => {
     if (p < 0.05) return;
+    // the server returns pairs in both orientations, so order them: a negative radius throws
+    const i = Math.min(i0, j0), j = Math.max(i0, j0);
+    const r = Math.abs(x(j) - x(i)) / 2;
+    if (!(r > 0)) return;
     g.strokeStyle = col(Math.min(1, p)); g.lineWidth = 1.4;
     g.beginPath();
-    const r = (x(j)-x(i))/2, cx = (x(i)+x(j))/2;
-    const h = Math.min(mid - 6, r * 0.9);
+    const cx = (x(i) + x(j)) / 2;
+    const h = Math.max(1, Math.min(mid - 6, r * 0.9));
     g.ellipse(cx, mid, r, h, 0, up ? Math.PI : 0, up ? 2*Math.PI : Math.PI);
     g.stroke();
   });

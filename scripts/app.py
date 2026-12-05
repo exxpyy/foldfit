@@ -205,8 +205,11 @@ def wt_bundle(assay: str) -> tuple:
 
 
 def bpp_payload(P: np.ndarray) -> list:
+    """Upper-triangle pairs only, so i < j always. Returning both orientations made the arc
+    diagram compute a negative ellipse radius and throw."""
     i, j = np.nonzero(P > BPP_FLOOR)
-    return [[int(x), int(y), round(float(P[x, y]), 4)] for x, y in zip(i, j)]
+    return [[int(min(x, y)), int(max(x, y)), round(float(P[x, y]), 4)]
+            for x, y in zip(i, j) if x != y]
 
 
 def clean(seq: str) -> str:
