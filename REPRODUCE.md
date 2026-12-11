@@ -22,7 +22,7 @@ The covariance-model step additionally needs **Infernal 1.1** (`cmscan`, `cmalig
 Everything except that step runs without it.
 
 ```bash
-python -m pytest tests/ -q        # 75 tests, ~25 s. Run this first.
+python -m pytest tests/ -q        # 61 tests, ~10 s. Run this first.
 ```
 
 ## 1. Get the data
@@ -81,7 +81,7 @@ Everything after this point is cheap — minutes, not hours.
 | Aim 3 rescue (null) | same run, key `c2` | `results/aim23_held-out_c2.csv` | median rescue AUROC **0.568** |
 | KL infinite for 99.7 % | `python scripts/divergence_choice.py` | `results/divergence_choice.csv` | **1,994 / 2,000** |
 | Pipeline null | `python scripts/permutation_null.py --n-perm 2000` | `results/permutation_null.csv` | **0.0000 (sd 0.0094)**, 0 of 2,000 |
-| Figures | `python scripts/paper_figures.py`<br>`python scripts/paper_figures_algo.py` | `paper/paper_materials/figures/` | 8 figures, PDF + PNG |
+| Figures | `python scripts/paper_figures.py`<br>`python scripts/paper_figures_algo.py` | `figures/` | 8 figures (PDF) |
 
 Or run the lot after step 2:
 
@@ -95,10 +95,10 @@ Two leaderboard outputs exist and they are **not** interchangeable:
 
 - **`results/leaderboard_candidates_all.csv`** — fixed-subset scores. **This is what the report
   uses**, because the report describes a fixed two-component model.
-- `results/hier_oof_all.csv` — the pre-registered eight-expert model with nested
-  leave-one-family-group-out selection (macro 0.2444). Reported in the log, not in the paper.
-- `results/leaderboard_oof_all.csv` — a hard-selection variant (macro 0.1997). **Not used
-  anywhere.** It exists in the record and is easy to pick up by mistake.
+`scripts/leaderboard.py` also writes `results/leaderboard_oof_all.csv`, a hard-selection
+variant whose macro is **0.1997**, and the log additionally describes an eight-expert model with
+nested selection (macro **0.2444**). **Neither is used in the report.** Both are easy to pick up
+by mistake; quote the fixed-subset candidates file.
 
 ## 5. What will not reproduce exactly
 
@@ -106,7 +106,7 @@ Two leaderboard outputs exist and they are **not** interchangeable:
 - **Infernal covariance scores** depend on the Rfam release used.
 - **Bootstraps and splits are seeded** (562 for bootstraps, 579 for the split), so they reproduce
   exactly. Per-assay few-shot splits use an MD5 digest rather than Python's `hash()`, which is
-  randomised per process — `tests/test_fewshot.py` enforces this across subprocesses.
+  randomised per process; the analyses shipped here do not depend on per-assay splits.
 - A different **ViennaRNA** version will move folding scores in the third decimal.
 
 ## 6. The full record

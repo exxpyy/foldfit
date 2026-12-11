@@ -46,7 +46,7 @@ expected values and runtimes.
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest tests/ -q                 # 75 tests
+python -m pytest tests/ -q                 # 61 tests
 # download the benchmark (REPRODUCE.md step 1), then:
 bash reproduce_paper.sh --scores           # scores are the slow part, a few hours
 ```
@@ -56,10 +56,9 @@ bash reproduce_paper.sh --scores           # scores are the slow part, a few hou
 ```
 src/foldfit/          physics.py (scores), models/spikeslab.py (mechanism model),
                       evaluate.py, structures.py, evo.py
-scripts/              one entry point per experiment; see REPRODUCE.md for the ones
-                      that produce reported numbers
-tests/                75 tests, including a brute-force check of the partition-function
-                      recursion and a cross-process check of split reproducibility
+scripts/              the 12 entry points behind the reported numbers; see REPRODUCE.md
+tests/                61 tests, including a brute-force check of the partition-function
+                      recursion against enumeration of every nested structure
 results/              log.md (every experiment, negative ones included),
                       PREREG.md (21 amendments, each committed before its computation),
                       RESULTS_TABLE.md, and the result files themselves
