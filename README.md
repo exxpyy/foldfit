@@ -16,6 +16,22 @@ Every model here is probabilistic: each score is a log-likelihood ratio, posteri
 expectation, and each fit is maximum likelihood, MAP under a stated prior, EM, or a Bayesian
 posterior. RNA language models enter only as precomputed likelihood ratios and are never trained.
 
+## Reproducing the BE562 report
+
+The **[`report`](../../tree/report)** branch is a trimmed, self-contained copy holding only what
+is needed to reproduce the numbers in the final report, with a
+**[`REPRODUCE.md`](../../blob/report/REPRODUCE.md)** that maps every reported value to the command
+that produces it and the file it lands in.
+
+```bash
+git checkout report
+cat REPRODUCE.md          # every number -> command -> output file -> expected value
+bash reproduce_paper.sh   # after downloading the benchmark, see REPRODUCE.md step 1
+```
+
+Use that branch if you want to check the report. Use this branch for the full development record,
+including the experiments the report does not present.
+
 ## Where it stands
 
 **[`STATUS.md`](STATUS.md) is the full report** — methods, every number with its confidence interval,
@@ -67,18 +83,25 @@ docs/            derivations.md (plain-math derivation of every method), data_no
 results/         result tables; STATUS.md reports what they mean
 ```
 
-## Reproducing
+## Running the full development pipeline
+
+To reproduce the report specifically, use the [`report`](../../tree/report) branch instead; the
+commands below rebuild the wider development record, including analyses the report omits.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-python scripts/hier_leaderboard.py --split all     # the combined model, out of fold
-python scripts/aggregate_v02.py                    # both leaderboard protocols + within-count
+python -m pytest tests/ -q                         # correctness checks, run these first
+python scripts/compute_scores.py --split all       # per-variant physics (hours)
+python scripts/leaderboard.py --split all          # macro, per type, count-controlled
+python scripts/hier_leaderboard.py --split all     # the eight-expert model, out of fold
 python scripts/fewshot.py --split all              # few-shot adaptation
 python scripts/permutation_null.py --n-perm 2000   # the pipeline null
-python -m pytest tests/ -q                         # 48 tests
 ```
+
+The benchmark data is not in the repository; see
+[`REPRODUCE.md`](../../blob/report/REPRODUCE.md) on the `report` branch for the download.
 
 `python scripts/app.py` serves an interactive page on `127.0.0.1:8787`: click a nucleotide and the
 base-pair probability matrix, the pairing arcs and every wild-type-relative score update, with real
