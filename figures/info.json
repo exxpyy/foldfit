@@ -1,0 +1,18 @@
+[
+  {
+    "name": "fig2_zeroshot.pdf",
+    "caption": "Zero-shot prediction from folding ensembles. (a) Out-of-fold Spearman correlation by RNA type for the registered eight-expert model against Evo 2 (40B parameters). Our model exceeds Evo 2 on ribozymes and tRNAs and falls below it on aptamers, where only two assays exist and every comparison is underpowered. (b) Ribozyme comparison with a family-group cluster bootstrap interval; the difference is resolved in 99.3 percent of resamples. Our folding score has no parameters fitted to fitness data. (c) External replication on nine ribozyme libraries of a single unseen study (Rachapun 2022, via NABench); each bar is the per-library difference between the ensemble-overlap score and the stability-only baseline. All nine are positive (sign test, one-sided exact p = 0.002). Because the nine libraries come from one study, an interval across them is within-study and is not reported as a cross-study estimate."
+  },
+  {
+    "name": "fig4_mechanism.pdf",
+    "caption": "Mechanism inference with the spike-and-slab model. (a) On the held-out glmS ribozyme, the inferred beyond-fold effect is concentrated at the seven nucleotides within 4 A of the glucosamine-6-phosphate ligand (PDB 2Z75, chains A and B) relative to the other 57 of 64 mapped positions; median 0.93 against 0.16, one-sided Mann-Whitney p = 0.0026, AUROC 0.81. No site annotation entered the fit; the annotation was used only for independent validation. (b) The separate, pre-registered test of whether the folding term predicts held-out positions beyond position effects is a null: the 95 percent interval contains zero. Site recovery and position prediction are different questions, and only the first succeeded."
+  },
+  {
+    "name": "fig5_fewshot_onebit.pdf",
+    "caption": "Adaptation with few labels, and the limiting information. (a) With 10 percent of each target assay's labels, every model fitted and scored on identical splits. The combined mechanism-plus-expert model reaches 0.4716 against 0.2974 for the strongest labelled comparator, a paired macro difference of +0.1742 (95 percent CI [+0.1145, +0.2972]), winning on 27 of 30 assays. Mutation count alone reaches 0.1883, which is why every headline figure is also reported count-controlled. (b) When the model fails on an assay the correlation is inverted rather than absent, because the score measures agreement with the wild-type ensemble and the wild type is not always the functional form. Using n measurements only to choose a sign, with nothing refitted, 200 measurements recover 98 percent of a perfect oracle, while below roughly 20 flipping is worse than not flipping. The oracle is label-informed and is reported as a diagnostic, not as a zero-shot method."
+  },
+  {
+    "name": "fig6_rescue.pdf",
+    "caption": "Compensatory rescue separates into two regimes. Where a second mutation restores the base pair the first one broke, the ensemble interaction identifies rescue essentially perfectly. Where the second mutation acts at a distance, the statistic is at chance, as are the minimum-free-energy change (0.489) and Evo 2 (0.488) on the same events. With approximately 2,079 distal events on the development set this is a well-powered null rather than a small sample. A competing-conformation version of the statistic was pre-registered but could not be computed in the installed ViennaRNA build, so distal rescue is reported as untested in that form rather than as unpredictable in principle."
+  }
+]

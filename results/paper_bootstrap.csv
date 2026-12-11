@@ -1,0 +1,3 @@
+pool,label,n_assays,n_family_groups,observed,ci_lo,ci_hi,frac_above_evo2
+bhatt,folding alone,26,12,0.17240362274832738,0.07053446102213919,0.237495896373952,0.915
+"bhatt,cm",folding + covariance model,26,12,0.23229399637557388,0.11131459038946603,0.3032556183370453,0.9762
