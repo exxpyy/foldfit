@@ -25,6 +25,20 @@ Everything except that step runs without it.
 python -m pytest tests/ -q        # 61 tests, ~10 s. Run this first.
 ```
 
+## 1a. Check the reported numbers without downloading anything
+
+```bash
+python scripts/verify_paper.py      # about a minute
+```
+
+`data/verification/` holds a slim per-assay table (17 MB) with only the columns the analyses
+need: fitness, mutation count, the folding score and the covariance-model score. The verifier
+recomputes every headline number and compares it with the value printed in the report, with an
+**independent reimplementation** of the expert combination, so agreement is evidence rather than
+tautology. It prints PASS or FAIL per claim; all 12 pass.
+
+This checks the analysis. To regenerate the folding scores from sequence, continue below.
+
 ## 1. Get the data
 
 The benchmark is not in this repository (about 800 MB).
@@ -81,7 +95,8 @@ Everything after this point is cheap — minutes, not hours.
 | Aim 3 rescue (null) | same run, key `c2` | `results/aim23_held-out_c2.csv` | median rescue AUROC **0.568** |
 | KL infinite for 99.7 % | `python scripts/divergence_choice.py` | `results/divergence_choice.csv` | **1,994 / 2,000** |
 | Pipeline null | `python scripts/permutation_null.py --n-perm 2000` | `results/permutation_null.csv` | **0.0000 (sd 0.0094)**, 0 of 2,000 |
-| Figures | `python scripts/paper_figures.py`<br>`python scripts/paper_figures_algo.py` | `figures/` | 8 figures (PDF) |
+| Figures | `python scripts/paper_figures.py`<br>`python scripts/paper_figures_algo.py` | `figures/` | 7 figures (PDF) |
+| **All of the above, checked at once** | `python scripts/verify_paper.py` | stdout | **12/12 PASS** |
 
 Or run the lot after step 2:
 
